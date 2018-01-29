@@ -11,7 +11,7 @@
 3.  [Special Thanks](#orgeb2b161)
 4.  [Resources & Explanation of the Idea](#org2eb92a7)
 
-If you're new to this list, or need a refresher of what Simula is about, see the links at the bottom of this email for an explanation of the idea. Simula is currently looking for feedback, contributors, and alpha testers. Email me back if you're interested.
+If you're new to this list, or need a refresher of what Simula is about, see the links at the bottom of this email for an explanation of the idea. Simula is currently looking for feedback, contributors, and alpha testers. Email me back if you're interested: george.w.singer@gmail.com.
 
 
 <a id="orga4c8c32"></a>
