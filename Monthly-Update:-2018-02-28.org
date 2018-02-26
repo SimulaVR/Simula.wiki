@@ -1,0 +1,46 @@
+#+BEGIN_COMMENT
+#+TITLE:       Monthly Simula Update: 2018-02-28
+#+AUTHOR:      George Singer
+#+DATE:        [2018-02-28 Wed]
+#+EMAIL:       george.w.singer@gmail.com
+#+TODO: TODO QWERTY | DONE CANCELED
+#+OPTIONS:     H:10 num:nil toc:t todo:nil
+#+END_COMMENT
+
+If you're new to this list, or need a refresher of what Simula is about, see the links at the bottom of this email for an explanation of the idea. Simula is currently looking for feedback, contributors, and alpha testers. Email me back if you're interested.
+
+* Updating our rendering engine
+
+Simula's primary engineering task (this month and the next) is to use the [[https://godotengine.org/][Godot]] game engine to move from our old rendering system (0.0.0) to our new rendering system (0.1.0). Accomplishing this will allow us to simultaneously fix:
+
+- Depth rendering issues
+  - Window surfaces will no longer incorrectly render in front of controllers and controller rays.
+- Texturing issues
+  - Vive controllers will be appropriately textured.
+  - Weird, inexplicable artifacts should go away.
+- Performance issues
+  - Simula might be able to escape its 45fps cap.
+  - Compositor "stutteriness" might be fixable (this is possibly caused by OpenVR and is out of our short-term control).
+
+It could also give us the ability, in the medium term, to render complex assets and environments from the Godot community, as well as to implement better UX features as the compositor matures. 
+
+* Abandoning 0.0.0; focusing on 0.1.0.
+
+I had originally hoped that Simula version 0.0.0 would allow us to get to a point where someone could plausibly use it for more than 1hr/day -- to get /real work/ done in VR. Unfortunately, due to the problems outlined above (especially compositor stutteriness), this was just not feasible. Our best bet at this point is to focus on fixing our medium-term problems with rendering, and the rest will more easily fall into place (credit to @Zac Slade for calling this correctly many weeks ago).
+
+* Progress this month
+
+1. *Simula Rendering Engine Overhaul (@David Kraeutmann).* Simula's rendering engine overhaul has made progress in the form of [[https://github.com/SimulaVR/godot-haskell][SimulaVR/godot-haskell]] (Haskell bindings for GdNative) and [[https://github.com/SimulaVR/godot-haskell-plugin][SimulaVR/godot-haskell-plugin]] (a sample Godot plugin for Haskell).
+
+2. *Simula.nix (@Ludvig Böklin).* Simula has also received a [[https://github.com/SimulaVR/Simula/blob/build/build.sh][build system overhall]] leveraging more of the power of nix.
+
+* Goals for March
+
+This month I'm keeping all of our goals contained in our [[https://github.com/SimulaVR/Simula/projects][GitHub Projects]] page. The most important projects are [[https://github.com/SimulaVR/Simula/projects/4][Godot Rendering]] and [[https://github.com/SimulaVR/Simula/projects/3][Simula.nix]].
+
+* Resources & Explanation of the Idea
+- [[https://github.com/SimulaVR/Simula/wiki/MVP-Spec][Simula Engineering Spec.]]
+- [[https://github.com/SimulaVR/Simula/wiki/YCW18-Application][YC Application.]] Here you can see our YC W18 application. It is unlikely we will be able to receive funding for this project until we have a growth curve.
+- [[https://gist.github.com/georgewsinger/46ea8d6b16fb8bf32493586fb9ea34be][The Case for VR Desktop.]] This is an old article we sent to friends to explain why VR Desktop for Linux is a good idea.
+- [[https://gitter.im/SimulaVR/Simula][Simula Chat.]]
+- [[https://github.com/SimulaVR/Simula][Simula GitHub.]]
