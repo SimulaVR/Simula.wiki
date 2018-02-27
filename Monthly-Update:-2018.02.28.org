@@ -30,7 +30,7 @@ I had originally hoped that Simula version 0.0.0 would allow us to get to a poin
 
 * Progress this month
 
-1. *Simula Rendering Engine Overhaul (@David Kraeutmann).* Simula's rendering engine overhaul has made progress in the form of [[https://github.com/SimulaVR/godot-haskell][SimulaVR/godot-haskell]] (Haskell bindings for GdNative) and [[https://github.com/SimulaVR/godot-haskell-plugin][SimulaVR/godot-haskell-plugin]] (a sample Godot plugin for Haskell).
+1. *Simula Rendering Engine Overhaul (@David Kraeutmann).* Simula's rendering engine overhaul has made progress in the form of [[https://github.com/SimulaVR/godot-haskell][SimulaVR/godot-haskell]] (Haskell bindings for GdNative -- still a ways to go but an autogeneration solution is being worked on) and [[https://github.com/SimulaVR/godot-haskell-plugin][SimulaVR/godot-haskell-plugin]] (a sample Godot plugin for Haskell that demonstrates how to use the aforementioned bindings).
 
 2. *Simula.nix (@Ludvig Böklin).* Simula has also received a [[https://github.com/SimulaVR/Simula/blob/build/build.sh][build system overhall]] leveraging more of the power of nix.
 
