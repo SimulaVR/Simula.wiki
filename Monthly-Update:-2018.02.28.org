@@ -19,8 +19,8 @@ Simula's primary engineering task (this month and the next) is to use the [[http
   - Vive controllers will be appropriately textured.
   - Weird, inexplicable artifacts should go away.
 - Performance issues
-  - Simula might be able to escape its 45fps cap.
-  - Compositor "stutteriness" might be fixable (this is possibly caused by OpenVR and is out of our short-term control).
+  - Simula will be able to escape its 45fps cap.
+  - Compositor "stutteriness" will be fixable (although possibly this is caused by OpenVR and out of our short-term control).
 
 It could also give us the ability, in the medium term, to render complex assets and environments from the Godot community, as well as to implement better UX features as the compositor matures. 
 
