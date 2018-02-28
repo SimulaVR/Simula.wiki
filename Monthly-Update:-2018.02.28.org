@@ -11,7 +11,7 @@ If you're new to this list, or need a refresher of what Simula is about, see the
 
 * Updating our rendering engine
 
-Simula's primary engineering task (this month and the next) is to use the [[https://godotengine.org/][Godot]] game engine to move from our old rendering system (0.0.0) to our new rendering system (0.1.0). Accomplishing this will allow us to simultaneously fix:
+Simula's primary engineering task (this month and the next) is to use the [[https://godotengine.org/][Godot]] game engine to move from our old rendering system (v0.0.0) to our new rendering system (v0.1.0). Accomplishing this will allow us to simultaneously fix:
 
 - Depth rendering issues
   - Window surfaces will no longer incorrectly render in front of controllers and controller rays.
