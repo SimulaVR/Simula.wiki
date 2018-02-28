@@ -24,6 +24,8 @@ Simula's primary engineering task (this month and the next) is to use the [[http
 
 It will also give us the ability, in the medium term, to render complex assets and environments from the Godot community, as well as to implement better UX features as the compositor matures. 
 
+The trade-off to all of these benefits is that it might take an excruciatingly long amount of time, and require project contributors to take on a cockroach mentality (surviving all obstacles and refusing to die). 
+
 * Abandoning 0.0.0; focusing on 0.1.0.
 
 I had originally hoped that Simula version 0.0.0 would allow us to get to a point where someone could plausibly use it for more than 1hr/day -- to get /real work/ done in VR. Unfortunately, due to the problems outlined above (especially compositor stutteriness), this was just not feasible. Our best bet at this point is to focus on fixing our medium-term problems with rendering, and the rest will more easily fall into place (credit to @Zac Slade for calling this correctly many weeks ago).
