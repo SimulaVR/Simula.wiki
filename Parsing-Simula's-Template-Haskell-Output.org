@@ -24,7 +24,7 @@ printDecs decs = do
 :}
 #+END_SRC
 
-This allows us to take a statement of =Q [Dec]= and pretty print it in a GHCi REPL. In particular, we can use it on =parseOpenVRJSON=
+This allows us to take a term of type =Q [Dec]= and pretty print it to the GHCi REPL. In particular, we can use it on =parseOpenVRJSON=:
 
 #+BEGIN_SRC haskell
 > printDecs $ parseOpenVRJSON "openvr/headers/openvr_api.json"
