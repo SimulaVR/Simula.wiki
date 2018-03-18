@@ -8,7 +8,7 @@
 
 * Parsing Declarations in GHCi
 
-Consider a snippet =simula-openvr=:
+Consider a snippet from =simula-openvr=:
 
 #+BEGIN_SRC haskell
 parseOpenVRJSON "openvr/headers/openvr_api.json"
