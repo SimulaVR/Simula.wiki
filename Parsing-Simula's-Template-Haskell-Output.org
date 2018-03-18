@@ -1,0 +1,369 @@
+#+BEGIN_COMMENT
+#+TITLE:       Parsing Simula's Template Haskell Output
+#+AUTHOR:      George Singer
+#+DATE:        [2018-03-18 Sun] 
+#+EMAIL:       george.w.singer@gmail.com
+#+OPTIONS:     H:10 num:nil toc:t todo:nil
+#+END_COMMENT
+
+* Parsing =Q [Dec]=
+
+Consider a snippet =simula-openvr=:
+
+#+BEGIN_SRC haskell
+parseOpenVRJSON "openvr/headers/openvr_api.json"
+#+END_SRC
+
+Noting that =parseOpenVRJSON :: FilePath -> Q [Dec]=, it is not clear what this expands to. To solve the problem, open up a GHCi in =simula-openvr= and
+
+#+BEGIN_SRC haskell
+*OpenVR.TH OpenVR OpenVR.Interface OpenVR.Internal OpenVR.TH> :{
+printDecs decs = do
+  expr <- runQ decs
+  putStrLn $ pprint expr
+:}
+> printDecs $ parseOpenVRJSON "openvr/headers/openvr_api.json"
+#+END_SRC
+
+To yield
+
+#+BEGIN_SRC haskell
+instance VRInterface VR_IVRApplications_FnTable
+    where interfaceVersion _ = "IVRApplications_006"
+          interface = vrApplications
+instance VRInterface VR_IVRChaperone_FnTable
+    where interfaceVersion _ = "IVRChaperone_003"
+          interface = vrChaperone
+instance VRInterface VR_IVRChaperoneSetup_FnTable
+    where interfaceVersion _ = "IVRChaperoneSetup_005"
+          interface = vrChaperoneSetup
+instance VRInterface VR_IVRCompositor_FnTable
+    where interfaceVersion _ = "IVRCompositor_022"
+          interface = vrCompositor
+instance VRInterface VR_IVRDriverManager_FnTable
+    where interfaceVersion _ = "IVRDriverManager_001"
+          interface = vrDriverManager
+instance VRInterface VR_IVRExtendedDisplay_FnTable
+    where interfaceVersion _ = "IVRExtendedDisplay_001"
+          interface = vrExtendedDisplay
+instance VRInterface VR_IVRNotifications_FnTable
+    where interfaceVersion _ = "IVRNotifications_002"
+          interface = vrNotifications
+instance VRInterface VR_IVROverlay_FnTable
+    where interfaceVersion _ = "IVROverlay_017"
+          interface = vrOverlay
+instance VRInterface VR_IVRRenderModels_FnTable
+    where interfaceVersion _ = "IVRRenderModels_005"
+          interface = vrRenderModels
+instance VRInterface VR_IVRResources_FnTable
+    where interfaceVersion _ = "IVRResources_001"
+          interface = vrResources
+instance VRInterface VR_IVRScreenshots_FnTable
+    where interfaceVersion _ = "IVRScreenshots_001"
+          interface = vrScreenshots
+instance VRInterface VR_IVRSettings_FnTable
+    where interfaceVersion _ = "IVRSettings_002"
+          interface = vrSettings
+instance VRInterface VR_IVRSystem_FnTable
+    where interfaceVersion _ = "IVRSystem_017"
+          interface = vrSystem
+instance VRInterface VR_IVRTrackedCamera_FnTable
+    where interfaceVersion _ = "IVRTrackedCamera_003"
+          interface = vrTrackedCamera
+k_pch_MimeType_HomeApp :: GHC.Base.String
+k_pch_MimeType_HomeApp = "vr/home"
+k_pch_MimeType_GameTheater :: GHC.Base.String
+k_pch_MimeType_GameTheater = "vr/game_theater"
+k_pch_Controller_Component_GDC2015 :: GHC.Base.String
+k_pch_Controller_Component_GDC2015 = "gdc2015"
+k_pch_Controller_Component_Base :: GHC.Base.String
+k_pch_Controller_Component_Base = "base"
+k_pch_Controller_Component_Tip :: GHC.Base.String
+k_pch_Controller_Component_Tip = "tip"
+k_pch_Controller_Component_HandGrip :: GHC.Base.String
+k_pch_Controller_Component_HandGrip = "handgrip"
+k_pch_Controller_Component_Status :: GHC.Base.String
+k_pch_Controller_Component_Status = "status"
+k_pch_SteamVR_Section :: GHC.Base.String
+k_pch_SteamVR_Section = "steamvr"
+k_pch_SteamVR_RequireHmd_String :: GHC.Base.String
+k_pch_SteamVR_RequireHmd_String = "requireHmd"
+k_pch_SteamVR_ForcedDriverKey_String :: GHC.Base.String
+k_pch_SteamVR_ForcedDriverKey_String = "forcedDriver"
+k_pch_SteamVR_ForcedHmdKey_String :: GHC.Base.String
+k_pch_SteamVR_ForcedHmdKey_String = "forcedHmd"
+k_pch_SteamVR_DisplayDebug_Bool :: GHC.Base.String
+k_pch_SteamVR_DisplayDebug_Bool = "displayDebug"
+k_pch_SteamVR_DebugProcessPipe_String :: GHC.Base.String
+k_pch_SteamVR_DebugProcessPipe_String = "debugProcessPipe"
+k_pch_SteamVR_DisplayDebugX_Int32 :: GHC.Base.String
+k_pch_SteamVR_DisplayDebugX_Int32 = "displayDebugX"
+k_pch_SteamVR_DisplayDebugY_Int32 :: GHC.Base.String
+k_pch_SteamVR_DisplayDebugY_Int32 = "displayDebugY"
+k_pch_SteamVR_SendSystemButtonToAllApps_Bool :: GHC.Base.String
+k_pch_SteamVR_SendSystemButtonToAllApps_Bool = "sendSystemButtonToAllApps"
+k_pch_SteamVR_LogLevel_Int32 :: GHC.Base.String
+k_pch_SteamVR_LogLevel_Int32 = "loglevel"
+k_pch_SteamVR_IPD_Float :: GHC.Base.String
+k_pch_SteamVR_IPD_Float = "ipd"
+k_pch_SteamVR_Background_String :: GHC.Base.String
+k_pch_SteamVR_Background_String = "background"
+k_pch_SteamVR_BackgroundUseDomeProjection_Bool :: GHC.Base.String
+k_pch_SteamVR_BackgroundUseDomeProjection_Bool = "backgroundUseDomeProjection"
+k_pch_SteamVR_BackgroundCameraHeight_Float :: GHC.Base.String
+k_pch_SteamVR_BackgroundCameraHeight_Float = "backgroundCameraHeight"
+k_pch_SteamVR_BackgroundDomeRadius_Float :: GHC.Base.String
+k_pch_SteamVR_BackgroundDomeRadius_Float = "backgroundDomeRadius"
+k_pch_SteamVR_GridColor_String :: GHC.Base.String
+k_pch_SteamVR_GridColor_String = "gridColor"
+k_pch_SteamVR_PlayAreaColor_String :: GHC.Base.String
+k_pch_SteamVR_PlayAreaColor_String = "playAreaColor"
+k_pch_SteamVR_ShowStage_Bool :: GHC.Base.String
+k_pch_SteamVR_ShowStage_Bool = "showStage"
+k_pch_SteamVR_ActivateMultipleDrivers_Bool :: GHC.Base.String
+k_pch_SteamVR_ActivateMultipleDrivers_Bool = "activateMultipleDrivers"
+k_pch_SteamVR_DirectMode_Bool :: GHC.Base.String
+k_pch_SteamVR_DirectMode_Bool = "directMode"
+k_pch_SteamVR_DirectModeEdidVid_Int32 :: GHC.Base.String
+k_pch_SteamVR_DirectModeEdidVid_Int32 = "directModeEdidVid"
+k_pch_SteamVR_DirectModeEdidPid_Int32 :: GHC.Base.String
+k_pch_SteamVR_DirectModeEdidPid_Int32 = "directModeEdidPid"
+k_pch_SteamVR_UsingSpeakers_Bool :: GHC.Base.String
+k_pch_SteamVR_UsingSpeakers_Bool = "usingSpeakers"
+k_pch_SteamVR_SpeakersForwardYawOffsetDegrees_Float :: GHC.Base.String
+k_pch_SteamVR_SpeakersForwardYawOffsetDegrees_Float = "speakersForwardYawOffsetDegrees"
+k_pch_SteamVR_BaseStationPowerManagement_Bool :: GHC.Base.String
+k_pch_SteamVR_BaseStationPowerManagement_Bool = "basestationPowerManagement"
+k_pch_SteamVR_NeverKillProcesses_Bool :: GHC.Base.String
+k_pch_SteamVR_NeverKillProcesses_Bool = "neverKillProcesses"
+k_pch_SteamVR_SupersampleScale_Float :: GHC.Base.String
+k_pch_SteamVR_SupersampleScale_Float = "supersampleScale"
+k_pch_SteamVR_AllowAsyncReprojection_Bool :: GHC.Base.String
+k_pch_SteamVR_AllowAsyncReprojection_Bool = "allowAsyncReprojection"
+k_pch_SteamVR_AllowReprojection_Bool :: GHC.Base.String
+k_pch_SteamVR_AllowReprojection_Bool = "allowInterleavedReprojection"
+k_pch_SteamVR_ForceReprojection_Bool :: GHC.Base.String
+k_pch_SteamVR_ForceReprojection_Bool = "forceReprojection"
+k_pch_SteamVR_ForceFadeOnBadTracking_Bool :: GHC.Base.String
+k_pch_SteamVR_ForceFadeOnBadTracking_Bool = "forceFadeOnBadTracking"
+k_pch_SteamVR_DefaultMirrorView_Int32 :: GHC.Base.String
+k_pch_SteamVR_DefaultMirrorView_Int32 = "defaultMirrorView"
+k_pch_SteamVR_ShowMirrorView_Bool :: GHC.Base.String
+k_pch_SteamVR_ShowMirrorView_Bool = "showMirrorView"
+k_pch_SteamVR_MirrorViewGeometry_String :: GHC.Base.String
+k_pch_SteamVR_MirrorViewGeometry_String = "mirrorViewGeometry"
+k_pch_SteamVR_StartMonitorFromAppLaunch :: GHC.Base.String
+k_pch_SteamVR_StartMonitorFromAppLaunch = "startMonitorFromAppLaunch"
+k_pch_SteamVR_StartCompositorFromAppLaunch_Bool :: GHC.Base.String
+k_pch_SteamVR_StartCompositorFromAppLaunch_Bool = "startCompositorFromAppLaunch"
+k_pch_SteamVR_StartDashboardFromAppLaunch_Bool :: GHC.Base.String
+k_pch_SteamVR_StartDashboardFromAppLaunch_Bool = "startDashboardFromAppLaunch"
+k_pch_SteamVR_StartOverlayAppsFromDashboard_Bool :: GHC.Base.String
+k_pch_SteamVR_StartOverlayAppsFromDashboard_Bool = "startOverlayAppsFromDashboard"
+k_pch_SteamVR_EnableHomeApp :: GHC.Base.String
+k_pch_SteamVR_EnableHomeApp = "enableHomeApp"
+k_pch_SteamVR_CycleBackgroundImageTimeSec_Int32 :: GHC.Base.String
+k_pch_SteamVR_CycleBackgroundImageTimeSec_Int32 = "CycleBackgroundImageTimeSec"
+k_pch_SteamVR_RetailDemo_Bool :: GHC.Base.String
+k_pch_SteamVR_RetailDemo_Bool = "retailDemo"
+k_pch_SteamVR_IpdOffset_Float :: GHC.Base.String
+k_pch_SteamVR_IpdOffset_Float = "ipdOffset"
+k_pch_SteamVR_AllowSupersampleFiltering_Bool :: GHC.Base.String
+k_pch_SteamVR_AllowSupersampleFiltering_Bool = "allowSupersampleFiltering"
+k_pch_SteamVR_EnableLinuxVulkanAsync_Bool :: GHC.Base.String
+k_pch_SteamVR_EnableLinuxVulkanAsync_Bool = "enableLinuxVulkanAsync"
+k_pch_SteamVR_HaveStartedTutorialForNativeChaperoneDriver_Bool :: GHC.Base.String
+k_pch_SteamVR_HaveStartedTutorialForNativeChaperoneDriver_Bool = "haveStartedTutorialForNativeChaperoneDriver"
+k_pch_Lighthouse_Section :: GHC.Base.String
+k_pch_Lighthouse_Section = "driver_lighthouse"
+k_pch_Lighthouse_DisableIMU_Bool :: GHC.Base.String
+k_pch_Lighthouse_DisableIMU_Bool = "disableimu"
+k_pch_Lighthouse_UseDisambiguation_String :: GHC.Base.String
+k_pch_Lighthouse_UseDisambiguation_String = "usedisambiguation"
+k_pch_Lighthouse_DisambiguationDebug_Int32 :: GHC.Base.String
+k_pch_Lighthouse_DisambiguationDebug_Int32 = "disambiguationdebug"
+k_pch_Lighthouse_PrimaryBasestation_Int32 :: GHC.Base.String
+k_pch_Lighthouse_PrimaryBasestation_Int32 = "primarybasestation"
+k_pch_Lighthouse_DBHistory_Bool :: GHC.Base.String
+k_pch_Lighthouse_DBHistory_Bool = "dbhistory"
+k_pch_Lighthouse_EnableBluetooth_Bool :: GHC.Base.String
+k_pch_Lighthouse_EnableBluetooth_Bool = "enableBluetooth"
+k_pch_Null_Section :: GHC.Base.String
+k_pch_Null_Section = "driver_null"
+k_pch_Null_SerialNumber_String :: GHC.Base.String
+k_pch_Null_SerialNumber_String = "serialNumber"
+k_pch_Null_ModelNumber_String :: GHC.Base.String
+k_pch_Null_ModelNumber_String = "modelNumber"
+k_pch_Null_WindowX_Int32 :: GHC.Base.String
+k_pch_Null_WindowX_Int32 = "windowX"
+k_pch_Null_WindowY_Int32 :: GHC.Base.String
+k_pch_Null_WindowY_Int32 = "windowY"
+k_pch_Null_WindowWidth_Int32 :: GHC.Base.String
+k_pch_Null_WindowWidth_Int32 = "windowWidth"
+k_pch_Null_WindowHeight_Int32 :: GHC.Base.String
+k_pch_Null_WindowHeight_Int32 = "windowHeight"
+k_pch_Null_RenderWidth_Int32 :: GHC.Base.String
+k_pch_Null_RenderWidth_Int32 = "renderWidth"
+k_pch_Null_RenderHeight_Int32 :: GHC.Base.String
+k_pch_Null_RenderHeight_Int32 = "renderHeight"
+k_pch_Null_SecondsFromVsyncToPhotons_Float :: GHC.Base.String
+k_pch_Null_SecondsFromVsyncToPhotons_Float = "secondsFromVsyncToPhotons"
+k_pch_Null_DisplayFrequency_Float :: GHC.Base.String
+k_pch_Null_DisplayFrequency_Float = "displayFrequency"
+k_pch_UserInterface_Section :: GHC.Base.String
+k_pch_UserInterface_Section = "userinterface"
+k_pch_UserInterface_StatusAlwaysOnTop_Bool :: GHC.Base.String
+k_pch_UserInterface_StatusAlwaysOnTop_Bool = "StatusAlwaysOnTop"
+k_pch_UserInterface_MinimizeToTray_Bool :: GHC.Base.String
+k_pch_UserInterface_MinimizeToTray_Bool = "MinimizeToTray"
+k_pch_UserInterface_Screenshots_Bool :: GHC.Base.String
+k_pch_UserInterface_Screenshots_Bool = "screenshots"
+k_pch_UserInterface_ScreenshotType_Int :: GHC.Base.String
+k_pch_UserInterface_ScreenshotType_Int = "screenshotType"
+k_pch_Notifications_Section :: GHC.Base.String
+k_pch_Notifications_Section = "notifications"
+k_pch_Notifications_DoNotDisturb_Bool :: GHC.Base.String
+k_pch_Notifications_DoNotDisturb_Bool = "DoNotDisturb"
+k_pch_Keyboard_Section :: GHC.Base.String
+k_pch_Keyboard_Section = "keyboard"
+k_pch_Keyboard_TutorialCompletions :: GHC.Base.String
+k_pch_Keyboard_TutorialCompletions = "TutorialCompletions"
+k_pch_Keyboard_ScaleX :: GHC.Base.String
+k_pch_Keyboard_ScaleX = "ScaleX"
+k_pch_Keyboard_ScaleY :: GHC.Base.String
+k_pch_Keyboard_ScaleY = "ScaleY"
+k_pch_Keyboard_OffsetLeftX :: GHC.Base.String
+k_pch_Keyboard_OffsetLeftX = "OffsetLeftX"
+k_pch_Keyboard_OffsetRightX :: GHC.Base.String
+k_pch_Keyboard_OffsetRightX = "OffsetRightX"
+k_pch_Keyboard_OffsetY :: GHC.Base.String
+k_pch_Keyboard_OffsetY = "OffsetY"
+k_pch_Keyboard_Smoothing :: GHC.Base.String
+k_pch_Keyboard_Smoothing = "Smoothing"
+k_pch_Perf_Section :: GHC.Base.String
+k_pch_Perf_Section = "perfcheck"
+k_pch_Perf_HeuristicActive_Bool :: GHC.Base.String
+k_pch_Perf_HeuristicActive_Bool = "heuristicActive"
+k_pch_Perf_NotifyInHMD_Bool :: GHC.Base.String
+k_pch_Perf_NotifyInHMD_Bool = "warnInHMD"
+k_pch_Perf_NotifyOnlyOnce_Bool :: GHC.Base.String
+k_pch_Perf_NotifyOnlyOnce_Bool = "warnOnlyOnce"
+k_pch_Perf_AllowTimingStore_Bool :: GHC.Base.String
+k_pch_Perf_AllowTimingStore_Bool = "allowTimingStore"
+k_pch_Perf_SaveTimingsOnExit_Bool :: GHC.Base.String
+k_pch_Perf_SaveTimingsOnExit_Bool = "saveTimingsOnExit"
+k_pch_Perf_TestData_Float :: GHC.Base.String
+k_pch_Perf_TestData_Float = "perfTestData"
+k_pch_Perf_LinuxGPUProfiling_Bool :: GHC.Base.String
+k_pch_Perf_LinuxGPUProfiling_Bool = "linuxGPUProfiling"
+k_pch_CollisionBounds_Section :: GHC.Base.String
+k_pch_CollisionBounds_Section = "collisionBounds"
+k_pch_CollisionBounds_Style_Int32 :: GHC.Base.String
+k_pch_CollisionBounds_Style_Int32 = "CollisionBoundsStyle"
+k_pch_CollisionBounds_GroundPerimeterOn_Bool :: GHC.Base.String
+k_pch_CollisionBounds_GroundPerimeterOn_Bool = "CollisionBoundsGroundPerimeterOn"
+k_pch_CollisionBounds_CenterMarkerOn_Bool :: GHC.Base.String
+k_pch_CollisionBounds_CenterMarkerOn_Bool = "CollisionBoundsCenterMarkerOn"
+k_pch_CollisionBounds_PlaySpaceOn_Bool :: GHC.Base.String
+k_pch_CollisionBounds_PlaySpaceOn_Bool = "CollisionBoundsPlaySpaceOn"
+k_pch_CollisionBounds_FadeDistance_Float :: GHC.Base.String
+k_pch_CollisionBounds_FadeDistance_Float = "CollisionBoundsFadeDistance"
+k_pch_CollisionBounds_ColorGammaR_Int32 :: GHC.Base.String
+k_pch_CollisionBounds_ColorGammaR_Int32 = "CollisionBoundsColorGammaR"
+k_pch_CollisionBounds_ColorGammaG_Int32 :: GHC.Base.String
+k_pch_CollisionBounds_ColorGammaG_Int32 = "CollisionBoundsColorGammaG"
+k_pch_CollisionBounds_ColorGammaB_Int32 :: GHC.Base.String
+k_pch_CollisionBounds_ColorGammaB_Int32 = "CollisionBoundsColorGammaB"
+k_pch_CollisionBounds_ColorGammaA_Int32 :: GHC.Base.String
+k_pch_CollisionBounds_ColorGammaA_Int32 = "CollisionBoundsColorGammaA"
+k_pch_Camera_Section :: GHC.Base.String
+k_pch_Camera_Section = "camera"
+k_pch_Camera_EnableCamera_Bool :: GHC.Base.String
+k_pch_Camera_EnableCamera_Bool = "enableCamera"
+k_pch_Camera_EnableCameraInDashboard_Bool :: GHC.Base.String
+k_pch_Camera_EnableCameraInDashboard_Bool = "enableCameraInDashboard"
+k_pch_Camera_EnableCameraForCollisionBounds_Bool :: GHC.Base.String
+k_pch_Camera_EnableCameraForCollisionBounds_Bool = "enableCameraForCollisionBounds"
+k_pch_Camera_EnableCameraForRoomView_Bool :: GHC.Base.String
+k_pch_Camera_EnableCameraForRoomView_Bool = "enableCameraForRoomView"
+k_pch_Camera_BoundsColorGammaR_Int32 :: GHC.Base.String
+k_pch_Camera_BoundsColorGammaR_Int32 = "cameraBoundsColorGammaR"
+k_pch_Camera_BoundsColorGammaG_Int32 :: GHC.Base.String
+k_pch_Camera_BoundsColorGammaG_Int32 = "cameraBoundsColorGammaG"
+k_pch_Camera_BoundsColorGammaB_Int32 :: GHC.Base.String
+k_pch_Camera_BoundsColorGammaB_Int32 = "cameraBoundsColorGammaB"
+k_pch_Camera_BoundsColorGammaA_Int32 :: GHC.Base.String
+k_pch_Camera_BoundsColorGammaA_Int32 = "cameraBoundsColorGammaA"
+k_pch_Camera_BoundsStrength_Int32 :: GHC.Base.String
+k_pch_Camera_BoundsStrength_Int32 = "cameraBoundsStrength"
+k_pch_audio_Section :: GHC.Base.String
+k_pch_audio_Section = "audio"
+k_pch_audio_OnPlaybackDevice_String :: GHC.Base.String
+k_pch_audio_OnPlaybackDevice_String = "onPlaybackDevice"
+k_pch_audio_OnRecordDevice_String :: GHC.Base.String
+k_pch_audio_OnRecordDevice_String = "onRecordDevice"
+k_pch_audio_OnPlaybackMirrorDevice_String :: GHC.Base.String
+k_pch_audio_OnPlaybackMirrorDevice_String = "onPlaybackMirrorDevice"
+k_pch_audio_OffPlaybackDevice_String :: GHC.Base.String
+k_pch_audio_OffPlaybackDevice_String = "offPlaybackDevice"
+k_pch_audio_OffRecordDevice_String :: GHC.Base.String
+k_pch_audio_OffRecordDevice_String = "offRecordDevice"
+k_pch_audio_VIVEHDMIGain :: GHC.Base.String
+k_pch_audio_VIVEHDMIGain = "viveHDMIGain"
+k_pch_Power_Section :: GHC.Base.String
+k_pch_Power_Section = "power"
+k_pch_Power_PowerOffOnExit_Bool :: GHC.Base.String
+k_pch_Power_PowerOffOnExit_Bool = "powerOffOnExit"
+k_pch_Power_TurnOffScreensTimeout_Float :: GHC.Base.String
+k_pch_Power_TurnOffScreensTimeout_Float = "turnOffScreensTimeout"
+k_pch_Power_TurnOffControllersTimeout_Float :: GHC.Base.String
+k_pch_Power_TurnOffControllersTimeout_Float = "turnOffControllersTimeout"
+k_pch_Power_ReturnToWatchdogTimeout_Float :: GHC.Base.String
+k_pch_Power_ReturnToWatchdogTimeout_Float = "returnToWatchdogTimeout"
+k_pch_Power_AutoLaunchSteamVROnButtonPress :: GHC.Base.String
+k_pch_Power_AutoLaunchSteamVROnButtonPress = "autoLaunchSteamVROnButtonPress"
+k_pch_Power_PauseCompositorOnStandby_Bool :: GHC.Base.String
+k_pch_Power_PauseCompositorOnStandby_Bool = "pauseCompositorOnStandby"
+k_pch_Dashboard_Section :: GHC.Base.String
+k_pch_Dashboard_Section = "dashboard"
+k_pch_Dashboard_EnableDashboard_Bool :: GHC.Base.String
+k_pch_Dashboard_EnableDashboard_Bool = "enableDashboard"
+k_pch_Dashboard_ArcadeMode_Bool :: GHC.Base.String
+k_pch_Dashboard_ArcadeMode_Bool = "arcadeMode"
+k_pch_modelskin_Section :: GHC.Base.String
+k_pch_modelskin_Section = "modelskins"
+k_pch_Driver_Enable_Bool :: GHC.Base.String
+k_pch_Driver_Enable_Bool = "enable"
+k_nDriverNone :: GHC.Types.Int
+k_nDriverNone = 4294967295
+k_unMaxDriverDebugResponseSize :: GHC.Types.Int
+k_unMaxDriverDebugResponseSize = 32768
+k_unTrackedDeviceIndex_Hmd :: GHC.Types.Int
+k_unTrackedDeviceIndex_Hmd = 0
+k_unMaxTrackedDeviceCount :: GHC.Types.Int
+k_unMaxTrackedDeviceCount = 64
+k_unTrackedDeviceIndexOther :: GHC.Types.Int
+k_unTrackedDeviceIndexOther = 4294967294
+k_unTrackedDeviceIndexInvalid :: GHC.Types.Int
+k_unTrackedDeviceIndexInvalid = 4294967295
+k_unMaxPropertyStringSize :: GHC.Types.Int
+k_unMaxPropertyStringSize = 32768
+k_unControllerStateAxisCount :: GHC.Types.Int
+k_unControllerStateAxisCount = 5
+k_unScreenshotHandleInvalid :: GHC.Types.Int
+k_unScreenshotHandleInvalid = 0
+k_unMaxApplicationKeyLength :: GHC.Types.Int
+k_unMaxApplicationKeyLength = 128
+k_unVROverlayMaxKeyLength :: GHC.Types.Int
+k_unVROverlayMaxKeyLength = 128
+k_unVROverlayMaxNameLength :: GHC.Types.Int
+k_unVROverlayMaxNameLength = 128
+k_unMaxOverlayCount :: GHC.Types.Int
+k_unMaxOverlayCount = 64
+k_unMaxOverlayIntersectionMaskPrimitivesCount :: GHC.Types.Int
+k_unMaxOverlayIntersectionMaskPrimitivesCount = 32
+k_unNotificationTextMaxSize :: GHC.Types.Int
+k_unNotificationTextMaxSize = 256
+k_unMaxSettingsKeyLength :: GHC.Types.Int
+k_unMaxSettingsKeyLength = 128
+#+END_SRC
