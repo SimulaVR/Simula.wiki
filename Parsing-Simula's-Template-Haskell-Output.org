@@ -6,7 +6,7 @@
 #+OPTIONS:     H:10 num:nil toc:t todo:nil
 #+END_COMMENT
 
-* Parsing =Q [Dec]=
+* Parsing Declarations in GHCi
 
 Consider a snippet =simula-openvr=:
 
@@ -14,7 +14,7 @@ Consider a snippet =simula-openvr=:
 parseOpenVRJSON "openvr/headers/openvr_api.json"
 #+END_SRC
 
-Noting that =parseOpenVRJSON :: FilePath -> Q [Dec]=, it is not clear what this expands to. To solve the problem, open up a GHCi in =simula-openvr= and
+Noting that =parseOpenVRJSON :: FilePath -> Q [Dec]=, it is not clear what this expands to. To solve the problem, open up a GHCi in =simula-openvr= and add the following helper function:
 
 #+BEGIN_SRC haskell
 *OpenVR.TH OpenVR OpenVR.Interface OpenVR.Internal OpenVR.TH> :{
@@ -22,10 +22,15 @@ printDecs decs = do
   expr <- runQ decs
   putStrLn $ pprint expr
 :}
+#+END_SRC
+
+This allows us to take a statement of =Q [Dec]= and pretty print it in a GHCi REPL. In particular, we can use it on =parseOpenVRJSON=
+
+#+BEGIN_SRC haskell
 > printDecs $ parseOpenVRJSON "openvr/headers/openvr_api.json"
 #+END_SRC
 
-To yield
+to yield
 
 #+BEGIN_SRC haskell
 instance VRInterface VR_IVRApplications_FnTable
