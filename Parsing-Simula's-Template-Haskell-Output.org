@@ -6,7 +6,2380 @@
 #+OPTIONS:     H:10 num:nil toc:t todo:nil
 #+END_COMMENT
 
-* Parsing Declarations in GHCi
+* Simula ∩ TH
+** makeLenses
+
+ From [[https://hackage.haskell.org/package/lens-4.16/docs/Control-Lens-TH.html][Control.Lens.TH]]:
+
+ #+BEGIN_SRC markdown
+     makeLenses :: Name -> DecsQ
+
+ Build lenses (and traversals) with a sensible default configuration.
+
+ e.g.
+
+     data FooBar
+       = Foo { _x, _y :: Int }
+       | Bar { _x :: Int }
+     makeLenses ''FooBar
+
+ will create
+
+     x :: Lens' FooBar Int
+     x f (Foo a b) = (\a' -> Foo a' b) <$> f a
+     x f (Bar a)   = Bar <$> f a
+     y :: Traversal' FooBar Int
+     y f (Foo a b) = (\b' -> Foo a  b') <$> f b
+     y _ c@(Bar _) = pure c
+ #+END_SRC
+
+For a Simula specific example, consider the datatype
+
+ #+BEGIN_SRC haskell
+ data OpenVRContext = OpenVRContext
+   { _vrSystem :: Ptr VR_IVRSystem_FnTable
+   , _vrChaperone :: Ptr VR_IVRChaperone_FnTable
+   , _vrChaperoneSetup :: Ptr VR_IVRChaperoneSetup_FnTable
+   , _vrCompositor :: Ptr VR_IVRCompositor_FnTable
+   , _vrOverlay :: Ptr VR_IVROverlay_FnTable
+   , _vrResources :: Ptr VR_IVRResources_FnTable
+   , _vrRenderModels :: Ptr VR_IVRRenderModels_FnTable
+   , _vrExtendedDisplay :: Ptr VR_IVRExtendedDisplay_FnTable
+   , _vrSettings :: Ptr VR_IVRSettings_FnTable
+   , _vrApplications :: Ptr VR_IVRApplications_FnTable
+   , _vrTrackedCamera :: Ptr VR_IVRTrackedCamera_FnTable
+   , _vrScreenshots :: Ptr VR_IVRScreenshots_FnTable
+   , _vrDriverManager :: Ptr VR_IVRDriverManager_FnTable
+   , _vrNotifications :: Ptr VR_IVRNotifications_FnTable }
+ #+END_SRC
+
+ so that
+
+ #+BEGIN_SRC haskell
+ makeLenses ''OpenVRContext
+ #+END_SRC
+
+ expands to
+
+ #+BEGIN_SRC haskell
+ vrApplications ::
+   Lens' OpenVRContext (Ptr VR_IVRApplications_FnTable)
+ vrApplications
+   f_aXF5
+   (OpenVRContext x1_aXF6
+                  x2_aXF7
+                  x3_aXF8
+                  x4_aXF9
+                  x5_aXFa
+                  x6_aXFb
+                  x7_aXFc
+                  x8_aXFd
+                  x9_aXFe
+                  x10_aXFf
+                  x11_aXFg
+                  x12_aXFh
+                  x13_aXFi
+                  x14_aXFj)
+   = (fmap
+        (\ y1_aXFk
+           -> (((((((((((((OpenVRContext x1_aXF6) x2_aXF7) x3_aXF8) x4_aXF9)
+                         x5_aXFa)
+                        x6_aXFb)
+                       x7_aXFc)
+                      x8_aXFd)
+                     x9_aXFe)
+                    y1_aXFk)
+                   x11_aXFg)
+                  x12_aXFh)
+                 x13_aXFi)
+                x14_aXFj))
+       (f_aXF5 x10_aXFf)
+ {-# INLINE vrApplications #-}
+ vrChaperone :: Lens' OpenVRContext (Ptr VR_IVRChaperone_FnTable)
+ vrChaperone
+   f_aXFl
+   (OpenVRContext x1_aXFm
+                  x2_aXFn
+                  x3_aXFo
+                  x4_aXFp
+                  x5_aXFq
+                  x6_aXFr
+                  x7_aXFs
+                  x8_aXFt
+                  x9_aXFu
+                  x10_aXFv
+                  x11_aXFw
+                  x12_aXFx
+                  x13_aXFy
+                  x14_aXFz)
+   = (fmap
+        (\ y1_aXFA
+           -> (((((((((((((OpenVRContext x1_aXFm) y1_aXFA) x3_aXFo) x4_aXFp)
+                         x5_aXFq)
+                        x6_aXFr)
+                       x7_aXFs)
+                      x8_aXFt)
+                     x9_aXFu)
+                    x10_aXFv)
+                   x11_aXFw)
+                  x12_aXFx)
+                 x13_aXFy)
+                x14_aXFz))
+       (f_aXFl x2_aXFn)
+ {-# INLINE vrChaperone #-}
+ vrChaperoneSetup ::
+   Lens' OpenVRContext (Ptr VR_IVRChaperoneSetup_FnTable)
+ vrChaperoneSetup
+   f_aXFB
+   (OpenVRContext x1_aXFC
+                  x2_aXFD
+                  x3_aXFE
+                  x4_aXFF
+                  x5_aXFG
+                  x6_aXFH
+                  x7_aXFI
+                  x8_aXFJ
+                  x9_aXFK
+                  x10_aXFL
+                  x11_aXFM
+                  x12_aXFN
+                  x13_aXFO
+                  x14_aXFP)
+   = (fmap
+        (\ y1_aXFQ
+           -> (((((((((((((OpenVRContext x1_aXFC) x2_aXFD) y1_aXFQ) x4_aXFF)
+                         x5_aXFG)
+                        x6_aXFH)
+                       x7_aXFI)
+                      x8_aXFJ)
+                     x9_aXFK)
+                    x10_aXFL)
+                   x11_aXFM)
+                  x12_aXFN)
+                 x13_aXFO)
+                x14_aXFP))
+       (f_aXFB x3_aXFE)
+ {-# INLINE vrChaperoneSetup #-}
+ vrCompositor :: Lens' OpenVRContext (Ptr VR_IVRCompositor_FnTable)
+ vrCompositor
+   f_aXFR
+   (OpenVRContext x1_aXFS
+                  x2_aXFT
+                  x3_aXFU
+                  x4_aXFV
+                  x5_aXFW
+                  x6_aXFX
+                  x7_aXFY
+                  x8_aXFZ
+                  x9_aXG0
+                  x10_aXG1
+                  x11_aXG2
+                  x12_aXG3
+                  x13_aXG4
+                  x14_aXG5)
+   = (fmap
+        (\ y1_aXG6
+           -> (((((((((((((OpenVRContext x1_aXFS) x2_aXFT) x3_aXFU) y1_aXG6)
+                         x5_aXFW)
+                        x6_aXFX)
+                       x7_aXFY)
+                      x8_aXFZ)
+                     x9_aXG0)
+                    x10_aXG1)
+                   x11_aXG2)
+                  x12_aXG3)
+                 x13_aXG4)
+                x14_aXG5))
+       (f_aXFR x4_aXFV)
+ {-# INLINE vrCompositor #-}
+ vrDriverManager ::
+   Lens' OpenVRContext (Ptr VR_IVRDriverManager_FnTable)
+ vrDriverManager
+   f_aXG7
+   (OpenVRContext x1_aXG8
+                  x2_aXG9
+                  x3_aXGa
+                  x4_aXGb
+                  x5_aXGc
+                  x6_aXGd
+                  x7_aXGe
+                  x8_aXGf
+                  x9_aXGg
+                  x10_aXGh
+                  x11_aXGi
+                  x12_aXGj
+                  x13_aXGk
+                  x14_aXGl)
+   = (fmap
+        (\ y1_aXGm
+           -> (((((((((((((OpenVRContext x1_aXG8) x2_aXG9) x3_aXGa) x4_aXGb)
+                         x5_aXGc)
+                        x6_aXGd)
+                       x7_aXGe)
+                      x8_aXGf)
+                     x9_aXGg)
+                    x10_aXGh)
+                   x11_aXGi)
+                  x12_aXGj)
+                 y1_aXGm)
+                x14_aXGl))
+       (f_aXG7 x13_aXGk)
+ {-# INLINE vrDriverManager #-}
+ vrExtendedDisplay ::
+   Lens' OpenVRContext (Ptr VR_IVRExtendedDisplay_FnTable)
+ vrExtendedDisplay
+   f_aXGn
+   (OpenVRContext x1_aXGo
+                  x2_aXGp
+                  x3_aXGq
+                  x4_aXGr
+                  x5_aXGs
+                  x6_aXGt
+                  x7_aXGu
+                  x8_aXGv
+                  x9_aXGw
+                  x10_aXGx
+                  x11_aXGy
+                  x12_aXGz
+                  x13_aXGA
+                  x14_aXGB)
+   = (fmap
+        (\ y1_aXGC
+           -> (((((((((((((OpenVRContext x1_aXGo) x2_aXGp) x3_aXGq) x4_aXGr)
+                         x5_aXGs)
+                        x6_aXGt)
+                       x7_aXGu)
+                      y1_aXGC)
+                     x9_aXGw)
+                    x10_aXGx)
+                   x11_aXGy)
+                  x12_aXGz)
+                 x13_aXGA)
+                x14_aXGB))
+       (f_aXGn x8_aXGv)
+ {-# INLINE vrExtendedDisplay #-}
+ vrNotifications ::
+   Lens' OpenVRContext (Ptr VR_IVRNotifications_FnTable)
+ vrNotifications
+   f_aXGD
+   (OpenVRContext x1_aXGE
+                  x2_aXGF
+                  x3_aXGG
+                  x4_aXGH
+                  x5_aXGI
+                  x6_aXGJ
+                  x7_aXGK
+                  x8_aXGL
+                  x9_aXGM
+                  x10_aXGN
+                  x11_aXGO
+                  x12_aXGP
+                  x13_aXGQ
+                  x14_aXGR)
+   = (fmap
+        (\ y1_aXGS
+           -> (((((((((((((OpenVRContext x1_aXGE) x2_aXGF) x3_aXGG) x4_aXGH)
+                         x5_aXGI)
+                        x6_aXGJ)
+                       x7_aXGK)
+                      x8_aXGL)
+                     x9_aXGM)
+                    x10_aXGN)
+                   x11_aXGO)
+                  x12_aXGP)
+                 x13_aXGQ)
+                y1_aXGS))
+       (f_aXGD x14_aXGR)
+ {-# INLINE vrNotifications #-}
+ vrOverlay :: Lens' OpenVRContext (Ptr VR_IVROverlay_FnTable)
+ vrOverlay
+   f_aXGT
+   (OpenVRContext x1_aXGU
+                  x2_aXGV
+                  x3_aXGW
+                  x4_aXGX
+                  x5_aXGY
+                  x6_aXGZ
+                  x7_aXH0
+                  x8_aXH1
+                  x9_aXH2
+                  x10_aXH3
+                  x11_aXH4
+                  x12_aXH5
+                  x13_aXH6
+                  x14_aXH7)
+   = (fmap
+        (\ y1_aXH8
+           -> (((((((((((((OpenVRContext x1_aXGU) x2_aXGV) x3_aXGW) x4_aXGX)
+                         y1_aXH8)
+                        x6_aXGZ)
+                       x7_aXH0)
+                      x8_aXH1)
+                     x9_aXH2)
+                    x10_aXH3)
+                   x11_aXH4)
+                  x12_aXH5)
+                 x13_aXH6)
+                x14_aXH7))
+       (f_aXGT x5_aXGY)
+ {-# INLINE vrOverlay #-}
+ vrRenderModels ::
+   Lens' OpenVRContext (Ptr VR_IVRRenderModels_FnTable)
+ vrRenderModels
+   f_aXH9
+   (OpenVRContext x1_aXHa
+                  x2_aXHb
+                  x3_aXHc
+                  x4_aXHd
+                  x5_aXHe
+                  x6_aXHf
+                  x7_aXHg
+                  x8_aXHh
+                  x9_aXHi
+                  x10_aXHj
+                  x11_aXHk
+                  x12_aXHl
+                  x13_aXHm
+                  x14_aXHn)
+   = (fmap
+        (\ y1_aXHo
+           -> (((((((((((((OpenVRContext x1_aXHa) x2_aXHb) x3_aXHc) x4_aXHd)
+                         x5_aXHe)
+                        x6_aXHf)
+                       y1_aXHo)
+                      x8_aXHh)
+                     x9_aXHi)
+                    x10_aXHj)
+                   x11_aXHk)
+                  x12_aXHl)
+                 x13_aXHm)
+                x14_aXHn))
+       (f_aXH9 x7_aXHg)
+ {-# INLINE vrRenderModels #-}
+ vrResources :: Lens' OpenVRContext (Ptr VR_IVRResources_FnTable)
+ vrResources
+   f_aXHp
+   (OpenVRContext x1_aXHq
+                  x2_aXHr
+                  x3_aXHs
+                  x4_aXHt
+                  x5_aXHu
+                  x6_aXHv
+                  x7_aXHw
+                  x8_aXHx
+                  x9_aXHy
+                  x10_aXHz
+                  x11_aXHA
+                  x12_aXHB
+                  x13_aXHC
+                  x14_aXHD)
+   = (fmap
+        (\ y1_aXHE
+           -> (((((((((((((OpenVRContext x1_aXHq) x2_aXHr) x3_aXHs) x4_aXHt)
+                         x5_aXHu)
+                        y1_aXHE)
+                       x7_aXHw)
+                      x8_aXHx)
+                     x9_aXHy)
+                    x10_aXHz)
+                   x11_aXHA)
+                  x12_aXHB)
+                 x13_aXHC)
+                x14_aXHD))
+       (f_aXHp x6_aXHv)
+ {-# INLINE vrResources #-}
+ vrScreenshots ::
+   Lens' OpenVRContext (Ptr VR_IVRScreenshots_FnTable)
+ vrScreenshots
+   f_aXHF
+   (OpenVRContext x1_aXHG
+                  x2_aXHH
+                  x3_aXHI
+                  x4_aXHJ
+                  x5_aXHK
+                  x6_aXHL
+                  x7_aXHM
+                  x8_aXHN
+                  x9_aXHO
+                  x10_aXHP
+                  x11_aXHQ
+                  x12_aXHR
+                  x13_aXHS
+                  x14_aXHT)
+   = (fmap
+        (\ y1_aXHU
+           -> (((((((((((((OpenVRContext x1_aXHG) x2_aXHH) x3_aXHI) x4_aXHJ)
+                         x5_aXHK)
+                        x6_aXHL)
+                       x7_aXHM)
+                      x8_aXHN)
+                     x9_aXHO)
+                    x10_aXHP)
+                   x11_aXHQ)
+                  y1_aXHU)
+                 x13_aXHS)
+                x14_aXHT))
+       (f_aXHF x12_aXHR)
+ {-# INLINE vrScreenshots #-}
+ vrSettings :: Lens' OpenVRContext (Ptr VR_IVRSettings_FnTable)
+ vrSettings
+   f_aXHV
+   (OpenVRContext x1_aXHW
+                  x2_aXHX
+                  x3_aXHY
+                  x4_aXHZ
+                  x5_aXI0
+                  x6_aXI1
+                  x7_aXI2
+                  x8_aXI3
+                  x9_aXI4
+                  x10_aXI5
+                  x11_aXI6
+                  x12_aXI7
+                  x13_aXI8
+                  x14_aXI9)
+   = (fmap
+        (\ y1_aXIa
+           -> (((((((((((((OpenVRContext x1_aXHW) x2_aXHX) x3_aXHY) x4_aXHZ)
+                         x5_aXI0)
+                        x6_aXI1)
+                       x7_aXI2)
+                      x8_aXI3)
+                     y1_aXIa)
+                    x10_aXI5)
+                   x11_aXI6)
+                  x12_aXI7)
+                 x13_aXI8)
+                x14_aXI9))
+       (f_aXHV x9_aXI4)
+ {-# INLINE vrSettings #-}
+ vrSystem :: Lens' OpenVRContext (Ptr VR_IVRSystem_FnTable)
+ vrSystem
+   f_aXIb
+   (OpenVRContext x1_aXIc
+                  x2_aXId
+                  x3_aXIe
+                  x4_aXIf
+                  x5_aXIg
+                  x6_aXIh
+                  x7_aXIi
+                  x8_aXIj
+                  x9_aXIk
+                  x10_aXIl
+                  x11_aXIm
+                  x12_aXIn
+                  x13_aXIo
+                  x14_aXIp)
+   = (fmap
+        (\ y1_aXIq
+           -> (((((((((((((OpenVRContext y1_aXIq) x2_aXId) x3_aXIe) x4_aXIf)
+                         x5_aXIg)
+                        x6_aXIh)
+                       x7_aXIi)
+                      x8_aXIj)
+                     x9_aXIk)
+                    x10_aXIl)
+                   x11_aXIm)
+                  x12_aXIn)
+                 x13_aXIo)
+                x14_aXIp))
+       (f_aXIb x1_aXIc)
+ {-# INLINE vrSystem #-}
+ vrTrackedCamera ::
+   Lens' OpenVRContext (Ptr VR_IVRTrackedCamera_FnTable)
+ vrTrackedCamera
+   f_aXIr
+   (OpenVRContext x1_aXIs
+                  x2_aXIt
+                  x3_aXIu
+                  x4_aXIv
+                  x5_aXIw
+                  x6_aXIx
+                  x7_aXIy
+                  x8_aXIz
+                  x9_aXIA
+                  x10_aXIB
+                  x11_aXIC
+                  x12_aXID
+                  x13_aXIE
+                  x14_aXIF)
+   = (fmap
+        (\ y1_aXIG
+           -> (((((((((((((OpenVRContext x1_aXIs) x2_aXIt) x3_aXIu) x4_aXIv)
+                         x5_aXIw)
+                        x6_aXIx)
+                       x7_aXIy)
+                      x8_aXIz)
+                     x9_aXIA)
+                    x10_aXIB)
+                   y1_aXIG)
+                  x12_aXID)
+                 x13_aXIE)
+                x14_aXIF))
+       (f_aXIr x11_aXIC)
+ {-# INLINE vrTrackedCamera #-}
+ #+END_SRC
+
+** deriveJSON
+ See [[https://hackernoon.com/flexible-data-with-aeson-d8a23ba2169e][here]]. For a Simula example, consider the datatype
+
+ #+BEGIN_SRC haskell
+ data Const = Const
+   { constname :: Text
+   , consttype :: Text
+   , constval :: Text
+   } deriving (Show, Eq)
+ #+END_SRC
+
+ so that
+
+ #+BEGIN_SRC haskell
+ deriveJSON defaultOptions ''Const
+ #+END_SRC
+
+ expands to
+
+ #+BEGIN_SRC haskell
+ instance ToJSON Const where
+   toJSON
+     = \ value_aWVv
+         -> case value_aWVv of {
+              Const arg1_aWVw arg2_aWVx arg3_aWVy
+                -> object
+                     [((T.pack "constname") .= (toJSON arg1_aWVw)),
+                      ((T.pack "consttype") .= (toJSON arg2_aWVx)),
+                      ((T.pack "constval") .= (toJSON arg3_aWVy))] }
+   toEncoding
+     = \ value_aWVz
+         -> case value_aWVz of {
+              Const arg1_aWVA arg2_aWVB arg3_aWVC
+                -> Data.Aeson.Encoding.Internal.wrapObject
+                     (Data.Aeson.TH.commaSep
+                        [((Data.Aeson.Encoding.Internal.string "constname")
+                            Data.Aeson.Encoding.Internal.><
+                              (Data.Aeson.Encoding.Internal.colon
+                                 Data.Aeson.Encoding.Internal.>< (toEncoding arg1_aWVA))),
+                         ((Data.Aeson.Encoding.Internal.string "consttype")
+                            Data.Aeson.Encoding.Internal.><
+                              (Data.Aeson.Encoding.Internal.colon
+                                 Data.Aeson.Encoding.Internal.>< (toEncoding arg2_aWVB))),
+                         ((Data.Aeson.Encoding.Internal.string "constval")
+                            Data.Aeson.Encoding.Internal.><
+                              (Data.Aeson.Encoding.Internal.colon
+                                 Data.Aeson.Encoding.Internal.>< (toEncoding arg3_aWVC)))]) }
+ instance FromJSON Const where
+   parseJSON
+     = \ value_aWVD
+         -> case value_aWVD of
+              Object recObj_aWVE
+                -> (((Const
+                        <$>
+                          (((((Data.Aeson.TH.lookupField parseJSON) "OpenVR.TH.Const")
+                               "Const")
+                              recObj_aWVE)
+                             (T.pack "constname")))
+                       <*>
+                         (((((Data.Aeson.TH.lookupField parseJSON) "OpenVR.TH.Const")
+                              "Const")
+                             recObj_aWVE)
+                            (T.pack "consttype")))
+                      <*>
+                        (((((Data.Aeson.TH.lookupField parseJSON) "OpenVR.TH.Const")
+                             "Const")
+                            recObj_aWVE)
+                           (T.pack "constval")))
+              other_aWVF
+                -> (((Data.Aeson.TH.parseTypeMismatch' "Const") "OpenVR.TH.Const")
+                      "Object")
+                     (Data.Aeson.TH.valueConName other_aWVF)
+ #+END_SRC
+** parseOpenVRJSON
+
+We have that
+
+#+BEGIN_SRC haskell
+parseOpenVRJSON "openvr/headers/openvr_api.json"
+#+END_SRC
+
+expands to
+
+#+BEGIN_SRC haskell
+instance VRInterface VR_IVRApplications_FnTable where
+  interfaceVersion _ = "IVRApplications_006"
+  interface = vrApplications
+instance VRInterface VR_IVRChaperone_FnTable where
+  interfaceVersion _ = "IVRChaperone_003"
+  interface = vrChaperone
+instance VRInterface VR_IVRChaperoneSetup_FnTable where
+  interfaceVersion _ = "IVRChaperoneSetup_005"
+  interface = vrChaperoneSetup
+instance VRInterface VR_IVRCompositor_FnTable where
+  interfaceVersion _ = "IVRCompositor_022"
+  interface = vrCompositor
+instance VRInterface VR_IVRDriverManager_FnTable where
+  interfaceVersion _ = "IVRDriverManager_001"
+  interface = vrDriverManager
+instance VRInterface VR_IVRExtendedDisplay_FnTable where
+  interfaceVersion _ = "IVRExtendedDisplay_001"
+  interface = vrExtendedDisplay
+instance VRInterface VR_IVRNotifications_FnTable where
+  interfaceVersion _ = "IVRNotifications_002"
+  interface = vrNotifications
+instance VRInterface VR_IVROverlay_FnTable where
+  interfaceVersion _ = "IVROverlay_017"
+  interface = vrOverlay
+instance VRInterface VR_IVRRenderModels_FnTable where
+  interfaceVersion _ = "IVRRenderModels_005"
+  interface = vrRenderModels
+instance VRInterface VR_IVRResources_FnTable where
+  interfaceVersion _ = "IVRResources_001"
+  interface = vrResources
+instance VRInterface VR_IVRScreenshots_FnTable where
+  interfaceVersion _ = "IVRScreenshots_001"
+  interface = vrScreenshots
+instance VRInterface VR_IVRSettings_FnTable where
+  interfaceVersion _ = "IVRSettings_002"
+  interface = vrSettings
+instance VRInterface VR_IVRSystem_FnTable where
+  interfaceVersion _ = "IVRSystem_017"
+  interface = vrSystem
+instance VRInterface VR_IVRTrackedCamera_FnTable where
+  interfaceVersion _ = "IVRTrackedCamera_003"
+  interface = vrTrackedCamera
+k_pch_MimeType_HomeApp :: String
+k_pch_MimeType_HomeApp = "vr/home"
+k_pch_MimeType_GameTheater :: String
+k_pch_MimeType_GameTheater = "vr/game_theater"
+k_pch_Controller_Component_GDC2015 :: String
+k_pch_Controller_Component_GDC2015 = "gdc2015"
+k_pch_Controller_Component_Base :: String
+k_pch_Controller_Component_Base = "base"
+k_pch_Controller_Component_Tip :: String
+k_pch_Controller_Component_Tip = "tip"
+k_pch_Controller_Component_HandGrip :: String
+k_pch_Controller_Component_HandGrip = "handgrip"
+k_pch_Controller_Component_Status :: String
+k_pch_Controller_Component_Status = "status"
+k_pch_SteamVR_Section :: String
+k_pch_SteamVR_Section = "steamvr"
+k_pch_SteamVR_RequireHmd_String :: String
+k_pch_SteamVR_RequireHmd_String = "requireHmd"
+k_pch_SteamVR_ForcedDriverKey_String :: String
+k_pch_SteamVR_ForcedDriverKey_String = "forcedDriver"
+k_pch_SteamVR_ForcedHmdKey_String :: String
+k_pch_SteamVR_ForcedHmdKey_String = "forcedHmd"
+k_pch_SteamVR_DisplayDebug_Bool :: String
+k_pch_SteamVR_DisplayDebug_Bool = "displayDebug"
+k_pch_SteamVR_DebugProcessPipe_String :: String
+k_pch_SteamVR_DebugProcessPipe_String = "debugProcessPipe"
+k_pch_SteamVR_DisplayDebugX_Int32 :: String
+k_pch_SteamVR_DisplayDebugX_Int32 = "displayDebugX"
+k_pch_SteamVR_DisplayDebugY_Int32 :: String
+k_pch_SteamVR_DisplayDebugY_Int32 = "displayDebugY"
+k_pch_SteamVR_SendSystemButtonToAllApps_Bool :: String
+k_pch_SteamVR_SendSystemButtonToAllApps_Bool
+  = "sendSystemButtonToAllApps"
+k_pch_SteamVR_LogLevel_Int32 :: String
+k_pch_SteamVR_LogLevel_Int32 = "loglevel"
+k_pch_SteamVR_IPD_Float :: String
+k_pch_SteamVR_IPD_Float = "ipd"
+k_pch_SteamVR_Background_String :: String
+k_pch_SteamVR_Background_String = "background"
+k_pch_SteamVR_BackgroundUseDomeProjection_Bool :: String
+k_pch_SteamVR_BackgroundUseDomeProjection_Bool
+  = "backgroundUseDomeProjection"
+k_pch_SteamVR_BackgroundCameraHeight_Float :: String
+k_pch_SteamVR_BackgroundCameraHeight_Float
+  = "backgroundCameraHeight"
+k_pch_SteamVR_BackgroundDomeRadius_Float :: String
+k_pch_SteamVR_BackgroundDomeRadius_Float = "backgroundDomeRadius"
+k_pch_SteamVR_GridColor_String :: String
+k_pch_SteamVR_GridColor_String = "gridColor"
+k_pch_SteamVR_PlayAreaColor_String :: String
+k_pch_SteamVR_PlayAreaColor_String = "playAreaColor"
+k_pch_SteamVR_ShowStage_Bool :: String
+k_pch_SteamVR_ShowStage_Bool = "showStage"
+k_pch_SteamVR_ActivateMultipleDrivers_Bool :: String
+k_pch_SteamVR_ActivateMultipleDrivers_Bool
+  = "activateMultipleDrivers"
+k_pch_SteamVR_DirectMode_Bool :: String
+k_pch_SteamVR_DirectMode_Bool = "directMode"
+k_pch_SteamVR_DirectModeEdidVid_Int32 :: String
+k_pch_SteamVR_DirectModeEdidVid_Int32 = "directModeEdidVid"
+k_pch_SteamVR_DirectModeEdidPid_Int32 :: String
+k_pch_SteamVR_DirectModeEdidPid_Int32 = "directModeEdidPid"
+k_pch_SteamVR_UsingSpeakers_Bool :: String
+k_pch_SteamVR_UsingSpeakers_Bool = "usingSpeakers"
+k_pch_SteamVR_SpeakersForwardYawOffsetDegrees_Float :: String
+k_pch_SteamVR_SpeakersForwardYawOffsetDegrees_Float
+  = "speakersForwardYawOffsetDegrees"
+k_pch_SteamVR_BaseStationPowerManagement_Bool :: String
+k_pch_SteamVR_BaseStationPowerManagement_Bool
+  = "basestationPowerManagement"
+k_pch_SteamVR_NeverKillProcesses_Bool :: String
+k_pch_SteamVR_NeverKillProcesses_Bool = "neverKillProcesses"
+k_pch_SteamVR_SupersampleScale_Float :: String
+k_pch_SteamVR_SupersampleScale_Float = "supersampleScale"
+k_pch_SteamVR_AllowAsyncReprojection_Bool :: String
+k_pch_SteamVR_AllowAsyncReprojection_Bool
+  = "allowAsyncReprojection"
+k_pch_SteamVR_AllowReprojection_Bool :: String
+k_pch_SteamVR_AllowReprojection_Bool
+  = "allowInterleavedReprojection"
+k_pch_SteamVR_ForceReprojection_Bool :: String
+k_pch_SteamVR_ForceReprojection_Bool = "forceReprojection"
+k_pch_SteamVR_ForceFadeOnBadTracking_Bool :: String
+k_pch_SteamVR_ForceFadeOnBadTracking_Bool
+  = "forceFadeOnBadTracking"
+k_pch_SteamVR_DefaultMirrorView_Int32 :: String
+k_pch_SteamVR_DefaultMirrorView_Int32 = "defaultMirrorView"
+k_pch_SteamVR_ShowMirrorView_Bool :: String
+k_pch_SteamVR_ShowMirrorView_Bool = "showMirrorView"
+k_pch_SteamVR_MirrorViewGeometry_String :: String
+k_pch_SteamVR_MirrorViewGeometry_String = "mirrorViewGeometry"
+k_pch_SteamVR_StartMonitorFromAppLaunch :: String
+k_pch_SteamVR_StartMonitorFromAppLaunch
+  = "startMonitorFromAppLaunch"
+k_pch_SteamVR_StartCompositorFromAppLaunch_Bool :: String
+k_pch_SteamVR_StartCompositorFromAppLaunch_Bool
+  = "startCompositorFromAppLaunch"
+k_pch_SteamVR_StartDashboardFromAppLaunch_Bool :: String
+k_pch_SteamVR_StartDashboardFromAppLaunch_Bool
+  = "startDashboardFromAppLaunch"
+k_pch_SteamVR_StartOverlayAppsFromDashboard_Bool :: String
+k_pch_SteamVR_StartOverlayAppsFromDashboard_Bool
+  = "startOverlayAppsFromDashboard"
+k_pch_SteamVR_EnableHomeApp :: String
+k_pch_SteamVR_EnableHomeApp = "enableHomeApp"
+k_pch_SteamVR_CycleBackgroundImageTimeSec_Int32 :: String
+k_pch_SteamVR_CycleBackgroundImageTimeSec_Int32
+  = "CycleBackgroundImageTimeSec"
+k_pch_SteamVR_RetailDemo_Bool :: String
+k_pch_SteamVR_RetailDemo_Bool = "retailDemo"
+k_pch_SteamVR_IpdOffset_Float :: String
+k_pch_SteamVR_IpdOffset_Float = "ipdOffset"
+k_pch_SteamVR_AllowSupersampleFiltering_Bool :: String
+k_pch_SteamVR_AllowSupersampleFiltering_Bool
+  = "allowSupersampleFiltering"
+k_pch_SteamVR_EnableLinuxVulkanAsync_Bool :: String
+k_pch_SteamVR_EnableLinuxVulkanAsync_Bool
+  = "enableLinuxVulkanAsync"
+k_pch_SteamVR_HaveStartedTutorialForNativeChaperoneDriver_Bool ::
+  String
+k_pch_SteamVR_HaveStartedTutorialForNativeChaperoneDriver_Bool
+  = "haveStartedTutorialForNativeChaperoneDriver"
+k_pch_Lighthouse_Section :: String
+k_pch_Lighthouse_Section = "driver_lighthouse"
+k_pch_Lighthouse_DisableIMU_Bool :: String
+k_pch_Lighthouse_DisableIMU_Bool = "disableimu"
+k_pch_Lighthouse_UseDisambiguation_String :: String
+k_pch_Lighthouse_UseDisambiguation_String = "usedisambiguation"
+k_pch_Lighthouse_DisambiguationDebug_Int32 :: String
+k_pch_Lighthouse_DisambiguationDebug_Int32 = "disambiguationdebug"
+k_pch_Lighthouse_PrimaryBasestation_Int32 :: String
+k_pch_Lighthouse_PrimaryBasestation_Int32 = "primarybasestation"
+k_pch_Lighthouse_DBHistory_Bool :: String
+k_pch_Lighthouse_DBHistory_Bool = "dbhistory"
+k_pch_Lighthouse_EnableBluetooth_Bool :: String
+k_pch_Lighthouse_EnableBluetooth_Bool = "enableBluetooth"
+k_pch_Null_Section :: String
+k_pch_Null_Section = "driver_null"
+k_pch_Null_SerialNumber_String :: String
+k_pch_Null_SerialNumber_String = "serialNumber"
+k_pch_Null_ModelNumber_String :: String
+k_pch_Null_ModelNumber_String = "modelNumber"
+k_pch_Null_WindowX_Int32 :: String
+k_pch_Null_WindowX_Int32 = "windowX"
+k_pch_Null_WindowY_Int32 :: String
+k_pch_Null_WindowY_Int32 = "windowY"
+k_pch_Null_WindowWidth_Int32 :: String
+k_pch_Null_WindowWidth_Int32 = "windowWidth"
+k_pch_Null_WindowHeight_Int32 :: String
+k_pch_Null_WindowHeight_Int32 = "windowHeight"
+k_pch_Null_RenderWidth_Int32 :: String
+k_pch_Null_RenderWidth_Int32 = "renderWidth"
+k_pch_Null_RenderHeight_Int32 :: String
+k_pch_Null_RenderHeight_Int32 = "renderHeight"
+k_pch_Null_SecondsFromVsyncToPhotons_Float :: String
+k_pch_Null_SecondsFromVsyncToPhotons_Float
+  = "secondsFromVsyncToPhotons"
+k_pch_Null_DisplayFrequency_Float :: String
+k_pch_Null_DisplayFrequency_Float = "displayFrequency"
+k_pch_UserInterface_Section :: String
+k_pch_UserInterface_Section = "userinterface"
+k_pch_UserInterface_StatusAlwaysOnTop_Bool :: String
+k_pch_UserInterface_StatusAlwaysOnTop_Bool = "StatusAlwaysOnTop"
+k_pch_UserInterface_MinimizeToTray_Bool :: String
+k_pch_UserInterface_MinimizeToTray_Bool = "MinimizeToTray"
+k_pch_UserInterface_Screenshots_Bool :: String
+k_pch_UserInterface_Screenshots_Bool = "screenshots"
+k_pch_UserInterface_ScreenshotType_Int :: String
+k_pch_UserInterface_ScreenshotType_Int = "screenshotType"
+k_pch_Notifications_Section :: String
+k_pch_Notifications_Section = "notifications"
+k_pch_Notifications_DoNotDisturb_Bool :: String
+k_pch_Notifications_DoNotDisturb_Bool = "DoNotDisturb"
+k_pch_Keyboard_Section :: String
+k_pch_Keyboard_Section = "keyboard"
+k_pch_Keyboard_TutorialCompletions :: String
+k_pch_Keyboard_TutorialCompletions = "TutorialCompletions"
+k_pch_Keyboard_ScaleX :: String
+k_pch_Keyboard_ScaleX = "ScaleX"
+k_pch_Keyboard_ScaleY :: String
+k_pch_Keyboard_ScaleY = "ScaleY"
+k_pch_Keyboard_OffsetLeftX :: String
+k_pch_Keyboard_OffsetLeftX = "OffsetLeftX"
+k_pch_Keyboard_OffsetRightX :: String
+k_pch_Keyboard_OffsetRightX = "OffsetRightX"
+k_pch_Keyboard_OffsetY :: String
+k_pch_Keyboard_OffsetY = "OffsetY"
+k_pch_Keyboard_Smoothing :: String
+k_pch_Keyboard_Smoothing = "Smoothing"
+k_pch_Perf_Section :: String
+k_pch_Perf_Section = "perfcheck"
+k_pch_Perf_HeuristicActive_Bool :: String
+k_pch_Perf_HeuristicActive_Bool = "heuristicActive"
+k_pch_Perf_NotifyInHMD_Bool :: String
+k_pch_Perf_NotifyInHMD_Bool = "warnInHMD"
+k_pch_Perf_NotifyOnlyOnce_Bool :: String
+k_pch_Perf_NotifyOnlyOnce_Bool = "warnOnlyOnce"
+k_pch_Perf_AllowTimingStore_Bool :: String
+k_pch_Perf_AllowTimingStore_Bool = "allowTimingStore"
+k_pch_Perf_SaveTimingsOnExit_Bool :: String
+k_pch_Perf_SaveTimingsOnExit_Bool = "saveTimingsOnExit"
+k_pch_Perf_TestData_Float :: String
+k_pch_Perf_TestData_Float = "perfTestData"
+k_pch_Perf_LinuxGPUProfiling_Bool :: String
+k_pch_Perf_LinuxGPUProfiling_Bool = "linuxGPUProfiling"
+k_pch_CollisionBounds_Section :: String
+k_pch_CollisionBounds_Section = "collisionBounds"
+k_pch_CollisionBounds_Style_Int32 :: String
+k_pch_CollisionBounds_Style_Int32 = "CollisionBoundsStyle"
+k_pch_CollisionBounds_GroundPerimeterOn_Bool :: String
+k_pch_CollisionBounds_GroundPerimeterOn_Bool
+  = "CollisionBoundsGroundPerimeterOn"
+k_pch_CollisionBounds_CenterMarkerOn_Bool :: String
+k_pch_CollisionBounds_CenterMarkerOn_Bool
+  = "CollisionBoundsCenterMarkerOn"
+k_pch_CollisionBounds_PlaySpaceOn_Bool :: String
+k_pch_CollisionBounds_PlaySpaceOn_Bool
+  = "CollisionBoundsPlaySpaceOn"
+k_pch_CollisionBounds_FadeDistance_Float :: String
+k_pch_CollisionBounds_FadeDistance_Float
+  = "CollisionBoundsFadeDistance"
+k_pch_CollisionBounds_ColorGammaR_Int32 :: String
+k_pch_CollisionBounds_ColorGammaR_Int32
+  = "CollisionBoundsColorGammaR"
+k_pch_CollisionBounds_ColorGammaG_Int32 :: String
+k_pch_CollisionBounds_ColorGammaG_Int32
+  = "CollisionBoundsColorGammaG"
+k_pch_CollisionBounds_ColorGammaB_Int32 :: String
+k_pch_CollisionBounds_ColorGammaB_Int32
+  = "CollisionBoundsColorGammaB"
+k_pch_CollisionBounds_ColorGammaA_Int32 :: String
+k_pch_CollisionBounds_ColorGammaA_Int32
+  = "CollisionBoundsColorGammaA"
+k_pch_Camera_Section :: String
+k_pch_Camera_Section = "camera"
+k_pch_Camera_EnableCamera_Bool :: String
+k_pch_Camera_EnableCamera_Bool = "enableCamera"
+k_pch_Camera_EnableCameraInDashboard_Bool :: String
+k_pch_Camera_EnableCameraInDashboard_Bool
+  = "enableCameraInDashboard"
+k_pch_Camera_EnableCameraForCollisionBounds_Bool :: String
+k_pch_Camera_EnableCameraForCollisionBounds_Bool
+  = "enableCameraForCollisionBounds"
+k_pch_Camera_EnableCameraForRoomView_Bool :: String
+k_pch_Camera_EnableCameraForRoomView_Bool
+  = "enableCameraForRoomView"
+k_pch_Camera_BoundsColorGammaR_Int32 :: String
+k_pch_Camera_BoundsColorGammaR_Int32 = "cameraBoundsColorGammaR"
+k_pch_Camera_BoundsColorGammaG_Int32 :: String
+k_pch_Camera_BoundsColorGammaG_Int32 = "cameraBoundsColorGammaG"
+k_pch_Camera_BoundsColorGammaB_Int32 :: String
+k_pch_Camera_BoundsColorGammaB_Int32 = "cameraBoundsColorGammaB"
+k_pch_Camera_BoundsColorGammaA_Int32 :: String
+k_pch_Camera_BoundsColorGammaA_Int32 = "cameraBoundsColorGammaA"
+k_pch_Camera_BoundsStrength_Int32 :: String
+k_pch_Camera_BoundsStrength_Int32 = "cameraBoundsStrength"
+k_pch_audio_Section :: String
+k_pch_audio_Section = "audio"
+k_pch_audio_OnPlaybackDevice_String :: String
+k_pch_audio_OnPlaybackDevice_String = "onPlaybackDevice"
+k_pch_audio_OnRecordDevice_String :: String
+k_pch_audio_OnRecordDevice_String = "onRecordDevice"
+k_pch_audio_OnPlaybackMirrorDevice_String :: String
+k_pch_audio_OnPlaybackMirrorDevice_String
+  = "onPlaybackMirrorDevice"
+k_pch_audio_OffPlaybackDevice_String :: String
+k_pch_audio_OffPlaybackDevice_String = "offPlaybackDevice"
+k_pch_audio_OffRecordDevice_String :: String
+k_pch_audio_OffRecordDevice_String = "offRecordDevice"
+k_pch_audio_VIVEHDMIGain :: String
+k_pch_audio_VIVEHDMIGain = "viveHDMIGain"
+k_pch_Power_Section :: String
+k_pch_Power_Section = "power"
+k_pch_Power_PowerOffOnExit_Bool :: String
+k_pch_Power_PowerOffOnExit_Bool = "powerOffOnExit"
+k_pch_Power_TurnOffScreensTimeout_Float :: String
+k_pch_Power_TurnOffScreensTimeout_Float = "turnOffScreensTimeout"
+k_pch_Power_TurnOffControllersTimeout_Float :: String
+k_pch_Power_TurnOffControllersTimeout_Float
+  = "turnOffControllersTimeout"
+k_pch_Power_ReturnToWatchdogTimeout_Float :: String
+k_pch_Power_ReturnToWatchdogTimeout_Float
+  = "returnToWatchdogTimeout"
+k_pch_Power_AutoLaunchSteamVROnButtonPress :: String
+k_pch_Power_AutoLaunchSteamVROnButtonPress
+  = "autoLaunchSteamVROnButtonPress"
+k_pch_Power_PauseCompositorOnStandby_Bool :: String
+k_pch_Power_PauseCompositorOnStandby_Bool
+  = "pauseCompositorOnStandby"
+k_pch_Dashboard_Section :: String
+k_pch_Dashboard_Section = "dashboard"
+k_pch_Dashboard_EnableDashboard_Bool :: String
+k_pch_Dashboard_EnableDashboard_Bool = "enableDashboard"
+k_pch_Dashboard_ArcadeMode_Bool :: String
+k_pch_Dashboard_ArcadeMode_Bool = "arcadeMode"
+k_pch_modelskin_Section :: String
+k_pch_modelskin_Section = "modelskins"
+k_pch_Driver_Enable_Bool :: String
+k_pch_Driver_Enable_Bool = "enable"
+k_nDriverNone :: Int
+k_nDriverNone = 4294967295
+k_unMaxDriverDebugResponseSize :: Int
+k_unMaxDriverDebugResponseSize = 32768
+k_unTrackedDeviceIndex_Hmd :: Int
+k_unTrackedDeviceIndex_Hmd = 0
+k_unMaxTrackedDeviceCount :: Int
+k_unMaxTrackedDeviceCount = 64
+k_unTrackedDeviceIndexOther :: Int
+k_unTrackedDeviceIndexOther = 4294967294
+k_unTrackedDeviceIndexInvalid :: Int
+k_unTrackedDeviceIndexInvalid = 4294967295
+k_unMaxPropertyStringSize :: Int
+k_unMaxPropertyStringSize = 32768
+k_unControllerStateAxisCount :: Int
+k_unControllerStateAxisCount = 5
+k_unScreenshotHandleInvalid :: Int
+k_unScreenshotHandleInvalid = 0
+k_unMaxApplicationKeyLength :: Int
+k_unMaxApplicationKeyLength = 128
+k_unVROverlayMaxKeyLength :: Int
+k_unVROverlayMaxKeyLength = 128
+k_unVROverlayMaxNameLength :: Int
+k_unVROverlayMaxNameLength = 128
+k_unMaxOverlayCount :: Int
+k_unMaxOverlayCount = 64
+k_unMaxOverlayIntersectionMaskPrimitivesCount :: Int
+k_unMaxOverlayIntersectionMaskPrimitivesCount = 32
+k_unNotificationTextMaxSize :: Int
+k_unNotificationTextMaxSize = 256
+k_unMaxSettingsKeyLength :: Int
+k_unMaxSettingsKeyLength = 128
+#+END_SRC
+
+
+** QWERTY COMMENT makeVrCall
+
+Consider
+
+#+BEGIN_SRC haskell
+makeVrCall 'ivrCompositorSubmit_ "ivrCompositorSubmit" 
+#+END_SRC
+
+To understand what this expands to, we can work backwards from the function =vr::IVRCompositor::Submit(..)= from [[https://github.com/ValveSoftware/openvr/blob/167e26e4b9b352614c5f3a83a8434b185f63ed0f/headers/openvr.h#L2343][openvr.h]]:
+
+#+BEGIN_SRC C++
+namespace vr
+{
+  class IVRCompositor
+  {
+  public:
+    //...
+    virtual EVRCompositorError Submit( EVREye eEye, const Texture_t *pTexture, const VRTextureBounds_t* pBounds = 0, EVRSubmitFlags nSubmitFlags = Submit_Default ) = 0;
+    //...
+  };
+}
+
+#+END_SRC
+
+1. *Virtual table.* Since =Submit(..)= is =virtual=, our C++ compiler will implicitly insert a (static) pointer to a virtual table [[https://en.wikipedia.org/wiki/Virtual_method_table][virtual table]] in =IVRCompositor=. This virtual table is itself an array of pointers to (virtual) functions.  It contains the addresses of functions which implement the =virtual= methods, so that the proper one can be called at runtime.
+2. *Virtual pointer (implicit instance variable of IVRCompositor).* If =instanceIVRCompositor= is an instance of =vr::IVRCompositor=, then our C++ compiler will implicitly create a pointer to the virtual table described in (1) and jam it as an instance variable of =instanceIVRCompositor=. This virtual pointer can be retrieved via the =this= pointer in C++.
+
+With this in mind, consider
+
+#+BEGIN_SRC haskell
+-- Internal.chs
+{#fun VR_IVRCompositor_FnTable->Submit as ivrCompositorSubmit_
+      { coerce `VR_IVRCompositor_FnTable'      -- <-- virtual table
+      , castPtr `Ptr VR_IVRCompositor_FnTable' -- <-- virtual pointer to virtual table
+      , `EVREye'
+      , `TexturePtr'
+      , `VRTextureBounds_t'
+, `EVRSubmitFlags' } -> `EVRCompositorError' #}
+#+END_SRC
+
+The function =ivrCompositorSubmit_= emulates a C++ call to =vr::IVRCompositor::Submit(..)=. It requires us to supply as first argument a =VR_IVRCompositor_FnTable= (which would normally be supplied as an implicit static member of =IVRCompositor=), and as second argument a =Ptr VR_IVRCompositor_FnTable= (which would normally be accessed via =this=, which is implicitly added as the first argument to C++ instance method calls).
+
+In order to get around the cumbersome process of supplying these first two arguments, Simula provides =ivrCompositorSubmit= via
+
+#+BEGIN_SRC haskell
+makeVrCall 'ivrCompositorSubmit_ "ivrCompositorSubmit"
+#+END_SRC
+
+which creates a version of =ivrCompositorSubmit_= that is /automatically/ supplied with its first two arguments. But where do these arguments come from?
+
+1. *Retrieving the first (virtual table) argument.* The first argument (=VR_IVRCompositor_FnTable=) is supplied
+
+2. *Retrieving the second (virtual pointer to virtual table) argument.* The second argument =Ptr VR_IVRCompositor_FnTable= is supplied via
+
+#+BEGIN_SRC haskell
+data OpenVRContext = OpenVRContext
+  { _vrSystem :: Ptr VR_IVRSystem_FnTable
+  , _vrChaperone :: Ptr VR_IVRChaperone_FnTable
+  , _vrChaperoneSetup :: Ptr VR_IVRChaperoneSetup_FnTable
+  , _vrCompositor :: Ptr VR_IVRCompositor_FnTable
+  , _vrOverlay :: Ptr VR_IVROverlay_FnTable
+  , _vrResources :: Ptr VR_IVRResources_FnTable
+  , _vrRenderModels :: Ptr VR_IVRRenderModels_FnTable
+  , _vrExtendedDisplay :: Ptr VR_IVRExtendedDisplay_FnTable
+  , _vrSettings :: Ptr VR_IVRSettings_FnTable
+  , _vrApplications :: Ptr VR_IVRApplications_FnTable
+  , _vrTrackedCamera :: Ptr VR_IVRTrackedCamera_FnTable
+  , _vrScreenshots :: Ptr VR_IVRScreenshots_FnTable
+  , _vrDriverManager :: Ptr VR_IVRDriverManager_FnTable
+  , _vrNotifications :: Ptr VR_IVRNotifications_FnTable }
+#+END_SRC
+
+There is /one/ global =OpenVRContext= that is generated when Simula launches, which essentially contains one instance each of the OpenVR classes used throughout the program. 
+
+An example of a full expansion is as follows:
+
+#+BEGIN_SRC haskell
+makeVrCall 'ivrCompositorSubmit_ "ivrCompositorSubmit"
+#+END_SRC
+
+expands to
+
+#+BEGIN_SRC haskell
+ivrCompositorSubmit ::
+  EVREye
+  -> TexturePtr
+     -> VRTextureBounds_t -> EVRSubmitFlags -> IO EVRCompositorError
+ivrCompositorSubmit
+  = \ x_aY6M x_aY6N x_aY6O x_aY6P
+      -> do ctx_aY6Q <- getOpenVRContext        -- <-- vpointer
+            let ptr_aY6S = (view interface) ctx -- <-- vtable
+            vtbl_aY6R <- peek ptr_aY6S
+            (((((ivrCompositorSubmit_ vtbl_aY6R) ptr_aY6S) x_aY6M) x_aY6N)
+               x_aY6O)
+              x_aY6P
+#+END_SRC
+* Techniques for Viewing TH Output
+** -ddump-splices  
+*** As a cabal option
+
+In =*.cabal= or =package.yaml=, add
+
+#+BEGIN_SRC yaml
+ghc-options: -ddump-splices
+#+END_SRC
+
+After building, stack generates =*.dump-*= files inside =.stack-work=, which can be retrieved via
+
+#+BEGIN_SRC shell
+$ find . -name "*.dump-*"
+#+END_SRC
+
+Setting this option also causes TH splices to be displayed first thing to the console when launching =stack ghci=.
+
+*** As a GHCi Option
+
+ #+BEGIN_SRC haskell
+ *OpenVR.Interface> :set -ddump-splices
+ *OpenVR.Interface> :l src/OpenVR/Interface.hs -- this will dump the splices of Interface.hs to the REPL
+ #+END_SRC
+**** COMMENT Output
+ #+BEGIN_SRC haskell
+ *OpenVR.TH OpenVR OpenVR.Interface OpenVR.Internal OpenVR.TH> :l src/OpenVR/Interface.hs
+ [1 of 3] Compiling OpenVR.Internal  ( /home/george/Simula/simula-openvr/.stack-work/dist/x86_64-linux-ni
+ x/Cabal-2.0.1.0/build/OpenVR/Internal.hs, interpreted )                                                
+ [2 of 3] Compiling OpenVR.TH        ( /home/george/Simula/simula-openvr/src/OpenVR/TH.hs, interpreted )
+ /home/george/Simula/simula-openvr/src/OpenVR/TH.hs:40:1-61: Splicing declarations
+     deriveJSON defaultOptions {omitNothingFields = True} ''Method
+   ======>
+     instance ToJSON Method where
+       toJSON
+         = \ value_aWST
+             -> case value_aWST of {
+                  Method arg1_aWSU arg2_aWSV arg3_aWSW arg4_aWSX
+                    -> object
+                         ((catMaybes
+                             [((\ x_aWSY -> ((T.pack "params") .= (toJSON x_aWSY)))
+                                 <$> arg4_aWSX)])
+                            ++
+                              [((T.pack "classname") .= (toJSON arg1_aWSU)),
+                               ((T.pack "methodname") .= (toJSON arg2_aWSV)),
+                               ((T.pack "returntype") .= (toJSON arg3_aWSW))]) }
+       toEncoding
+         = \ value_aWSZ
+             -> case value_aWSZ of {
+                  Method arg1_aWT0 arg2_aWT1 arg3_aWT2 arg4_aWT3
+                    -> Data.Aeson.Encoding.Internal.wrapObject
+                         (Data.Aeson.TH.commaSep
+                            ((catMaybes
+                                [((\ x_aWT4
+                                     -> ((Data.Aeson.Encoding.Internal.string "params")
+                                           Data.Aeson.Encoding.Internal.><
+                                             (Data.Aeson.Encoding.Internal.colon
+                                                Data.Aeson.Encoding.Internal.><
+                                                  (toEncoding x_aWT4))))
+                                    <$> arg4_aWT3)])
+                               ++
+                                 [((Data.Aeson.Encoding.Internal.string "classname")
+                                     Data.Aeson.Encoding.Internal.><
+                                       (Data.Aeson.Encoding.Internal.colon
+                                          Data.Aeson.Encoding.Internal.>< (toEncoding arg1_aWT0))),
+                                  ((Data.Aeson.Encoding.Internal.string "methodname")
+                                     Data.Aeson.Encoding.Internal.><
+                                       (Data.Aeson.Encoding.Internal.colon
+                                          Data.Aeson.Encoding.Internal.>< (toEncoding arg2_aWT1))),
+                                  ((Data.Aeson.Encoding.Internal.string "returntype")
+                                     Data.Aeson.Encoding.Internal.><
+                                       (Data.Aeson.Encoding.Internal.colon
+                                          Data.Aeson.Encoding.Internal.><
+                                            (toEncoding arg3_aWT2)))])) }
+     instance FromJSON Method where
+       parseJSON
+         = \ value_aWT5
+             -> case value_aWT5 of
+                  Object recObj_aWT6
+                    -> ((((Method
+                             <$>
+                               (((((Data.Aeson.TH.lookupField parseJSON) "OpenVR.TH.Method")
+                                    "Method")
+                                   recObj_aWT6)
+                                  (T.pack "classname")))
+                            <*>
+                              (((((Data.Aeson.TH.lookupField parseJSON) "OpenVR.TH.Method")
+                                   "Method")
+                                  recObj_aWT6)
+                                 (T.pack "methodname")))
+                           <*>
+                             (((((Data.Aeson.TH.lookupField parseJSON) "OpenVR.TH.Method")
+                                  "Method")
+                                 recObj_aWT6)
+                                (T.pack "returntype")))
+                          <*>
+                            (((((Data.Aeson.TH.lookupField parseJSON) "OpenVR.TH.Method")
+                                 "Method")
+                                recObj_aWT6)
+                               (T.pack "params")))
+                  other_aWT7
+                    -> (((Data.Aeson.TH.parseTypeMismatch' "Method")
+                           "OpenVR.TH.Method")
+                          "Object")
+                         (Data.Aeson.TH.valueConName other_aWT7)
+ /home/george/Simula/simula-openvr/src/OpenVR/TH.hs:41:1-33: Splicing declarations
+     deriveJSON defaultOptions ''Const
+   ======>
+     instance ToJSON Const where
+       toJSON
+         = \ value_aWVv
+             -> case value_aWVv of {
+                  Const arg1_aWVw arg2_aWVx arg3_aWVy
+                    -> object
+                         [((T.pack "constname") .= (toJSON arg1_aWVw)),
+                          ((T.pack "consttype") .= (toJSON arg2_aWVx)),
+                          ((T.pack "constval") .= (toJSON arg3_aWVy))] }
+       toEncoding
+         = \ value_aWVz
+             -> case value_aWVz of {
+                  Const arg1_aWVA arg2_aWVB arg3_aWVC
+                    -> Data.Aeson.Encoding.Internal.wrapObject
+                         (Data.Aeson.TH.commaSep
+                            [((Data.Aeson.Encoding.Internal.string "constname")
+                                Data.Aeson.Encoding.Internal.><
+                                  (Data.Aeson.Encoding.Internal.colon
+                                     Data.Aeson.Encoding.Internal.>< (toEncoding arg1_aWVA))),
+                             ((Data.Aeson.Encoding.Internal.string "consttype")
+                                Data.Aeson.Encoding.Internal.><
+                                  (Data.Aeson.Encoding.Internal.colon
+                                     Data.Aeson.Encoding.Internal.>< (toEncoding arg2_aWVB))),
+                             ((Data.Aeson.Encoding.Internal.string "constval")
+                                Data.Aeson.Encoding.Internal.><
+                                  (Data.Aeson.Encoding.Internal.colon
+                                     Data.Aeson.Encoding.Internal.>< (toEncoding arg3_aWVC)))]) }
+     instance FromJSON Const where
+       parseJSON
+         = \ value_aWVD
+             -> case value_aWVD of
+                  Object recObj_aWVE
+                    -> (((Const
+                            <$>
+                              (((((Data.Aeson.TH.lookupField parseJSON) "OpenVR.TH.Const")
+                                   "Const")
+                                  recObj_aWVE)
+                                 (T.pack "constname")))
+                           <*>
+                             (((((Data.Aeson.TH.lookupField parseJSON) "OpenVR.TH.Const")
+                                  "Const")
+                                 recObj_aWVE)
+                                (T.pack "consttype")))
+                          <*>
+                            (((((Data.Aeson.TH.lookupField parseJSON) "OpenVR.TH.Const")
+                                 "Const")
+                                recObj_aWVE)
+                               (T.pack "constval")))
+                  other_aWVF
+                    -> (((Data.Aeson.TH.parseTypeMismatch' "Const") "OpenVR.TH.Const")
+                          "Object")
+                         (Data.Aeson.TH.valueConName other_aWVF)
+ /home/george/Simula/simula-openvr/src/OpenVR/TH.hs:42:1-37: Splicing declarations
+     deriveJSON defaultOptions ''OpenVRAPI
+   ======>
+     instance ToJSON OpenVRAPI where
+       toJSON
+         = \ value_aWXx
+             -> case value_aWXx of {
+                  OpenVRAPI arg1_aWXy arg2_aWXz arg3_aWXA arg4_aWXB arg5_aWXC
+                    -> object
+                         [((T.pack "typedefs") .= (toJSON arg1_aWXy)),
+                          ((T.pack "enums") .= (toJSON arg2_aWXz)),
+                          ((T.pack "consts") .= (toJSON arg3_aWXA)),
+                          ((T.pack "structs") .= (toJSON arg4_aWXB)),
+                          ((T.pack "methods") .= (toJSON arg5_aWXC))] }
+       toEncoding
+         = \ value_aWXD
+             -> case value_aWXD of {
+                  OpenVRAPI arg1_aWXE arg2_aWXF arg3_aWXG arg4_aWXH arg5_aWXI
+                    -> Data.Aeson.Encoding.Internal.wrapObject
+                         (Data.Aeson.TH.commaSep
+                            [((Data.Aeson.Encoding.Internal.string "typedefs")
+                                Data.Aeson.Encoding.Internal.><
+                                  (Data.Aeson.Encoding.Internal.colon
+                                     Data.Aeson.Encoding.Internal.>< (toEncoding arg1_aWXE))),
+                             ((Data.Aeson.Encoding.Internal.string "enums")
+                                Data.Aeson.Encoding.Internal.><
+                                  (Data.Aeson.Encoding.Internal.colon
+                                     Data.Aeson.Encoding.Internal.>< (toEncoding arg2_aWXF))),
+                             ((Data.Aeson.Encoding.Internal.string "consts")
+                                Data.Aeson.Encoding.Internal.><
+                                  (Data.Aeson.Encoding.Internal.colon
+                                     Data.Aeson.Encoding.Internal.>< (toEncoding arg3_aWXG))),
+                             ((Data.Aeson.Encoding.Internal.string "structs")
+                                Data.Aeson.Encoding.Internal.><
+                                  (Data.Aeson.Encoding.Internal.colon
+                                     Data.Aeson.Encoding.Internal.>< (toEncoding arg4_aWXH))),
+                             ((Data.Aeson.Encoding.Internal.string "methods")
+                                Data.Aeson.Encoding.Internal.><
+                                  (Data.Aeson.Encoding.Internal.colon
+                                     Data.Aeson.Encoding.Internal.>< (toEncoding arg5_aWXI)))]) }
+     instance FromJSON OpenVRAPI where
+       parseJSON
+         = \ value_aWXJ
+             -> case value_aWXJ of
+                  Object recObj_aWXK
+                    -> (((((OpenVRAPI
+                              <$>
+                                (((((Data.Aeson.TH.lookupField parseJSON) "OpenVR.TH.OpenVRAPI")
+                                     "OpenVRAPI")
+                                    recObj_aWXK)
+                                   (T.pack "typedefs")))
+                             <*>
+                               (((((Data.Aeson.TH.lookupField parseJSON) "OpenVR.TH.OpenVRAPI")
+                                    "OpenVRAPI")
+                                   recObj_aWXK)
+                                  (T.pack "enums")))
+                            <*>
+                              (((((Data.Aeson.TH.lookupField parseJSON) "OpenVR.TH.OpenVRAPI")
+                                   "OpenVRAPI")
+                                  recObj_aWXK)
+                                 (T.pack "consts")))
+                           <*>
+                             (((((Data.Aeson.TH.lookupField parseJSON) "OpenVR.TH.OpenVRAPI")
+                                  "OpenVRAPI")
+                                 recObj_aWXK)
+                                (T.pack "structs")))
+                          <*>
+                            (((((Data.Aeson.TH.lookupField parseJSON) "OpenVR.TH.OpenVRAPI")
+                                 "OpenVRAPI")
+                                recObj_aWXK)
+                               (T.pack "methods")))
+                  other_aWXL
+                    -> (((Data.Aeson.TH.parseTypeMismatch' "OpenVRAPI")
+                           "OpenVR.TH.OpenVRAPI")
+                          "Object")
+                         (Data.Aeson.TH.valueConName other_aWXL)
+ [3 of 3] Compiling OpenVR.Interface ( src/OpenVR/Interface.hs, interpreted )
+ src/OpenVR/Interface.hs:30:1-26: Splicing declarations
+     makeLenses ''OpenVRContext
+   ======>
+     vrApplications ::
+       Lens' OpenVRContext (Ptr VR_IVRApplications_FnTable)
+     vrApplications
+       f_aXF5
+       (OpenVRContext x1_aXF6
+                      x2_aXF7
+                      x3_aXF8
+                      x4_aXF9
+                      x5_aXFa
+                      x6_aXFb
+                      x7_aXFc
+                      x8_aXFd
+                      x9_aXFe
+                      x10_aXFf
+                      x11_aXFg
+                      x12_aXFh
+                      x13_aXFi
+                      x14_aXFj)
+       = (fmap
+            (\ y1_aXFk
+               -> (((((((((((((OpenVRContext x1_aXF6) x2_aXF7) x3_aXF8) x4_aXF9)
+                             x5_aXFa)
+                            x6_aXFb)
+                           x7_aXFc)
+                          x8_aXFd)
+                         x9_aXFe)
+                        y1_aXFk)
+                       x11_aXFg)
+                      x12_aXFh)
+                     x13_aXFi)
+                    x14_aXFj))
+           (f_aXF5 x10_aXFf)
+     {-# INLINE vrApplications #-}
+     vrChaperone :: Lens' OpenVRContext (Ptr VR_IVRChaperone_FnTable)
+     vrChaperone
+       f_aXFl
+       (OpenVRContext x1_aXFm
+                      x2_aXFn
+                      x3_aXFo
+                      x4_aXFp
+                      x5_aXFq
+                      x6_aXFr
+                      x7_aXFs
+                      x8_aXFt
+                      x9_aXFu
+                      x10_aXFv
+                      x11_aXFw
+                      x12_aXFx
+                      x13_aXFy
+                      x14_aXFz)
+       = (fmap
+            (\ y1_aXFA
+               -> (((((((((((((OpenVRContext x1_aXFm) y1_aXFA) x3_aXFo) x4_aXFp)
+                             x5_aXFq)
+                            x6_aXFr)
+                           x7_aXFs)
+                          x8_aXFt)
+                         x9_aXFu)
+                        x10_aXFv)
+                       x11_aXFw)
+                      x12_aXFx)
+                     x13_aXFy)
+                    x14_aXFz))
+           (f_aXFl x2_aXFn)
+     {-# INLINE vrChaperone #-}
+     vrChaperoneSetup ::
+       Lens' OpenVRContext (Ptr VR_IVRChaperoneSetup_FnTable)
+     vrChaperoneSetup
+       f_aXFB
+       (OpenVRContext x1_aXFC
+                      x2_aXFD
+                      x3_aXFE
+                      x4_aXFF
+                      x5_aXFG
+                      x6_aXFH
+                      x7_aXFI
+                      x8_aXFJ
+                      x9_aXFK
+                      x10_aXFL
+                      x11_aXFM
+                      x12_aXFN
+                      x13_aXFO
+                      x14_aXFP)
+       = (fmap
+            (\ y1_aXFQ
+               -> (((((((((((((OpenVRContext x1_aXFC) x2_aXFD) y1_aXFQ) x4_aXFF)
+                             x5_aXFG)
+                            x6_aXFH)
+                           x7_aXFI)
+                          x8_aXFJ)
+                         x9_aXFK)
+                        x10_aXFL)
+                       x11_aXFM)
+                      x12_aXFN)
+                     x13_aXFO)
+                    x14_aXFP))
+           (f_aXFB x3_aXFE)
+     {-# INLINE vrChaperoneSetup #-}
+     vrCompositor :: Lens' OpenVRContext (Ptr VR_IVRCompositor_FnTable)
+     vrCompositor
+       f_aXFR
+       (OpenVRContext x1_aXFS
+                      x2_aXFT
+                      x3_aXFU
+                      x4_aXFV
+                      x5_aXFW
+                      x6_aXFX
+                      x7_aXFY
+                      x8_aXFZ
+                      x9_aXG0
+                      x10_aXG1
+                      x11_aXG2
+                      x12_aXG3
+                      x13_aXG4
+                      x14_aXG5)
+       = (fmap
+            (\ y1_aXG6
+               -> (((((((((((((OpenVRContext x1_aXFS) x2_aXFT) x3_aXFU) y1_aXG6)
+                             x5_aXFW)
+                            x6_aXFX)
+                           x7_aXFY)
+                          x8_aXFZ)
+                         x9_aXG0)
+                        x10_aXG1)
+                       x11_aXG2)
+                      x12_aXG3)
+                     x13_aXG4)
+                    x14_aXG5))
+           (f_aXFR x4_aXFV)
+     {-# INLINE vrCompositor #-}
+     vrDriverManager ::
+       Lens' OpenVRContext (Ptr VR_IVRDriverManager_FnTable)
+     vrDriverManager
+       f_aXG7
+       (OpenVRContext x1_aXG8
+                      x2_aXG9
+                      x3_aXGa
+                      x4_aXGb
+                      x5_aXGc
+                      x6_aXGd
+                      x7_aXGe
+                      x8_aXGf
+                      x9_aXGg
+                      x10_aXGh
+                      x11_aXGi
+                      x12_aXGj
+                      x13_aXGk
+                      x14_aXGl)
+       = (fmap
+            (\ y1_aXGm
+               -> (((((((((((((OpenVRContext x1_aXG8) x2_aXG9) x3_aXGa) x4_aXGb)
+                             x5_aXGc)
+                            x6_aXGd)
+                           x7_aXGe)
+                          x8_aXGf)
+                         x9_aXGg)
+                        x10_aXGh)
+                       x11_aXGi)
+                      x12_aXGj)
+                     y1_aXGm)
+                    x14_aXGl))
+           (f_aXG7 x13_aXGk)
+     {-# INLINE vrDriverManager #-}
+     vrExtendedDisplay ::
+       Lens' OpenVRContext (Ptr VR_IVRExtendedDisplay_FnTable)
+     vrExtendedDisplay
+       f_aXGn
+       (OpenVRContext x1_aXGo
+                      x2_aXGp
+                      x3_aXGq
+                      x4_aXGr
+                      x5_aXGs
+                      x6_aXGt
+                      x7_aXGu
+                      x8_aXGv
+                      x9_aXGw
+                      x10_aXGx
+                      x11_aXGy
+                      x12_aXGz
+                      x13_aXGA
+                      x14_aXGB)
+       = (fmap
+            (\ y1_aXGC
+               -> (((((((((((((OpenVRContext x1_aXGo) x2_aXGp) x3_aXGq) x4_aXGr)
+                             x5_aXGs)
+                            x6_aXGt)
+                           x7_aXGu)
+                          y1_aXGC)
+                         x9_aXGw)
+                        x10_aXGx)
+                       x11_aXGy)
+                      x12_aXGz)
+                     x13_aXGA)
+                    x14_aXGB))
+           (f_aXGn x8_aXGv)
+     {-# INLINE vrExtendedDisplay #-}
+     vrNotifications ::
+       Lens' OpenVRContext (Ptr VR_IVRNotifications_FnTable)
+     vrNotifications
+       f_aXGD
+       (OpenVRContext x1_aXGE
+                      x2_aXGF
+                      x3_aXGG
+                      x4_aXGH
+                      x5_aXGI
+                      x6_aXGJ
+                      x7_aXGK
+                      x8_aXGL
+                      x9_aXGM
+                      x10_aXGN
+                      x11_aXGO
+                      x12_aXGP
+                      x13_aXGQ
+                      x14_aXGR)
+       = (fmap
+            (\ y1_aXGS
+               -> (((((((((((((OpenVRContext x1_aXGE) x2_aXGF) x3_aXGG) x4_aXGH)
+                             x5_aXGI)
+                            x6_aXGJ)
+                           x7_aXGK)
+                          x8_aXGL)
+                         x9_aXGM)
+                        x10_aXGN)
+                       x11_aXGO)
+                      x12_aXGP)
+                     x13_aXGQ)
+                    y1_aXGS))
+           (f_aXGD x14_aXGR)
+     {-# INLINE vrNotifications #-}
+     vrOverlay :: Lens' OpenVRContext (Ptr VR_IVROverlay_FnTable)
+     vrOverlay
+       f_aXGT
+       (OpenVRContext x1_aXGU
+                      x2_aXGV
+                      x3_aXGW
+                      x4_aXGX
+                      x5_aXGY
+                      x6_aXGZ
+                      x7_aXH0
+                      x8_aXH1
+                      x9_aXH2
+                      x10_aXH3
+                      x11_aXH4
+                      x12_aXH5
+                      x13_aXH6
+                      x14_aXH7)
+       = (fmap
+            (\ y1_aXH8
+               -> (((((((((((((OpenVRContext x1_aXGU) x2_aXGV) x3_aXGW) x4_aXGX)
+                             y1_aXH8)
+                            x6_aXGZ)
+                           x7_aXH0)
+                          x8_aXH1)
+                         x9_aXH2)
+                        x10_aXH3)
+                       x11_aXH4)
+                      x12_aXH5)
+                     x13_aXH6)
+                    x14_aXH7))
+           (f_aXGT x5_aXGY)
+     {-# INLINE vrOverlay #-}
+     vrRenderModels ::
+       Lens' OpenVRContext (Ptr VR_IVRRenderModels_FnTable)
+     vrRenderModels
+       f_aXH9
+       (OpenVRContext x1_aXHa
+                      x2_aXHb
+                      x3_aXHc
+                      x4_aXHd
+                      x5_aXHe
+                      x6_aXHf
+                      x7_aXHg
+                      x8_aXHh
+                      x9_aXHi
+                      x10_aXHj
+                      x11_aXHk
+                      x12_aXHl
+                      x13_aXHm
+                      x14_aXHn)
+       = (fmap
+            (\ y1_aXHo
+               -> (((((((((((((OpenVRContext x1_aXHa) x2_aXHb) x3_aXHc) x4_aXHd)
+                             x5_aXHe)
+                            x6_aXHf)
+                           y1_aXHo)
+                          x8_aXHh)
+                         x9_aXHi)
+                        x10_aXHj)
+                       x11_aXHk)
+                      x12_aXHl)
+                     x13_aXHm)
+                    x14_aXHn))
+           (f_aXH9 x7_aXHg)
+     {-# INLINE vrRenderModels #-}
+     vrResources :: Lens' OpenVRContext (Ptr VR_IVRResources_FnTable)
+     vrResources
+       f_aXHp
+       (OpenVRContext x1_aXHq
+                      x2_aXHr
+                      x3_aXHs
+                      x4_aXHt
+                      x5_aXHu
+                      x6_aXHv
+                      x7_aXHw
+                      x8_aXHx
+                      x9_aXHy
+                      x10_aXHz
+                      x11_aXHA
+                      x12_aXHB
+                      x13_aXHC
+                      x14_aXHD)
+       = (fmap
+            (\ y1_aXHE
+               -> (((((((((((((OpenVRContext x1_aXHq) x2_aXHr) x3_aXHs) x4_aXHt)
+                             x5_aXHu)
+                            y1_aXHE)
+                           x7_aXHw)
+                          x8_aXHx)
+                         x9_aXHy)
+                        x10_aXHz)
+                       x11_aXHA)
+                      x12_aXHB)
+                     x13_aXHC)
+                    x14_aXHD))
+           (f_aXHp x6_aXHv)
+     {-# INLINE vrResources #-}
+     vrScreenshots ::
+       Lens' OpenVRContext (Ptr VR_IVRScreenshots_FnTable)
+     vrScreenshots
+       f_aXHF
+       (OpenVRContext x1_aXHG
+                      x2_aXHH
+                      x3_aXHI
+                      x4_aXHJ
+                      x5_aXHK
+                      x6_aXHL
+                      x7_aXHM
+                      x8_aXHN
+                      x9_aXHO
+                      x10_aXHP
+                      x11_aXHQ
+                      x12_aXHR
+                      x13_aXHS
+                      x14_aXHT)
+       = (fmap
+            (\ y1_aXHU
+               -> (((((((((((((OpenVRContext x1_aXHG) x2_aXHH) x3_aXHI) x4_aXHJ)
+                             x5_aXHK)
+                            x6_aXHL)
+                           x7_aXHM)
+                          x8_aXHN)
+                         x9_aXHO)
+                        x10_aXHP)
+                       x11_aXHQ)
+                      y1_aXHU)
+                     x13_aXHS)
+                    x14_aXHT))
+           (f_aXHF x12_aXHR)
+     {-# INLINE vrScreenshots #-}
+     vrSettings :: Lens' OpenVRContext (Ptr VR_IVRSettings_FnTable)
+     vrSettings
+       f_aXHV
+       (OpenVRContext x1_aXHW
+                      x2_aXHX
+                      x3_aXHY
+                      x4_aXHZ
+                      x5_aXI0
+                      x6_aXI1
+                      x7_aXI2
+                      x8_aXI3
+                      x9_aXI4
+                      x10_aXI5
+                      x11_aXI6
+                      x12_aXI7
+                      x13_aXI8
+                      x14_aXI9)
+       = (fmap
+            (\ y1_aXIa
+               -> (((((((((((((OpenVRContext x1_aXHW) x2_aXHX) x3_aXHY) x4_aXHZ)
+                             x5_aXI0)
+                            x6_aXI1)
+                           x7_aXI2)
+                          x8_aXI3)
+                         y1_aXIa)
+                        x10_aXI5)
+                       x11_aXI6)
+                      x12_aXI7)
+                     x13_aXI8)
+                    x14_aXI9))
+           (f_aXHV x9_aXI4)
+     {-# INLINE vrSettings #-}
+     vrSystem :: Lens' OpenVRContext (Ptr VR_IVRSystem_FnTable)
+     vrSystem
+       f_aXIb
+       (OpenVRContext x1_aXIc
+                      x2_aXId
+                      x3_aXIe
+                      x4_aXIf
+                      x5_aXIg
+                      x6_aXIh
+                      x7_aXIi
+                      x8_aXIj
+                      x9_aXIk
+                      x10_aXIl
+                      x11_aXIm
+                      x12_aXIn
+                      x13_aXIo
+                      x14_aXIp)
+       = (fmap
+            (\ y1_aXIq
+               -> (((((((((((((OpenVRContext y1_aXIq) x2_aXId) x3_aXIe) x4_aXIf)
+                             x5_aXIg)
+                            x6_aXIh)
+                           x7_aXIi)
+                          x8_aXIj)
+                         x9_aXIk)
+                        x10_aXIl)
+                       x11_aXIm)
+                      x12_aXIn)
+                     x13_aXIo)
+                    x14_aXIp))
+           (f_aXIb x1_aXIc)
+     {-# INLINE vrSystem #-}
+     vrTrackedCamera ::
+       Lens' OpenVRContext (Ptr VR_IVRTrackedCamera_FnTable)
+     vrTrackedCamera
+       f_aXIr
+       (OpenVRContext x1_aXIs
+                      x2_aXIt
+                      x3_aXIu
+                      x4_aXIv
+                      x5_aXIw
+                      x6_aXIx
+                      x7_aXIy
+                      x8_aXIz
+                      x9_aXIA
+                      x10_aXIB
+                      x11_aXIC
+                      x12_aXID
+                      x13_aXIE
+                      x14_aXIF)
+       = (fmap
+            (\ y1_aXIG
+               -> (((((((((((((OpenVRContext x1_aXIs) x2_aXIt) x3_aXIu) x4_aXIv)
+                             x5_aXIw)
+                            x6_aXIx)
+                           x7_aXIy)
+                          x8_aXIz)
+                         x9_aXIA)
+                        x10_aXIB)
+                       y1_aXIG)
+                      x12_aXID)
+                     x13_aXIE)
+                    x14_aXIF))
+           (f_aXIr x11_aXIC)
+     {-# INLINE vrTrackedCamera #-}
+
+ src/OpenVR/Interface.hs:36:1-48: Splicing declarations
+     parseOpenVRJSON "openvr/headers/openvr_api.json"
+   ======>
+     instance VRInterface VR_IVRApplications_FnTable where
+       interfaceVersion _ = "IVRApplications_006"
+       interface = vrApplications
+     instance VRInterface VR_IVRChaperone_FnTable where
+       interfaceVersion _ = "IVRChaperone_003"
+       interface = vrChaperone
+     instance VRInterface VR_IVRChaperoneSetup_FnTable where
+       interfaceVersion _ = "IVRChaperoneSetup_005"
+       interface = vrChaperoneSetup
+     instance VRInterface VR_IVRCompositor_FnTable where
+       interfaceVersion _ = "IVRCompositor_022"
+       interface = vrCompositor
+     instance VRInterface VR_IVRDriverManager_FnTable where
+       interfaceVersion _ = "IVRDriverManager_001"
+       interface = vrDriverManager
+     instance VRInterface VR_IVRExtendedDisplay_FnTable where
+       interfaceVersion _ = "IVRExtendedDisplay_001"
+       interface = vrExtendedDisplay
+     instance VRInterface VR_IVRNotifications_FnTable where
+       interfaceVersion _ = "IVRNotifications_002"
+       interface = vrNotifications
+     instance VRInterface VR_IVROverlay_FnTable where
+       interfaceVersion _ = "IVROverlay_017"
+       interface = vrOverlay
+     instance VRInterface VR_IVRRenderModels_FnTable where
+       interfaceVersion _ = "IVRRenderModels_005"
+       interface = vrRenderModels
+     instance VRInterface VR_IVRResources_FnTable where
+       interfaceVersion _ = "IVRResources_001"
+       interface = vrResources
+     instance VRInterface VR_IVRScreenshots_FnTable where
+       interfaceVersion _ = "IVRScreenshots_001"
+       interface = vrScreenshots
+     instance VRInterface VR_IVRSettings_FnTable where
+       interfaceVersion _ = "IVRSettings_002"
+       interface = vrSettings
+     instance VRInterface VR_IVRSystem_FnTable where
+       interfaceVersion _ = "IVRSystem_017"
+       interface = vrSystem
+     instance VRInterface VR_IVRTrackedCamera_FnTable where
+       interfaceVersion _ = "IVRTrackedCamera_003"
+       interface = vrTrackedCamera
+     k_pch_MimeType_HomeApp :: String
+     k_pch_MimeType_HomeApp = "vr/home"
+     k_pch_MimeType_GameTheater :: String
+     k_pch_MimeType_GameTheater = "vr/game_theater"
+     k_pch_Controller_Component_GDC2015 :: String
+     k_pch_Controller_Component_GDC2015 = "gdc2015"
+     k_pch_Controller_Component_Base :: String
+     k_pch_Controller_Component_Base = "base"
+     k_pch_Controller_Component_Tip :: String
+     k_pch_Controller_Component_Tip = "tip"
+     k_pch_Controller_Component_HandGrip :: String
+     k_pch_Controller_Component_HandGrip = "handgrip"
+     k_pch_Controller_Component_Status :: String
+     k_pch_Controller_Component_Status = "status"
+     k_pch_SteamVR_Section :: String
+     k_pch_SteamVR_Section = "steamvr"
+     k_pch_SteamVR_RequireHmd_String :: String
+     k_pch_SteamVR_RequireHmd_String = "requireHmd"
+     k_pch_SteamVR_ForcedDriverKey_String :: String
+     k_pch_SteamVR_ForcedDriverKey_String = "forcedDriver"
+     k_pch_SteamVR_ForcedHmdKey_String :: String
+     k_pch_SteamVR_ForcedHmdKey_String = "forcedHmd"
+     k_pch_SteamVR_DisplayDebug_Bool :: String
+     k_pch_SteamVR_DisplayDebug_Bool = "displayDebug"
+     k_pch_SteamVR_DebugProcessPipe_String :: String
+     k_pch_SteamVR_DebugProcessPipe_String = "debugProcessPipe"
+     k_pch_SteamVR_DisplayDebugX_Int32 :: String
+     k_pch_SteamVR_DisplayDebugX_Int32 = "displayDebugX"
+     k_pch_SteamVR_DisplayDebugY_Int32 :: String
+     k_pch_SteamVR_DisplayDebugY_Int32 = "displayDebugY"
+     k_pch_SteamVR_SendSystemButtonToAllApps_Bool :: String
+     k_pch_SteamVR_SendSystemButtonToAllApps_Bool
+       = "sendSystemButtonToAllApps"
+     k_pch_SteamVR_LogLevel_Int32 :: String
+     k_pch_SteamVR_LogLevel_Int32 = "loglevel"
+     k_pch_SteamVR_IPD_Float :: String
+     k_pch_SteamVR_IPD_Float = "ipd"
+     k_pch_SteamVR_Background_String :: String
+     k_pch_SteamVR_Background_String = "background"
+     k_pch_SteamVR_BackgroundUseDomeProjection_Bool :: String
+     k_pch_SteamVR_BackgroundUseDomeProjection_Bool
+       = "backgroundUseDomeProjection"
+     k_pch_SteamVR_BackgroundCameraHeight_Float :: String
+     k_pch_SteamVR_BackgroundCameraHeight_Float
+       = "backgroundCameraHeight"
+     k_pch_SteamVR_BackgroundDomeRadius_Float :: String
+     k_pch_SteamVR_BackgroundDomeRadius_Float = "backgroundDomeRadius"
+     k_pch_SteamVR_GridColor_String :: String
+     k_pch_SteamVR_GridColor_String = "gridColor"
+     k_pch_SteamVR_PlayAreaColor_String :: String
+     k_pch_SteamVR_PlayAreaColor_String = "playAreaColor"
+     k_pch_SteamVR_ShowStage_Bool :: String
+     k_pch_SteamVR_ShowStage_Bool = "showStage"
+     k_pch_SteamVR_ActivateMultipleDrivers_Bool :: String
+     k_pch_SteamVR_ActivateMultipleDrivers_Bool
+       = "activateMultipleDrivers"
+     k_pch_SteamVR_DirectMode_Bool :: String
+     k_pch_SteamVR_DirectMode_Bool = "directMode"
+     k_pch_SteamVR_DirectModeEdidVid_Int32 :: String
+     k_pch_SteamVR_DirectModeEdidVid_Int32 = "directModeEdidVid"
+     k_pch_SteamVR_DirectModeEdidPid_Int32 :: String
+     k_pch_SteamVR_DirectModeEdidPid_Int32 = "directModeEdidPid"
+     k_pch_SteamVR_UsingSpeakers_Bool :: String
+     k_pch_SteamVR_UsingSpeakers_Bool = "usingSpeakers"
+     k_pch_SteamVR_SpeakersForwardYawOffsetDegrees_Float :: String
+     k_pch_SteamVR_SpeakersForwardYawOffsetDegrees_Float
+       = "speakersForwardYawOffsetDegrees"
+     k_pch_SteamVR_BaseStationPowerManagement_Bool :: String
+     k_pch_SteamVR_BaseStationPowerManagement_Bool
+       = "basestationPowerManagement"
+     k_pch_SteamVR_NeverKillProcesses_Bool :: String
+     k_pch_SteamVR_NeverKillProcesses_Bool = "neverKillProcesses"
+     k_pch_SteamVR_SupersampleScale_Float :: String
+     k_pch_SteamVR_SupersampleScale_Float = "supersampleScale"
+     k_pch_SteamVR_AllowAsyncReprojection_Bool :: String
+     k_pch_SteamVR_AllowAsyncReprojection_Bool
+       = "allowAsyncReprojection"
+     k_pch_SteamVR_AllowReprojection_Bool :: String
+     k_pch_SteamVR_AllowReprojection_Bool
+       = "allowInterleavedReprojection"
+     k_pch_SteamVR_ForceReprojection_Bool :: String
+     k_pch_SteamVR_ForceReprojection_Bool = "forceReprojection"
+     k_pch_SteamVR_ForceFadeOnBadTracking_Bool :: String
+     k_pch_SteamVR_ForceFadeOnBadTracking_Bool
+       = "forceFadeOnBadTracking"
+     k_pch_SteamVR_DefaultMirrorView_Int32 :: String
+     k_pch_SteamVR_DefaultMirrorView_Int32 = "defaultMirrorView"
+     k_pch_SteamVR_ShowMirrorView_Bool :: String
+     k_pch_SteamVR_ShowMirrorView_Bool = "showMirrorView"
+     k_pch_SteamVR_MirrorViewGeometry_String :: String
+     k_pch_SteamVR_MirrorViewGeometry_String = "mirrorViewGeometry"
+     k_pch_SteamVR_StartMonitorFromAppLaunch :: String
+     k_pch_SteamVR_StartMonitorFromAppLaunch
+       = "startMonitorFromAppLaunch"
+     k_pch_SteamVR_StartCompositorFromAppLaunch_Bool :: String
+     k_pch_SteamVR_StartCompositorFromAppLaunch_Bool
+       = "startCompositorFromAppLaunch"
+     k_pch_SteamVR_StartDashboardFromAppLaunch_Bool :: String
+     k_pch_SteamVR_StartDashboardFromAppLaunch_Bool
+       = "startDashboardFromAppLaunch"
+     k_pch_SteamVR_StartOverlayAppsFromDashboard_Bool :: String
+     k_pch_SteamVR_StartOverlayAppsFromDashboard_Bool
+       = "startOverlayAppsFromDashboard"
+     k_pch_SteamVR_EnableHomeApp :: String
+     k_pch_SteamVR_EnableHomeApp = "enableHomeApp"
+     k_pch_SteamVR_CycleBackgroundImageTimeSec_Int32 :: String
+     k_pch_SteamVR_CycleBackgroundImageTimeSec_Int32
+       = "CycleBackgroundImageTimeSec"
+     k_pch_SteamVR_RetailDemo_Bool :: String
+     k_pch_SteamVR_RetailDemo_Bool = "retailDemo"
+     k_pch_SteamVR_IpdOffset_Float :: String
+     k_pch_SteamVR_IpdOffset_Float = "ipdOffset"
+     k_pch_SteamVR_AllowSupersampleFiltering_Bool :: String
+     k_pch_SteamVR_AllowSupersampleFiltering_Bool
+       = "allowSupersampleFiltering"
+     k_pch_SteamVR_EnableLinuxVulkanAsync_Bool :: String
+     k_pch_SteamVR_EnableLinuxVulkanAsync_Bool
+       = "enableLinuxVulkanAsync"
+     k_pch_SteamVR_HaveStartedTutorialForNativeChaperoneDriver_Bool ::
+       String
+     k_pch_SteamVR_HaveStartedTutorialForNativeChaperoneDriver_Bool
+       = "haveStartedTutorialForNativeChaperoneDriver"
+     k_pch_Lighthouse_Section :: String
+     k_pch_Lighthouse_Section = "driver_lighthouse"
+     k_pch_Lighthouse_DisableIMU_Bool :: String
+     k_pch_Lighthouse_DisableIMU_Bool = "disableimu"
+     k_pch_Lighthouse_UseDisambiguation_String :: String
+     k_pch_Lighthouse_UseDisambiguation_String = "usedisambiguation"
+     k_pch_Lighthouse_DisambiguationDebug_Int32 :: String
+     k_pch_Lighthouse_DisambiguationDebug_Int32 = "disambiguationdebug"
+     k_pch_Lighthouse_PrimaryBasestation_Int32 :: String
+     k_pch_Lighthouse_PrimaryBasestation_Int32 = "primarybasestation"
+     k_pch_Lighthouse_DBHistory_Bool :: String
+     k_pch_Lighthouse_DBHistory_Bool = "dbhistory"
+     k_pch_Lighthouse_EnableBluetooth_Bool :: String
+     k_pch_Lighthouse_EnableBluetooth_Bool = "enableBluetooth"
+     k_pch_Null_Section :: String
+     k_pch_Null_Section = "driver_null"
+     k_pch_Null_SerialNumber_String :: String
+     k_pch_Null_SerialNumber_String = "serialNumber"
+     k_pch_Null_ModelNumber_String :: String
+     k_pch_Null_ModelNumber_String = "modelNumber"
+     k_pch_Null_WindowX_Int32 :: String
+     k_pch_Null_WindowX_Int32 = "windowX"
+     k_pch_Null_WindowY_Int32 :: String
+     k_pch_Null_WindowY_Int32 = "windowY"
+     k_pch_Null_WindowWidth_Int32 :: String
+     k_pch_Null_WindowWidth_Int32 = "windowWidth"
+     k_pch_Null_WindowHeight_Int32 :: String
+     k_pch_Null_WindowHeight_Int32 = "windowHeight"
+     k_pch_Null_RenderWidth_Int32 :: String
+     k_pch_Null_RenderWidth_Int32 = "renderWidth"
+     k_pch_Null_RenderHeight_Int32 :: String
+     k_pch_Null_RenderHeight_Int32 = "renderHeight"
+     k_pch_Null_SecondsFromVsyncToPhotons_Float :: String
+     k_pch_Null_SecondsFromVsyncToPhotons_Float
+       = "secondsFromVsyncToPhotons"
+     k_pch_Null_DisplayFrequency_Float :: String
+     k_pch_Null_DisplayFrequency_Float = "displayFrequency"
+     k_pch_UserInterface_Section :: String
+     k_pch_UserInterface_Section = "userinterface"
+     k_pch_UserInterface_StatusAlwaysOnTop_Bool :: String
+     k_pch_UserInterface_StatusAlwaysOnTop_Bool = "StatusAlwaysOnTop"
+     k_pch_UserInterface_MinimizeToTray_Bool :: String
+     k_pch_UserInterface_MinimizeToTray_Bool = "MinimizeToTray"
+     k_pch_UserInterface_Screenshots_Bool :: String
+     k_pch_UserInterface_Screenshots_Bool = "screenshots"
+     k_pch_UserInterface_ScreenshotType_Int :: String
+     k_pch_UserInterface_ScreenshotType_Int = "screenshotType"
+     k_pch_Notifications_Section :: String
+     k_pch_Notifications_Section = "notifications"
+     k_pch_Notifications_DoNotDisturb_Bool :: String
+     k_pch_Notifications_DoNotDisturb_Bool = "DoNotDisturb"
+     k_pch_Keyboard_Section :: String
+     k_pch_Keyboard_Section = "keyboard"
+     k_pch_Keyboard_TutorialCompletions :: String
+     k_pch_Keyboard_TutorialCompletions = "TutorialCompletions"
+     k_pch_Keyboard_ScaleX :: String
+     k_pch_Keyboard_ScaleX = "ScaleX"
+     k_pch_Keyboard_ScaleY :: String
+     k_pch_Keyboard_ScaleY = "ScaleY"
+     k_pch_Keyboard_OffsetLeftX :: String
+     k_pch_Keyboard_OffsetLeftX = "OffsetLeftX"
+     k_pch_Keyboard_OffsetRightX :: String
+     k_pch_Keyboard_OffsetRightX = "OffsetRightX"
+     k_pch_Keyboard_OffsetY :: String
+     k_pch_Keyboard_OffsetY = "OffsetY"
+     k_pch_Keyboard_Smoothing :: String
+     k_pch_Keyboard_Smoothing = "Smoothing"
+     k_pch_Perf_Section :: String
+     k_pch_Perf_Section = "perfcheck"
+     k_pch_Perf_HeuristicActive_Bool :: String
+     k_pch_Perf_HeuristicActive_Bool = "heuristicActive"
+     k_pch_Perf_NotifyInHMD_Bool :: String
+     k_pch_Perf_NotifyInHMD_Bool = "warnInHMD"
+     k_pch_Perf_NotifyOnlyOnce_Bool :: String
+     k_pch_Perf_NotifyOnlyOnce_Bool = "warnOnlyOnce"
+     k_pch_Perf_AllowTimingStore_Bool :: String
+     k_pch_Perf_AllowTimingStore_Bool = "allowTimingStore"
+     k_pch_Perf_SaveTimingsOnExit_Bool :: String
+     k_pch_Perf_SaveTimingsOnExit_Bool = "saveTimingsOnExit"
+     k_pch_Perf_TestData_Float :: String
+     k_pch_Perf_TestData_Float = "perfTestData"
+     k_pch_Perf_LinuxGPUProfiling_Bool :: String
+     k_pch_Perf_LinuxGPUProfiling_Bool = "linuxGPUProfiling"
+     k_pch_CollisionBounds_Section :: String
+     k_pch_CollisionBounds_Section = "collisionBounds"
+     k_pch_CollisionBounds_Style_Int32 :: String
+     k_pch_CollisionBounds_Style_Int32 = "CollisionBoundsStyle"
+     k_pch_CollisionBounds_GroundPerimeterOn_Bool :: String
+     k_pch_CollisionBounds_GroundPerimeterOn_Bool
+       = "CollisionBoundsGroundPerimeterOn"
+     k_pch_CollisionBounds_CenterMarkerOn_Bool :: String
+     k_pch_CollisionBounds_CenterMarkerOn_Bool
+       = "CollisionBoundsCenterMarkerOn"
+     k_pch_CollisionBounds_PlaySpaceOn_Bool :: String
+     k_pch_CollisionBounds_PlaySpaceOn_Bool
+       = "CollisionBoundsPlaySpaceOn"
+     k_pch_CollisionBounds_FadeDistance_Float :: String
+     k_pch_CollisionBounds_FadeDistance_Float
+       = "CollisionBoundsFadeDistance"
+     k_pch_CollisionBounds_ColorGammaR_Int32 :: String
+     k_pch_CollisionBounds_ColorGammaR_Int32
+       = "CollisionBoundsColorGammaR"
+     k_pch_CollisionBounds_ColorGammaG_Int32 :: String
+     k_pch_CollisionBounds_ColorGammaG_Int32
+       = "CollisionBoundsColorGammaG"
+     k_pch_CollisionBounds_ColorGammaB_Int32 :: String
+     k_pch_CollisionBounds_ColorGammaB_Int32
+       = "CollisionBoundsColorGammaB"
+     k_pch_CollisionBounds_ColorGammaA_Int32 :: String
+     k_pch_CollisionBounds_ColorGammaA_Int32
+       = "CollisionBoundsColorGammaA"
+     k_pch_Camera_Section :: String
+     k_pch_Camera_Section = "camera"
+     k_pch_Camera_EnableCamera_Bool :: String
+     k_pch_Camera_EnableCamera_Bool = "enableCamera"
+     k_pch_Camera_EnableCameraInDashboard_Bool :: String
+     k_pch_Camera_EnableCameraInDashboard_Bool
+       = "enableCameraInDashboard"
+     k_pch_Camera_EnableCameraForCollisionBounds_Bool :: String
+     k_pch_Camera_EnableCameraForCollisionBounds_Bool
+       = "enableCameraForCollisionBounds"
+     k_pch_Camera_EnableCameraForRoomView_Bool :: String
+     k_pch_Camera_EnableCameraForRoomView_Bool
+       = "enableCameraForRoomView"
+     k_pch_Camera_BoundsColorGammaR_Int32 :: String
+     k_pch_Camera_BoundsColorGammaR_Int32 = "cameraBoundsColorGammaR"
+     k_pch_Camera_BoundsColorGammaG_Int32 :: String
+     k_pch_Camera_BoundsColorGammaG_Int32 = "cameraBoundsColorGammaG"
+     k_pch_Camera_BoundsColorGammaB_Int32 :: String
+     k_pch_Camera_BoundsColorGammaB_Int32 = "cameraBoundsColorGammaB"
+     k_pch_Camera_BoundsColorGammaA_Int32 :: String
+     k_pch_Camera_BoundsColorGammaA_Int32 = "cameraBoundsColorGammaA"
+     k_pch_Camera_BoundsStrength_Int32 :: String
+     k_pch_Camera_BoundsStrength_Int32 = "cameraBoundsStrength"
+     k_pch_audio_Section :: String
+     k_pch_audio_Section = "audio"
+     k_pch_audio_OnPlaybackDevice_String :: String
+     k_pch_audio_OnPlaybackDevice_String = "onPlaybackDevice"
+     k_pch_audio_OnRecordDevice_String :: String
+     k_pch_audio_OnRecordDevice_String = "onRecordDevice"
+     k_pch_audio_OnPlaybackMirrorDevice_String :: String
+     k_pch_audio_OnPlaybackMirrorDevice_String
+       = "onPlaybackMirrorDevice"
+     k_pch_audio_OffPlaybackDevice_String :: String
+     k_pch_audio_OffPlaybackDevice_String = "offPlaybackDevice"
+     k_pch_audio_OffRecordDevice_String :: String
+     k_pch_audio_OffRecordDevice_String = "offRecordDevice"
+     k_pch_audio_VIVEHDMIGain :: String
+     k_pch_audio_VIVEHDMIGain = "viveHDMIGain"
+     k_pch_Power_Section :: String
+     k_pch_Power_Section = "power"
+     k_pch_Power_PowerOffOnExit_Bool :: String
+     k_pch_Power_PowerOffOnExit_Bool = "powerOffOnExit"
+     k_pch_Power_TurnOffScreensTimeout_Float :: String
+     k_pch_Power_TurnOffScreensTimeout_Float = "turnOffScreensTimeout"
+     k_pch_Power_TurnOffControllersTimeout_Float :: String
+     k_pch_Power_TurnOffControllersTimeout_Float
+       = "turnOffControllersTimeout"
+     k_pch_Power_ReturnToWatchdogTimeout_Float :: String
+     k_pch_Power_ReturnToWatchdogTimeout_Float
+       = "returnToWatchdogTimeout"
+     k_pch_Power_AutoLaunchSteamVROnButtonPress :: String
+     k_pch_Power_AutoLaunchSteamVROnButtonPress
+       = "autoLaunchSteamVROnButtonPress"
+     k_pch_Power_PauseCompositorOnStandby_Bool :: String
+     k_pch_Power_PauseCompositorOnStandby_Bool
+       = "pauseCompositorOnStandby"
+     k_pch_Dashboard_Section :: String
+     k_pch_Dashboard_Section = "dashboard"
+     k_pch_Dashboard_EnableDashboard_Bool :: String
+     k_pch_Dashboard_EnableDashboard_Bool = "enableDashboard"
+     k_pch_Dashboard_ArcadeMode_Bool :: String
+     k_pch_Dashboard_ArcadeMode_Bool = "arcadeMode"
+     k_pch_modelskin_Section :: String
+     k_pch_modelskin_Section = "modelskins"
+     k_pch_Driver_Enable_Bool :: String
+     k_pch_Driver_Enable_Bool = "enable"
+     k_nDriverNone :: Int
+     k_nDriverNone = 4294967295
+     k_unMaxDriverDebugResponseSize :: Int
+     k_unMaxDriverDebugResponseSize = 32768
+     k_unTrackedDeviceIndex_Hmd :: Int
+     k_unTrackedDeviceIndex_Hmd = 0
+     k_unMaxTrackedDeviceCount :: Int
+     k_unMaxTrackedDeviceCount = 64
+     k_unTrackedDeviceIndexOther :: Int
+     k_unTrackedDeviceIndexOther = 4294967294
+     k_unTrackedDeviceIndexInvalid :: Int
+     k_unTrackedDeviceIndexInvalid = 4294967295
+     k_unMaxPropertyStringSize :: Int
+     k_unMaxPropertyStringSize = 32768
+     k_unControllerStateAxisCount :: Int
+     k_unControllerStateAxisCount = 5
+     k_unScreenshotHandleInvalid :: Int
+     k_unScreenshotHandleInvalid = 0
+     k_unMaxApplicationKeyLength :: Int
+     k_unMaxApplicationKeyLength = 128
+     k_unVROverlayMaxKeyLength :: Int
+     k_unVROverlayMaxKeyLength = 128
+     k_unVROverlayMaxNameLength :: Int
+     k_unVROverlayMaxNameLength = 128
+     k_unMaxOverlayCount :: Int
+     k_unMaxOverlayCount = 64
+     k_unMaxOverlayIntersectionMaskPrimitivesCount :: Int
+     k_unMaxOverlayIntersectionMaskPrimitivesCount = 32
+     k_unNotificationTextMaxSize :: Int
+     k_unNotificationTextMaxSize = 256
+     k_unMaxSettingsKeyLength :: Int
+     k_unMaxSettingsKeyLength = 128
+
+ src/OpenVR/Interface.hs:71:1-54: Splicing declarations
+     makeVrCall 'ivrCompositorSubmit_ "ivrCompositorSubmit"
+   ======>
+     ivrCompositorSubmit ::
+       EVREye
+       -> TexturePtr
+          -> VRTextureBounds_t -> EVRSubmitFlags -> IO EVRCompositorError
+     ivrCompositorSubmit
+       = \ x_aY6M x_aY6N x_aY6O x_aY6P
+           -> do ctx_aY6Q <- getOpenVRContext
+                 let ptr_aY6S = (view interface) ctx
+                 vtbl_aY6R <- peek ptr_aY6S
+                 (((((ivrCompositorSubmit_ vtbl_aY6R) ptr_aY6S) x_aY6M) x_aY6N)
+                    x_aY6O)
+                   x_aY6P
+ src/OpenVR/Interface.hs:72:1-67: Splicing declarations
+     makeVrCall 'ivrCompositorWaitGetPoses_ "ivrCompositorWaitGetPoses'"
+   ======>
+     ivrCompositorWaitGetPoses' ::
+       TrackedDevicePosePtr
+       -> Int -> TrackedDevicePosePtr -> Int -> IO EVRCompositorError
+     ivrCompositorWaitGetPoses'
+       = \ x_aY7F x_aY7G x_aY7H x_aY7I
+           -> do ctx_aY7J <- getOpenVRContext
+                 let ptr_aY7L = (view interface) ctx
+                 vtbl_aY7K <- peek ptr_aY7L
+                 (((((ivrCompositorWaitGetPoses_ vtbl_aY7K) ptr_aY7L) x_aY7F)
+                     x_aY7G)
+                    x_aY7H)
+                   x_aY7I
+ src/OpenVR/Interface.hs:73:1-113: Splicing declarations
+     makeVrCall
+       'ivrCompositorGetVulkanInstanceExtensionsRequired_
+       "ivrCompositorGetVulkanInstanceExtensionsRequired'"
+   ======>
+     ivrCompositorGetVulkanInstanceExtensionsRequired' ::
+       Ptr CChar -> Int -> IO Int
+     ivrCompositorGetVulkanInstanceExtensionsRequired'
+       = \ x_aY8y x_aY8z
+           -> do ctx_aY8A <- getOpenVRContext
+                 let ptr_aY8C = (view interface) ctx
+                 vtbl_aY8B <- peek ptr_aY8C
+                 (((ivrCompositorGetVulkanInstanceExtensionsRequired_ vtbl_aY8B)
+                     ptr_aY8C)
+                    x_aY8y)
+                   x_aY8z
+ src/OpenVR/Interface.hs:74:1-109: Splicing declarations
+     makeVrCall
+       'ivrCompositorGetVulkanDeviceExtensionsRequired_
+       "ivrCompositorGetVulkanDeviceExtensionsRequired'"
+   ======>
+     ivrCompositorGetVulkanDeviceExtensionsRequired' ::
+       Ptr () -> Ptr CChar -> Int -> IO Int
+     ivrCompositorGetVulkanDeviceExtensionsRequired'
+       = \ x_aY9l x_aY9m x_aY9n
+           -> do ctx_aY9o <- getOpenVRContext
+                 let ptr_aY9q = (view interface) ctx
+                 vtbl_aY9p <- peek ptr_aY9q
+                 ((((ivrCompositorGetVulkanDeviceExtensionsRequired_ vtbl_aY9p)
+                      ptr_aY9q)
+                     x_aY9l)
+                    x_aY9m)
+                   x_aY9n
+ src/OpenVR/Interface.hs:76:1-64: Splicing declarations
+     makeVrCall 'ivrSystemGetOutputDevice_ "ivrSystemGetOutputDevice"
+   ======>
+     ivrSystemGetOutputDevice :: ETextureType -> Ptr () -> IO CULong
+     ivrSystemGetOutputDevice
+       = \ x_aYab x_aYac
+           -> do ctx_aYad <- getOpenVRContext
+                 let ptr_aYaf = (view interface) ctx
+                 vtbl_aYae <- peek ptr_aYaf
+                 (((ivrSystemGetOutputDevice_ vtbl_aYae) ptr_aYaf) x_aYab) x_aYac
+ src/OpenVR/Interface.hs:77:1-94: Splicing declarations
+     makeVrCall
+       'ivrSystemGetRecommendedRenderTargetSize_
+       "ivrSystemGetRecommendedRenderTargetSize"
+   ======>
+     ivrSystemGetRecommendedRenderTargetSize :: IO (CUInt, CUInt)
+     ivrSystemGetRecommendedRenderTargetSize
+       = \ -> do ctx_aYaY <- getOpenVRContext
+                 let ptr_aYb0 = (view interface) ctx
+                 vtbl_aYaZ <- peek ptr_aYb0
+                 (ivrSystemGetRecommendedRenderTargetSize_ vtbl_aYaZ) ptr_aYb0
+ src/OpenVR/Interface.hs:78:1-72: Splicing declarations
+     makeVrCall
+       'ivrSystemGetProjectionMatrix_ "ivrSystemGetProjectionMatrix"
+   ======>
+     ivrSystemGetProjectionMatrix ::
+       EVREye -> Float -> Float -> IO (Linear.Matrix.M44 Float)
+     ivrSystemGetProjectionMatrix
+       = \ x_aYbF x_aYbG x_aYbH
+           -> do ctx_aYbI <- getOpenVRContext
+                 let ptr_aYbK = (view interface) ctx
+                 vtbl_aYbJ <- peek ptr_aYbK
+                 ((((ivrSystemGetProjectionMatrix_ vtbl_aYbJ) ptr_aYbK) x_aYbF)
+                    x_aYbG)
+                   x_aYbH
+ src/OpenVR/Interface.hs:79:1-76: Splicing declarations
+     makeVrCall
+       'ivrSystemGetEyeToHeadTransform_ "ivrSystemGetEyeToHeadTransform"
+   ======>
+     ivrSystemGetEyeToHeadTransform ::
+       EVREye -> IO (Linear.Matrix.M34 Float)
+     ivrSystemGetEyeToHeadTransform
+       = \ x_aYcv
+           -> do ctx_aYcw <- getOpenVRContext
+                 let ptr_aYcy = (view interface) ctx
+                 vtbl_aYcx <- peek ptr_aYcy
+                 ((ivrSystemGetEyeToHeadTransform_ vtbl_aYcx) ptr_aYcy) x_aYcv
+ src/OpenVR/Interface.hs:80:1-61: Splicing declarations
+     makeVrCall 'ivrSystemPollNextEvent_ "ivrSystemPollNextEvent'"
+   ======>
+     ivrSystemPollNextEvent' :: VREventPtr -> Int -> IO Bool
+     ivrSystemPollNextEvent'
+       = \ x_aYdf x_aYdg
+           -> do ctx_aYdh <- getOpenVRContext
+                 let ptr_aYdj = (view interface) ctx
+                 vtbl_aYdi <- peek ptr_aYdj
+                 (((ivrSystemPollNextEvent_ vtbl_aYdi) ptr_aYdj) x_aYdf) x_aYdg
+ src/OpenVR/Interface.hs:81:1-95: Splicing declarations
+     makeVrCall
+       'ivrSystemGetStringTrackedDeviceProperty_
+       "ivrSystemGetStringTrackedDeviceProperty'"
+   ======>
+     ivrSystemGetStringTrackedDeviceProperty' ::
+       TrackedDeviceIndex
+       -> ETrackedDeviceProperty
+          -> Ptr CChar -> Int -> IO (Int, ETrackedPropertyError)
+     ivrSystemGetStringTrackedDeviceProperty'
+       = \ x_aYe2 x_aYe3 x_aYe4 x_aYe5
+           -> do ctx_aYe6 <- getOpenVRContext
+                 let ptr_aYe8 = (view interface) ctx
+                 vtbl_aYe7 <- peek ptr_aYe8
+                 (((((ivrSystemGetStringTrackedDeviceProperty_ vtbl_aYe7) ptr_aYe8)
+                      x_aYe2)
+                     x_aYe3)
+                    x_aYe4)
+                   x_aYe5
+ src/OpenVR/Interface.hs:82:1-76: Splicing declarations
+     makeVrCall
+       'ivrSystemGetTrackedDeviceClass_ "ivrSystemGetTrackedDeviceClass"
+   ======>
+     ivrSystemGetTrackedDeviceClass ::
+       TrackedDeviceIndex -> IO ETrackedDeviceClass
+     ivrSystemGetTrackedDeviceClass
+       = \ x_aYeV
+           -> do ctx_aYeW <- getOpenVRContext
+                 let ptr_aYeY = (view interface) ctx
+                 vtbl_aYeX <- peek ptr_aYeY
+                 ((ivrSystemGetTrackedDeviceClass_ vtbl_aYeX) ptr_aYeY) x_aYeV
+ src/OpenVR/Interface.hs:83:1-82: Splicing declarations
+     makeVrCall
+       'ivrSystemIsTrackedDeviceConnected_
+       "ivrSystemIsTrackedDeviceConnected"
+   ======>
+     ivrSystemIsTrackedDeviceConnected :: TrackedDeviceIndex -> IO Bool
+     ivrSystemIsTrackedDeviceConnected
+       = \ x_aYfF
+           -> do ctx_aYfG <- getOpenVRContext
+                 let ptr_aYfI = (view interface) ctx
+                 vtbl_aYfH <- peek ptr_aYfI
+                 ((ivrSystemIsTrackedDeviceConnected_ vtbl_aYfH) ptr_aYfI) x_aYfF
+ src/OpenVR/Interface.hs:84:1-110: Splicing declarations
+     makeVrCall
+       'ivrSystemGetControllerRoleForTrackedDeviceIndex_
+       "ivrSystemGetControllerRoleForTrackedDeviceIndex"
+   ======>
+     ivrSystemGetControllerRoleForTrackedDeviceIndex ::
+       TrackedDeviceIndex -> IO ETrackedControllerRole
+     ivrSystemGetControllerRoleForTrackedDeviceIndex
+       = \ x_aYgp
+           -> do ctx_aYgq <- getOpenVRContext
+                 let ptr_aYgs = (view interface) ctx
+                 vtbl_aYgr <- peek ptr_aYgs
+                 ((ivrSystemGetControllerRoleForTrackedDeviceIndex_ vtbl_aYgr)
+                    ptr_aYgs)
+                   x_aYgp
+ src/OpenVR/Interface.hs:86:1-88: Splicing declarations
+     makeVrCall
+       'ivrRenderModelsLoadRenderModel_Async_
+       "ivrRenderModelsLoadRenderModel_Async"
+   ======>
+     ivrRenderModelsLoadRenderModel_Async ::
+       String -> IO (EVRRenderModelError, RenderModelPtr)
+     ivrRenderModelsLoadRenderModel_Async
+       = \ x_aYh9
+           -> do ctx_aYha <- getOpenVRContext
+                 let ptr_aYhc = (view interface) ctx
+                 vtbl_aYhb <- peek ptr_aYhc
+                 ((ivrRenderModelsLoadRenderModel_Async_ vtbl_aYhb) ptr_aYhc) x_aYh9
+ src/OpenVR/Interface.hs:87:1-80: Splicing declarations
+     makeVrCall
+       'ivrRenderModelsLoadTexture_Async_
+       "ivrRenderModelsLoadTexture_Async"
+   ======>
+     ivrRenderModelsLoadTexture_Async ::
+       TextureID -> IO (EVRRenderModelError, RenderModel_TextureMapPtr)
+     ivrRenderModelsLoadTexture_Async
+       = \ x_aYhT
+           -> do ctx_aYhU <- getOpenVRContext
+                 let ptr_aYhW = (view interface) ctx
+                 vtbl_aYhV <- peek ptr_aYhW
+                 ((ivrRenderModelsLoadTexture_Async_ vtbl_aYhV) ptr_aYhW) x_aYhT
+ src/OpenVR/Interface.hs:88:1-76: Splicing declarations
+     makeVrCall
+       'ivrRenderModelsFreeRenderModel_ "ivrRenderModelsFreeRenderModel"
+   ======>
+     ivrRenderModelsFreeRenderModel :: RenderModelPtr -> IO ()
+     ivrRenderModelsFreeRenderModel
+       = \ x_aYiD
+           -> do ctx_aYiE <- getOpenVRContext
+                 let ptr_aYiG = (view interface) ctx
+                 vtbl_aYiF <- peek ptr_aYiG
+                 ((ivrRenderModelsFreeRenderModel_ vtbl_aYiF) ptr_aYiG) x_aYiD
+ src/OpenVR/Interface.hs:89:1-68: Splicing declarations
+     makeVrCall
+       'ivrRenderModelsFreeTexture_ "ivrRenderModelsFreeTexture"
+   ======>
+     ivrRenderModelsFreeTexture :: RenderModel_TextureMapPtr -> IO ()
+     ivrRenderModelsFreeTexture
+       = \ x_aYjn
+           -> do ctx_aYjo <- getOpenVRContext
+                 let ptr_aYjq = (view interface) ctx
+                 vtbl_aYjp <- peek ptr_aYjq
+                 ((ivrRenderModelsFreeTexture_ vtbl_aYjp) ptr_aYjq) x_aYjn
+ Ok, three modules loaded.
+ #+END_SRC
+
+** Parsing =Q [Dec]= in GHCi
 
 Consider a snippet from =simula-openvr=:
 
@@ -28,347 +2401,5 @@ This allows us to take a term of type =Q [Dec]= and pretty print it to the GHCi 
 
 #+BEGIN_SRC haskell
 > printDecs $ parseOpenVRJSON "openvr/headers/openvr_api.json"
-#+END_SRC
-
-to yield
-
-#+BEGIN_SRC haskell
-instance VRInterface VR_IVRApplications_FnTable
-    where interfaceVersion _ = "IVRApplications_006"
-          interface = vrApplications
-instance VRInterface VR_IVRChaperone_FnTable
-    where interfaceVersion _ = "IVRChaperone_003"
-          interface = vrChaperone
-instance VRInterface VR_IVRChaperoneSetup_FnTable
-    where interfaceVersion _ = "IVRChaperoneSetup_005"
-          interface = vrChaperoneSetup
-instance VRInterface VR_IVRCompositor_FnTable
-    where interfaceVersion _ = "IVRCompositor_022"
-          interface = vrCompositor
-instance VRInterface VR_IVRDriverManager_FnTable
-    where interfaceVersion _ = "IVRDriverManager_001"
-          interface = vrDriverManager
-instance VRInterface VR_IVRExtendedDisplay_FnTable
-    where interfaceVersion _ = "IVRExtendedDisplay_001"
-          interface = vrExtendedDisplay
-instance VRInterface VR_IVRNotifications_FnTable
-    where interfaceVersion _ = "IVRNotifications_002"
-          interface = vrNotifications
-instance VRInterface VR_IVROverlay_FnTable
-    where interfaceVersion _ = "IVROverlay_017"
-          interface = vrOverlay
-instance VRInterface VR_IVRRenderModels_FnTable
-    where interfaceVersion _ = "IVRRenderModels_005"
-          interface = vrRenderModels
-instance VRInterface VR_IVRResources_FnTable
-    where interfaceVersion _ = "IVRResources_001"
-          interface = vrResources
-instance VRInterface VR_IVRScreenshots_FnTable
-    where interfaceVersion _ = "IVRScreenshots_001"
-          interface = vrScreenshots
-instance VRInterface VR_IVRSettings_FnTable
-    where interfaceVersion _ = "IVRSettings_002"
-          interface = vrSettings
-instance VRInterface VR_IVRSystem_FnTable
-    where interfaceVersion _ = "IVRSystem_017"
-          interface = vrSystem
-instance VRInterface VR_IVRTrackedCamera_FnTable
-    where interfaceVersion _ = "IVRTrackedCamera_003"
-          interface = vrTrackedCamera
-k_pch_MimeType_HomeApp :: GHC.Base.String
-k_pch_MimeType_HomeApp = "vr/home"
-k_pch_MimeType_GameTheater :: GHC.Base.String
-k_pch_MimeType_GameTheater = "vr/game_theater"
-k_pch_Controller_Component_GDC2015 :: GHC.Base.String
-k_pch_Controller_Component_GDC2015 = "gdc2015"
-k_pch_Controller_Component_Base :: GHC.Base.String
-k_pch_Controller_Component_Base = "base"
-k_pch_Controller_Component_Tip :: GHC.Base.String
-k_pch_Controller_Component_Tip = "tip"
-k_pch_Controller_Component_HandGrip :: GHC.Base.String
-k_pch_Controller_Component_HandGrip = "handgrip"
-k_pch_Controller_Component_Status :: GHC.Base.String
-k_pch_Controller_Component_Status = "status"
-k_pch_SteamVR_Section :: GHC.Base.String
-k_pch_SteamVR_Section = "steamvr"
-k_pch_SteamVR_RequireHmd_String :: GHC.Base.String
-k_pch_SteamVR_RequireHmd_String = "requireHmd"
-k_pch_SteamVR_ForcedDriverKey_String :: GHC.Base.String
-k_pch_SteamVR_ForcedDriverKey_String = "forcedDriver"
-k_pch_SteamVR_ForcedHmdKey_String :: GHC.Base.String
-k_pch_SteamVR_ForcedHmdKey_String = "forcedHmd"
-k_pch_SteamVR_DisplayDebug_Bool :: GHC.Base.String
-k_pch_SteamVR_DisplayDebug_Bool = "displayDebug"
-k_pch_SteamVR_DebugProcessPipe_String :: GHC.Base.String
-k_pch_SteamVR_DebugProcessPipe_String = "debugProcessPipe"
-k_pch_SteamVR_DisplayDebugX_Int32 :: GHC.Base.String
-k_pch_SteamVR_DisplayDebugX_Int32 = "displayDebugX"
-k_pch_SteamVR_DisplayDebugY_Int32 :: GHC.Base.String
-k_pch_SteamVR_DisplayDebugY_Int32 = "displayDebugY"
-k_pch_SteamVR_SendSystemButtonToAllApps_Bool :: GHC.Base.String
-k_pch_SteamVR_SendSystemButtonToAllApps_Bool = "sendSystemButtonToAllApps"
-k_pch_SteamVR_LogLevel_Int32 :: GHC.Base.String
-k_pch_SteamVR_LogLevel_Int32 = "loglevel"
-k_pch_SteamVR_IPD_Float :: GHC.Base.String
-k_pch_SteamVR_IPD_Float = "ipd"
-k_pch_SteamVR_Background_String :: GHC.Base.String
-k_pch_SteamVR_Background_String = "background"
-k_pch_SteamVR_BackgroundUseDomeProjection_Bool :: GHC.Base.String
-k_pch_SteamVR_BackgroundUseDomeProjection_Bool = "backgroundUseDomeProjection"
-k_pch_SteamVR_BackgroundCameraHeight_Float :: GHC.Base.String
-k_pch_SteamVR_BackgroundCameraHeight_Float = "backgroundCameraHeight"
-k_pch_SteamVR_BackgroundDomeRadius_Float :: GHC.Base.String
-k_pch_SteamVR_BackgroundDomeRadius_Float = "backgroundDomeRadius"
-k_pch_SteamVR_GridColor_String :: GHC.Base.String
-k_pch_SteamVR_GridColor_String = "gridColor"
-k_pch_SteamVR_PlayAreaColor_String :: GHC.Base.String
-k_pch_SteamVR_PlayAreaColor_String = "playAreaColor"
-k_pch_SteamVR_ShowStage_Bool :: GHC.Base.String
-k_pch_SteamVR_ShowStage_Bool = "showStage"
-k_pch_SteamVR_ActivateMultipleDrivers_Bool :: GHC.Base.String
-k_pch_SteamVR_ActivateMultipleDrivers_Bool = "activateMultipleDrivers"
-k_pch_SteamVR_DirectMode_Bool :: GHC.Base.String
-k_pch_SteamVR_DirectMode_Bool = "directMode"
-k_pch_SteamVR_DirectModeEdidVid_Int32 :: GHC.Base.String
-k_pch_SteamVR_DirectModeEdidVid_Int32 = "directModeEdidVid"
-k_pch_SteamVR_DirectModeEdidPid_Int32 :: GHC.Base.String
-k_pch_SteamVR_DirectModeEdidPid_Int32 = "directModeEdidPid"
-k_pch_SteamVR_UsingSpeakers_Bool :: GHC.Base.String
-k_pch_SteamVR_UsingSpeakers_Bool = "usingSpeakers"
-k_pch_SteamVR_SpeakersForwardYawOffsetDegrees_Float :: GHC.Base.String
-k_pch_SteamVR_SpeakersForwardYawOffsetDegrees_Float = "speakersForwardYawOffsetDegrees"
-k_pch_SteamVR_BaseStationPowerManagement_Bool :: GHC.Base.String
-k_pch_SteamVR_BaseStationPowerManagement_Bool = "basestationPowerManagement"
-k_pch_SteamVR_NeverKillProcesses_Bool :: GHC.Base.String
-k_pch_SteamVR_NeverKillProcesses_Bool = "neverKillProcesses"
-k_pch_SteamVR_SupersampleScale_Float :: GHC.Base.String
-k_pch_SteamVR_SupersampleScale_Float = "supersampleScale"
-k_pch_SteamVR_AllowAsyncReprojection_Bool :: GHC.Base.String
-k_pch_SteamVR_AllowAsyncReprojection_Bool = "allowAsyncReprojection"
-k_pch_SteamVR_AllowReprojection_Bool :: GHC.Base.String
-k_pch_SteamVR_AllowReprojection_Bool = "allowInterleavedReprojection"
-k_pch_SteamVR_ForceReprojection_Bool :: GHC.Base.String
-k_pch_SteamVR_ForceReprojection_Bool = "forceReprojection"
-k_pch_SteamVR_ForceFadeOnBadTracking_Bool :: GHC.Base.String
-k_pch_SteamVR_ForceFadeOnBadTracking_Bool = "forceFadeOnBadTracking"
-k_pch_SteamVR_DefaultMirrorView_Int32 :: GHC.Base.String
-k_pch_SteamVR_DefaultMirrorView_Int32 = "defaultMirrorView"
-k_pch_SteamVR_ShowMirrorView_Bool :: GHC.Base.String
-k_pch_SteamVR_ShowMirrorView_Bool = "showMirrorView"
-k_pch_SteamVR_MirrorViewGeometry_String :: GHC.Base.String
-k_pch_SteamVR_MirrorViewGeometry_String = "mirrorViewGeometry"
-k_pch_SteamVR_StartMonitorFromAppLaunch :: GHC.Base.String
-k_pch_SteamVR_StartMonitorFromAppLaunch = "startMonitorFromAppLaunch"
-k_pch_SteamVR_StartCompositorFromAppLaunch_Bool :: GHC.Base.String
-k_pch_SteamVR_StartCompositorFromAppLaunch_Bool = "startCompositorFromAppLaunch"
-k_pch_SteamVR_StartDashboardFromAppLaunch_Bool :: GHC.Base.String
-k_pch_SteamVR_StartDashboardFromAppLaunch_Bool = "startDashboardFromAppLaunch"
-k_pch_SteamVR_StartOverlayAppsFromDashboard_Bool :: GHC.Base.String
-k_pch_SteamVR_StartOverlayAppsFromDashboard_Bool = "startOverlayAppsFromDashboard"
-k_pch_SteamVR_EnableHomeApp :: GHC.Base.String
-k_pch_SteamVR_EnableHomeApp = "enableHomeApp"
-k_pch_SteamVR_CycleBackgroundImageTimeSec_Int32 :: GHC.Base.String
-k_pch_SteamVR_CycleBackgroundImageTimeSec_Int32 = "CycleBackgroundImageTimeSec"
-k_pch_SteamVR_RetailDemo_Bool :: GHC.Base.String
-k_pch_SteamVR_RetailDemo_Bool = "retailDemo"
-k_pch_SteamVR_IpdOffset_Float :: GHC.Base.String
-k_pch_SteamVR_IpdOffset_Float = "ipdOffset"
-k_pch_SteamVR_AllowSupersampleFiltering_Bool :: GHC.Base.String
-k_pch_SteamVR_AllowSupersampleFiltering_Bool = "allowSupersampleFiltering"
-k_pch_SteamVR_EnableLinuxVulkanAsync_Bool :: GHC.Base.String
-k_pch_SteamVR_EnableLinuxVulkanAsync_Bool = "enableLinuxVulkanAsync"
-k_pch_SteamVR_HaveStartedTutorialForNativeChaperoneDriver_Bool :: GHC.Base.String
-k_pch_SteamVR_HaveStartedTutorialForNativeChaperoneDriver_Bool = "haveStartedTutorialForNativeChaperoneDriver"
-k_pch_Lighthouse_Section :: GHC.Base.String
-k_pch_Lighthouse_Section = "driver_lighthouse"
-k_pch_Lighthouse_DisableIMU_Bool :: GHC.Base.String
-k_pch_Lighthouse_DisableIMU_Bool = "disableimu"
-k_pch_Lighthouse_UseDisambiguation_String :: GHC.Base.String
-k_pch_Lighthouse_UseDisambiguation_String = "usedisambiguation"
-k_pch_Lighthouse_DisambiguationDebug_Int32 :: GHC.Base.String
-k_pch_Lighthouse_DisambiguationDebug_Int32 = "disambiguationdebug"
-k_pch_Lighthouse_PrimaryBasestation_Int32 :: GHC.Base.String
-k_pch_Lighthouse_PrimaryBasestation_Int32 = "primarybasestation"
-k_pch_Lighthouse_DBHistory_Bool :: GHC.Base.String
-k_pch_Lighthouse_DBHistory_Bool = "dbhistory"
-k_pch_Lighthouse_EnableBluetooth_Bool :: GHC.Base.String
-k_pch_Lighthouse_EnableBluetooth_Bool = "enableBluetooth"
-k_pch_Null_Section :: GHC.Base.String
-k_pch_Null_Section = "driver_null"
-k_pch_Null_SerialNumber_String :: GHC.Base.String
-k_pch_Null_SerialNumber_String = "serialNumber"
-k_pch_Null_ModelNumber_String :: GHC.Base.String
-k_pch_Null_ModelNumber_String = "modelNumber"
-k_pch_Null_WindowX_Int32 :: GHC.Base.String
-k_pch_Null_WindowX_Int32 = "windowX"
-k_pch_Null_WindowY_Int32 :: GHC.Base.String
-k_pch_Null_WindowY_Int32 = "windowY"
-k_pch_Null_WindowWidth_Int32 :: GHC.Base.String
-k_pch_Null_WindowWidth_Int32 = "windowWidth"
-k_pch_Null_WindowHeight_Int32 :: GHC.Base.String
-k_pch_Null_WindowHeight_Int32 = "windowHeight"
-k_pch_Null_RenderWidth_Int32 :: GHC.Base.String
-k_pch_Null_RenderWidth_Int32 = "renderWidth"
-k_pch_Null_RenderHeight_Int32 :: GHC.Base.String
-k_pch_Null_RenderHeight_Int32 = "renderHeight"
-k_pch_Null_SecondsFromVsyncToPhotons_Float :: GHC.Base.String
-k_pch_Null_SecondsFromVsyncToPhotons_Float = "secondsFromVsyncToPhotons"
-k_pch_Null_DisplayFrequency_Float :: GHC.Base.String
-k_pch_Null_DisplayFrequency_Float = "displayFrequency"
-k_pch_UserInterface_Section :: GHC.Base.String
-k_pch_UserInterface_Section = "userinterface"
-k_pch_UserInterface_StatusAlwaysOnTop_Bool :: GHC.Base.String
-k_pch_UserInterface_StatusAlwaysOnTop_Bool = "StatusAlwaysOnTop"
-k_pch_UserInterface_MinimizeToTray_Bool :: GHC.Base.String
-k_pch_UserInterface_MinimizeToTray_Bool = "MinimizeToTray"
-k_pch_UserInterface_Screenshots_Bool :: GHC.Base.String
-k_pch_UserInterface_Screenshots_Bool = "screenshots"
-k_pch_UserInterface_ScreenshotType_Int :: GHC.Base.String
-k_pch_UserInterface_ScreenshotType_Int = "screenshotType"
-k_pch_Notifications_Section :: GHC.Base.String
-k_pch_Notifications_Section = "notifications"
-k_pch_Notifications_DoNotDisturb_Bool :: GHC.Base.String
-k_pch_Notifications_DoNotDisturb_Bool = "DoNotDisturb"
-k_pch_Keyboard_Section :: GHC.Base.String
-k_pch_Keyboard_Section = "keyboard"
-k_pch_Keyboard_TutorialCompletions :: GHC.Base.String
-k_pch_Keyboard_TutorialCompletions = "TutorialCompletions"
-k_pch_Keyboard_ScaleX :: GHC.Base.String
-k_pch_Keyboard_ScaleX = "ScaleX"
-k_pch_Keyboard_ScaleY :: GHC.Base.String
-k_pch_Keyboard_ScaleY = "ScaleY"
-k_pch_Keyboard_OffsetLeftX :: GHC.Base.String
-k_pch_Keyboard_OffsetLeftX = "OffsetLeftX"
-k_pch_Keyboard_OffsetRightX :: GHC.Base.String
-k_pch_Keyboard_OffsetRightX = "OffsetRightX"
-k_pch_Keyboard_OffsetY :: GHC.Base.String
-k_pch_Keyboard_OffsetY = "OffsetY"
-k_pch_Keyboard_Smoothing :: GHC.Base.String
-k_pch_Keyboard_Smoothing = "Smoothing"
-k_pch_Perf_Section :: GHC.Base.String
-k_pch_Perf_Section = "perfcheck"
-k_pch_Perf_HeuristicActive_Bool :: GHC.Base.String
-k_pch_Perf_HeuristicActive_Bool = "heuristicActive"
-k_pch_Perf_NotifyInHMD_Bool :: GHC.Base.String
-k_pch_Perf_NotifyInHMD_Bool = "warnInHMD"
-k_pch_Perf_NotifyOnlyOnce_Bool :: GHC.Base.String
-k_pch_Perf_NotifyOnlyOnce_Bool = "warnOnlyOnce"
-k_pch_Perf_AllowTimingStore_Bool :: GHC.Base.String
-k_pch_Perf_AllowTimingStore_Bool = "allowTimingStore"
-k_pch_Perf_SaveTimingsOnExit_Bool :: GHC.Base.String
-k_pch_Perf_SaveTimingsOnExit_Bool = "saveTimingsOnExit"
-k_pch_Perf_TestData_Float :: GHC.Base.String
-k_pch_Perf_TestData_Float = "perfTestData"
-k_pch_Perf_LinuxGPUProfiling_Bool :: GHC.Base.String
-k_pch_Perf_LinuxGPUProfiling_Bool = "linuxGPUProfiling"
-k_pch_CollisionBounds_Section :: GHC.Base.String
-k_pch_CollisionBounds_Section = "collisionBounds"
-k_pch_CollisionBounds_Style_Int32 :: GHC.Base.String
-k_pch_CollisionBounds_Style_Int32 = "CollisionBoundsStyle"
-k_pch_CollisionBounds_GroundPerimeterOn_Bool :: GHC.Base.String
-k_pch_CollisionBounds_GroundPerimeterOn_Bool = "CollisionBoundsGroundPerimeterOn"
-k_pch_CollisionBounds_CenterMarkerOn_Bool :: GHC.Base.String
-k_pch_CollisionBounds_CenterMarkerOn_Bool = "CollisionBoundsCenterMarkerOn"
-k_pch_CollisionBounds_PlaySpaceOn_Bool :: GHC.Base.String
-k_pch_CollisionBounds_PlaySpaceOn_Bool = "CollisionBoundsPlaySpaceOn"
-k_pch_CollisionBounds_FadeDistance_Float :: GHC.Base.String
-k_pch_CollisionBounds_FadeDistance_Float = "CollisionBoundsFadeDistance"
-k_pch_CollisionBounds_ColorGammaR_Int32 :: GHC.Base.String
-k_pch_CollisionBounds_ColorGammaR_Int32 = "CollisionBoundsColorGammaR"
-k_pch_CollisionBounds_ColorGammaG_Int32 :: GHC.Base.String
-k_pch_CollisionBounds_ColorGammaG_Int32 = "CollisionBoundsColorGammaG"
-k_pch_CollisionBounds_ColorGammaB_Int32 :: GHC.Base.String
-k_pch_CollisionBounds_ColorGammaB_Int32 = "CollisionBoundsColorGammaB"
-k_pch_CollisionBounds_ColorGammaA_Int32 :: GHC.Base.String
-k_pch_CollisionBounds_ColorGammaA_Int32 = "CollisionBoundsColorGammaA"
-k_pch_Camera_Section :: GHC.Base.String
-k_pch_Camera_Section = "camera"
-k_pch_Camera_EnableCamera_Bool :: GHC.Base.String
-k_pch_Camera_EnableCamera_Bool = "enableCamera"
-k_pch_Camera_EnableCameraInDashboard_Bool :: GHC.Base.String
-k_pch_Camera_EnableCameraInDashboard_Bool = "enableCameraInDashboard"
-k_pch_Camera_EnableCameraForCollisionBounds_Bool :: GHC.Base.String
-k_pch_Camera_EnableCameraForCollisionBounds_Bool = "enableCameraForCollisionBounds"
-k_pch_Camera_EnableCameraForRoomView_Bool :: GHC.Base.String
-k_pch_Camera_EnableCameraForRoomView_Bool = "enableCameraForRoomView"
-k_pch_Camera_BoundsColorGammaR_Int32 :: GHC.Base.String
-k_pch_Camera_BoundsColorGammaR_Int32 = "cameraBoundsColorGammaR"
-k_pch_Camera_BoundsColorGammaG_Int32 :: GHC.Base.String
-k_pch_Camera_BoundsColorGammaG_Int32 = "cameraBoundsColorGammaG"
-k_pch_Camera_BoundsColorGammaB_Int32 :: GHC.Base.String
-k_pch_Camera_BoundsColorGammaB_Int32 = "cameraBoundsColorGammaB"
-k_pch_Camera_BoundsColorGammaA_Int32 :: GHC.Base.String
-k_pch_Camera_BoundsColorGammaA_Int32 = "cameraBoundsColorGammaA"
-k_pch_Camera_BoundsStrength_Int32 :: GHC.Base.String
-k_pch_Camera_BoundsStrength_Int32 = "cameraBoundsStrength"
-k_pch_audio_Section :: GHC.Base.String
-k_pch_audio_Section = "audio"
-k_pch_audio_OnPlaybackDevice_String :: GHC.Base.String
-k_pch_audio_OnPlaybackDevice_String = "onPlaybackDevice"
-k_pch_audio_OnRecordDevice_String :: GHC.Base.String
-k_pch_audio_OnRecordDevice_String = "onRecordDevice"
-k_pch_audio_OnPlaybackMirrorDevice_String :: GHC.Base.String
-k_pch_audio_OnPlaybackMirrorDevice_String = "onPlaybackMirrorDevice"
-k_pch_audio_OffPlaybackDevice_String :: GHC.Base.String
-k_pch_audio_OffPlaybackDevice_String = "offPlaybackDevice"
-k_pch_audio_OffRecordDevice_String :: GHC.Base.String
-k_pch_audio_OffRecordDevice_String = "offRecordDevice"
-k_pch_audio_VIVEHDMIGain :: GHC.Base.String
-k_pch_audio_VIVEHDMIGain = "viveHDMIGain"
-k_pch_Power_Section :: GHC.Base.String
-k_pch_Power_Section = "power"
-k_pch_Power_PowerOffOnExit_Bool :: GHC.Base.String
-k_pch_Power_PowerOffOnExit_Bool = "powerOffOnExit"
-k_pch_Power_TurnOffScreensTimeout_Float :: GHC.Base.String
-k_pch_Power_TurnOffScreensTimeout_Float = "turnOffScreensTimeout"
-k_pch_Power_TurnOffControllersTimeout_Float :: GHC.Base.String
-k_pch_Power_TurnOffControllersTimeout_Float = "turnOffControllersTimeout"
-k_pch_Power_ReturnToWatchdogTimeout_Float :: GHC.Base.String
-k_pch_Power_ReturnToWatchdogTimeout_Float = "returnToWatchdogTimeout"
-k_pch_Power_AutoLaunchSteamVROnButtonPress :: GHC.Base.String
-k_pch_Power_AutoLaunchSteamVROnButtonPress = "autoLaunchSteamVROnButtonPress"
-k_pch_Power_PauseCompositorOnStandby_Bool :: GHC.Base.String
-k_pch_Power_PauseCompositorOnStandby_Bool = "pauseCompositorOnStandby"
-k_pch_Dashboard_Section :: GHC.Base.String
-k_pch_Dashboard_Section = "dashboard"
-k_pch_Dashboard_EnableDashboard_Bool :: GHC.Base.String
-k_pch_Dashboard_EnableDashboard_Bool = "enableDashboard"
-k_pch_Dashboard_ArcadeMode_Bool :: GHC.Base.String
-k_pch_Dashboard_ArcadeMode_Bool = "arcadeMode"
-k_pch_modelskin_Section :: GHC.Base.String
-k_pch_modelskin_Section = "modelskins"
-k_pch_Driver_Enable_Bool :: GHC.Base.String
-k_pch_Driver_Enable_Bool = "enable"
-k_nDriverNone :: GHC.Types.Int
-k_nDriverNone = 4294967295
-k_unMaxDriverDebugResponseSize :: GHC.Types.Int
-k_unMaxDriverDebugResponseSize = 32768
-k_unTrackedDeviceIndex_Hmd :: GHC.Types.Int
-k_unTrackedDeviceIndex_Hmd = 0
-k_unMaxTrackedDeviceCount :: GHC.Types.Int
-k_unMaxTrackedDeviceCount = 64
-k_unTrackedDeviceIndexOther :: GHC.Types.Int
-k_unTrackedDeviceIndexOther = 4294967294
-k_unTrackedDeviceIndexInvalid :: GHC.Types.Int
-k_unTrackedDeviceIndexInvalid = 4294967295
-k_unMaxPropertyStringSize :: GHC.Types.Int
-k_unMaxPropertyStringSize = 32768
-k_unControllerStateAxisCount :: GHC.Types.Int
-k_unControllerStateAxisCount = 5
-k_unScreenshotHandleInvalid :: GHC.Types.Int
-k_unScreenshotHandleInvalid = 0
-k_unMaxApplicationKeyLength :: GHC.Types.Int
-k_unMaxApplicationKeyLength = 128
-k_unVROverlayMaxKeyLength :: GHC.Types.Int
-k_unVROverlayMaxKeyLength = 128
-k_unVROverlayMaxNameLength :: GHC.Types.Int
-k_unVROverlayMaxNameLength = 128
-k_unMaxOverlayCount :: GHC.Types.Int
-k_unMaxOverlayCount = 64
-k_unMaxOverlayIntersectionMaskPrimitivesCount :: GHC.Types.Int
-k_unMaxOverlayIntersectionMaskPrimitivesCount = 32
-k_unNotificationTextMaxSize :: GHC.Types.Int
-k_unNotificationTextMaxSize = 256
-k_unMaxSettingsKeyLength :: GHC.Types.Int
-k_unMaxSettingsKeyLength = 128
+-- ...output...
 #+END_SRC
