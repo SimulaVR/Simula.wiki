@@ -1005,7 +1005,7 @@ namespace vr
 
 In this context, the class =IVRCompositor= gives rise to two objects:
 
-1. *A virtual table.* Since =Submit(..)= is =virtual=, our C++ compiler will implicitly insert a (static) pointer to a virtual table [[https://en.wikipedia.org/wiki/Virtual_method_table][virtual table]] in =IVRCompositor=. This virtual table is itself an array of pointers to (virtual) functions.  It contains the addresses of functions which implement the =virtual= methods of =IVRCompositor=, so that the proper one can be called at runtime.
+1. *A virtual table.* Since =Submit(..)= is =virtual=, our C++ compiler will implicitly insert a (static) pointer to a [[https://en.wikipedia.org/wiki/Virtual_method_table][virtual table]] in =IVRCompositor=. This virtual table is itself an array of pointers to (virtual) functions.  It contains the addresses of functions which implement the =virtual= methods of =IVRCompositor=, so that the proper one can be called at runtime.
 2. *A virtual pointer.* If =instanceIVRCompositor= is an instance of =vr::IVRCompositor=, then our C++ compiler will also implicitly create a pointer to the virtual table described in (1), and make it an instance variable of =instanceIVRCompositor=. In C++, this hidden virtual pointer is retrieved behind the scenes from =this=, so that C++ calls to =Submit(..)= are implicitly resolved as =Submit(this, ..)= (or, for our purposes, as =Submit(vpointer, ..)=) by the compiler.
 
 With this in mind, consider the c2hs function =ivrCompositorSubmit_=:
@@ -1021,9 +1021,9 @@ With this in mind, consider the c2hs function =ivrCompositorSubmit_=:
 , `EVRSubmitFlags' } -> `EVRCompositorError' #}
 #+END_SRC
 
-The function =ivrCompositorSubmit_= emulates a C++ call to =vr::IVRCompositor::Submit(..)=. Since we're in Haskell and not C++, this function requires /us/ to supply as first argument a =VR_IVRCompositor_FnTable= (i.e., =vr:IVRCompositor='s static virtual table), and as second argument a =Ptr VR_IVRCompositor_FnTable= (which would normally be accessed via =this=).
+The function =ivrCompositorSubmit_= emulates a C++ call to =vr::IVRCompositor::Submit(..)=. Since we're in Haskell and not C++, this function requires /us/ to supply as first argument a =VR_IVRCompositor_FnTable= (i.e., =IVRCompositor='s static virtual table), and as second argument a =Ptr VR_IVRCompositor_FnTable= (i.e., a vpointer which would normally be accessed from =this=).
 
-Fortunately, we don't =ivrCompositorSubmit_= in Simula; instead, we use =ivrCompositorSubmit=:
+Fortunately, we don't actually use =ivrCompositorSubmit_= in Simula; instead, we use =ivrCompositorSubmit=:
 
 #+BEGIN_SRC haskell
 makeVrCall 'ivrCompositorSubmit_ "ivrCompositorSubmit"
@@ -1051,6 +1051,15 @@ ivrCompositorSubmit
                x_aY6O)
               x_aY6P
 #+END_SRC
+
+Through some black magic that isn't important to understand, =ivrCompositorSubmit= emulates a call to =ivrCompositorSubmit_= with its first two arguments supplied.
+
+Wrappthis this up, the following calls to =vr::IVRCompositor::Submit(..)= are all three equivalent to each other.
+
+1. =ivrCompositorSubmit ..=
+2. =ivrCompositorSubmit_ IVRCompositorVTable globalIVRCompositorIntance ..=
+3. =globalIVRCompositorInstance->Submit(..)=
+
 *** COMMENT ctx, etc
 
  But where do these arguments come from?
