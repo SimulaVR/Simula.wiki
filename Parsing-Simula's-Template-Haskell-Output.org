@@ -1054,7 +1054,7 @@ ivrCompositorSubmit
 
 Through some black magic that isn't important to understand, =ivrCompositorSubmit= emulates a call to =ivrCompositorSubmit_= with its first two arguments supplied.
 
-Wrappthis this up, the following calls to =vr::IVRCompositor::Submit(..)= are all three equivalent to each other.
+In conclusion, the following calls to =vr::IVRCompositor::Submit(..)= are all three equivalent to each other.
 
 1. =ivrCompositorSubmit ..=
 2. =ivrCompositorSubmit_ IVRCompositorVTable globalIVRCompositorIntance ..=
