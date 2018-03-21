@@ -979,8 +979,7 @@ k_unMaxSettingsKeyLength :: Int
 k_unMaxSettingsKeyLength = 128
 #+END_SRC
 
-
-** QWERTY COMMENT makeVrCall
+** makeVrCall
 
 Consider
 
@@ -988,7 +987,7 @@ Consider
 makeVrCall 'ivrCompositorSubmit_ "ivrCompositorSubmit" 
 #+END_SRC
 
-To understand what this expands to, we can work backwards from the function =vr::IVRCompositor::Submit(..)= from [[https://github.com/ValveSoftware/openvr/blob/167e26e4b9b352614c5f3a83a8434b185f63ed0f/headers/openvr.h#L2343][openvr.h]]:
+To understand what this expands to, we can work backwards from the C++ function =vr::IVRCompositor::Submit(..)= from [[https://github.com/ValveSoftware/openvr/blob/167e26e4b9b352614c5f3a83a8434b185f63ed0f/headers/openvr.h#L2343][openvr.h]]:
 
 #+BEGIN_SRC C++
 namespace vr
@@ -1004,10 +1003,12 @@ namespace vr
 
 #+END_SRC
 
-1. *Virtual table.* Since =Submit(..)= is =virtual=, our C++ compiler will implicitly insert a (static) pointer to a virtual table [[https://en.wikipedia.org/wiki/Virtual_method_table][virtual table]] in =IVRCompositor=. This virtual table is itself an array of pointers to (virtual) functions.  It contains the addresses of functions which implement the =virtual= methods, so that the proper one can be called at runtime.
-2. *Virtual pointer (implicit instance variable of IVRCompositor).* If =instanceIVRCompositor= is an instance of =vr::IVRCompositor=, then our C++ compiler will implicitly create a pointer to the virtual table described in (1) and jam it as an instance variable of =instanceIVRCompositor=. This virtual pointer can be retrieved via the =this= pointer in C++.
+In this context, the class =IVRCompositor= gives rise to two objects:
 
-With this in mind, consider
+1. *A virtual table.* Since =Submit(..)= is =virtual=, our C++ compiler will implicitly insert a (static) pointer to a virtual table [[https://en.wikipedia.org/wiki/Virtual_method_table][virtual table]] in =IVRCompositor=. This virtual table is itself an array of pointers to (virtual) functions.  It contains the addresses of functions which implement the =virtual= methods of =IVRCompositor=, so that the proper one can be called at runtime.
+2. *A virtual pointer.* If =instanceIVRCompositor= is an instance of =vr::IVRCompositor=, then our C++ compiler will also implicitly create a pointer to the virtual table described in (1), and make it an instance variable of =instanceIVRCompositor=. In C++, this hidden virtual pointer is retrieved behind the scenes from =this=, so that C++ calls to =Submit(..)= are implicitly resolved as =Submit(this, ..)= (or, for our purposes, as =Submit(vpointer, ..)=) by the compiler.
+
+With this in mind, consider the c2hs function =ivrCompositorSubmit_=:
 
 #+BEGIN_SRC haskell
 -- Internal.chs
@@ -1020,41 +1021,15 @@ With this in mind, consider
 , `EVRSubmitFlags' } -> `EVRCompositorError' #}
 #+END_SRC
 
-The function =ivrCompositorSubmit_= emulates a C++ call to =vr::IVRCompositor::Submit(..)=. It requires us to supply as first argument a =VR_IVRCompositor_FnTable= (which would normally be supplied as an implicit static member of =IVRCompositor=), and as second argument a =Ptr VR_IVRCompositor_FnTable= (which would normally be accessed via =this=, which is implicitly added as the first argument to C++ instance method calls).
+The function =ivrCompositorSubmit_= emulates a C++ call to =vr::IVRCompositor::Submit(..)=. Since we're in Haskell and not C++, this function requires /us/ to supply as first argument a =VR_IVRCompositor_FnTable= (i.e., =vr:IVRCompositor='s static virtual table), and as second argument a =Ptr VR_IVRCompositor_FnTable= (which would normally be accessed via =this=).
 
-In order to get around the cumbersome process of supplying these first two arguments, Simula provides =ivrCompositorSubmit= via
+Fortunately, we don't =ivrCompositorSubmit_= in Simula; instead, we use =ivrCompositorSubmit=:
 
 #+BEGIN_SRC haskell
 makeVrCall 'ivrCompositorSubmit_ "ivrCompositorSubmit"
 #+END_SRC
 
-which creates a version of =ivrCompositorSubmit_= that is /automatically/ supplied with its first two arguments. But where do these arguments come from?
-
-1. *Retrieving the first (virtual table) argument.* The first argument (=VR_IVRCompositor_FnTable=) is supplied
-
-2. *Retrieving the second (virtual pointer to virtual table) argument.* The second argument =Ptr VR_IVRCompositor_FnTable= is supplied via
-
-#+BEGIN_SRC haskell
-data OpenVRContext = OpenVRContext
-  { _vrSystem :: Ptr VR_IVRSystem_FnTable
-  , _vrChaperone :: Ptr VR_IVRChaperone_FnTable
-  , _vrChaperoneSetup :: Ptr VR_IVRChaperoneSetup_FnTable
-  , _vrCompositor :: Ptr VR_IVRCompositor_FnTable
-  , _vrOverlay :: Ptr VR_IVROverlay_FnTable
-  , _vrResources :: Ptr VR_IVRResources_FnTable
-  , _vrRenderModels :: Ptr VR_IVRRenderModels_FnTable
-  , _vrExtendedDisplay :: Ptr VR_IVRExtendedDisplay_FnTable
-  , _vrSettings :: Ptr VR_IVRSettings_FnTable
-  , _vrApplications :: Ptr VR_IVRApplications_FnTable
-  , _vrTrackedCamera :: Ptr VR_IVRTrackedCamera_FnTable
-  , _vrScreenshots :: Ptr VR_IVRScreenshots_FnTable
-  , _vrDriverManager :: Ptr VR_IVRDriverManager_FnTable
-  , _vrNotifications :: Ptr VR_IVRNotifications_FnTable }
-#+END_SRC
-
-There is /one/ global =OpenVRContext= that is generated when Simula launches, which essentially contains one instance each of the OpenVR classes used throughout the program. 
-
-An example of a full expansion is as follows:
+Here, =ivrCompositorSubmit= is a version of =ivrCompositorSubmit_= that is /automatically/ supplied with its first two arguments. In particular, we have that
 
 #+BEGIN_SRC haskell
 makeVrCall 'ivrCompositorSubmit_ "ivrCompositorSubmit"
@@ -1069,13 +1044,41 @@ ivrCompositorSubmit ::
      -> VRTextureBounds_t -> EVRSubmitFlags -> IO EVRCompositorError
 ivrCompositorSubmit
   = \ x_aY6M x_aY6N x_aY6O x_aY6P
-      -> do ctx_aY6Q <- getOpenVRContext        -- <-- vpointer
-            let ptr_aY6S = (view interface) ctx -- <-- vtable
-            vtbl_aY6R <- peek ptr_aY6S
-            (((((ivrCompositorSubmit_ vtbl_aY6R) ptr_aY6S) x_aY6M) x_aY6N)
+      -> do ctx_aY6Q <- getOpenVRContext         
+            let ptr_aY6S = (view interface) ctx                             -- <-- Simula keeps ONE instance of an IVRCompositor alive, whose vpointer is accessed here through some black magic that isn't important to understand
+            vtbl_aY6R <- peek ptr_aY6S                                      -- <-- We then peek this vpointer to get the actual vr::IVRCompositor vtable
+            (((((ivrCompositorSubmit_ vtbl_aY6R) ptr_aY6S) x_aY6M) x_aY6N)  -- <-- We then jam the vtable and vpointer as the two arguments to ivrCompositorSubmit_
                x_aY6O)
               x_aY6P
 #+END_SRC
+*** COMMENT ctx, etc
+
+ But where do these arguments come from?
+
+ 1. *Retrieving the first (virtual table) argument.* The first argument (=VR_IVRCompositor_FnTable=) is supplied via ... (TODO).
+
+ 2. *Retrieving the second (virtual pointer to virtual table) argument.* The second argument =Ptr VR_IVRCompositor_FnTable= is supplied via
+
+   #+BEGIN_SRC haskell
+   data OpenVRContext = OpenVRContext
+     { _vrSystem :: Ptr VR_IVRSystem_FnTable
+     , _vrChaperone :: Ptr VR_IVRChaperone_FnTable
+     , _vrChaperoneSetup :: Ptr VR_IVRChaperoneSetup_FnTable
+     , _vrCompositor :: Ptr VR_IVRCompositor_FnTable
+     , _vrOverlay :: Ptr VR_IVROverlay_FnTable
+     , _vrResources :: Ptr VR_IVRResources_FnTable
+     , _vrRenderModels :: Ptr VR_IVRRenderModels_FnTable
+     , _vrExtendedDisplay :: Ptr VR_IVRExtendedDisplay_FnTable
+     , _vrSettings :: Ptr VR_IVRSettings_FnTable
+     , _vrApplications :: Ptr VR_IVRApplications_FnTable
+     , _vrTrackedCamera :: Ptr VR_IVRTrackedCamera_FnTable
+     , _vrScreenshots :: Ptr VR_IVRScreenshots_FnTable
+     , _vrDriverManager :: Ptr VR_IVRDriverManager_FnTable
+     , _vrNotifications :: Ptr VR_IVRNotifications_FnTable }
+   #+END_SRC
+
+   Every time Simula launches, a /single/ global instance of a =OpenVRContext= is generated which holds instance singletons of all of the OpenVR classes. =ivrCompositorSubmit= takes its second argument from this data structure.
+
 * Techniques for Viewing TH Output
 ** -ddump-splices  
 *** As a cabal option
@@ -2403,3 +2406,33 @@ This allows us to take a term of type =Q [Dec]= and pretty print it to the GHCi 
 > printDecs $ parseOpenVRJSON "openvr/headers/openvr_api.json"
 -- ...output...
 #+END_SRC
+
+* Capture
+https://en.wikipedia.org/wiki/Virtual_method_table
+
+
+* David Discussion
+
+Ok so in `openvr.h` we have:
+
+```
+class COpenVRContext
+	{
+	public:
+  //...
+    IVRSystem *VRSystem()
+        {
+          CheckClear();
+          if ( m_pVRSystem == nullptr )
+          {
+            EVRInitError eError;
+            m_pVRSystem = ( IVRSystem * )VR_GetGenericInterface( IVRSystem_Version, &eError );
+          }
+          return m_pVRSystem;
+        }
+
+  //...
+  };
+```
+
+Here, `VRSystem()` is a method that takes no arguments and returns a `IVRSystem *`. But you're saying this is actually a `this` pointer, which is a vpointer of an instance of a `IVRCompositor`?
