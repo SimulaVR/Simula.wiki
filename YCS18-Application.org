@@ -64,12 +64,6 @@ https://www.youtube.com/watch?v=sUd1XD09JXs
 
 We tried, unsuccessfully, to use an EEG headset to control a computer mouse. One of us worked on the hardware (assembling the headset, adjusting sensors, etc) while the other worked on the software.
 
-***  How long have the founders known one another and how did you meet? Have any of the founders not met in person?
-
-1. George and Carl. George & Carl have known each other since childhood, and have been working on side projects together since High School.
-
-2. David and {George,Carl}. David (who resides in Germany) has known George/Carl (who reside in NYC) since April of last year, when he started coding on the first version of Simula as a contractor in grad school. After visiting George/Carl in person in NYC, he joined the founding team.
-
 ***  How far along are you?
 
 We have a prototype that works for the HTC Vive, alongside 6 alpha testers (20 signups) and 4 active developers working in monthly sprints. Other metrics:
@@ -82,14 +76,6 @@ We have a prototype that works for the HTC Vive, alongside 6 alpha testers (20 s
 Our immediate goal: Get our prototype so good that a single one of our alpha testers uses Simula for more than 1hr/day.
 
 Current engineering plan: Our current prototype uses an ad hoc rendering system that is inadequate for serious usage. To address this, we've decied to incorporate Simula into the Godot (open source) game engine, which just recently has added support for OpenVR/HTC Vive. This will fix our current rendering problems (low FPS, stutteriness, etc), and get us to a prototype that will actually be usable for serious work in VR. 
-
-***  How long have each of you been working on this? Have you been part-time or full-time? Please explain.
-
-1. George and Carl have been working on this idea full-time since early December of 2016. Before that, George dropped out of his PhD program and Carl left the military after completing his service. 
-
-2. David (in grad school) has been working part-time on Simula since April of 2017.
-
-Our plan is to use YC's funding to take David from part-time to full-time.
 
 ***  Which of the following best describes your progress?
 
@@ -236,14 +222,6 @@ No
 
 ***  List any investments your company has received. Include the name of the investor, the amount invested, the premoney valuation / valuation cap, and the type of security sold (convertible notes, safes or stock).
 
-*** If you have not formed the company yet, describe the planned equity ownership breakdown among the founders, employees and any other proposed stockholders.
-
-(This question is as much for you as us.)
-
-Carl: 40%
-David: 20%
-George: 40%
-
 ***  Please provide any other relevant information about the structure or formation of the company.
 
 N/A.
@@ -252,13 +230,6 @@ N/A.
 
 No.
 
-***  Who writes code, or does other technical work on your product? Was any of it done by a non-founder? Please explain.
-
-David Kraeutmann and George Singer write code, alongside a few open-source contributors. Here is a more detailed breakdown of our team:
-
-1. David Kraeutmann. Writes a substantial majority of the code.
-2. Carl Wheeler. Funds the project while managing the living expenses/burn rates of the other two members. This is done primarily through pre-ICO syndication/participation; this sounds crazy but it has given us the ability to entirely fund the project without having real jobs. Carl has also contributed business model ideas (in particular: token-based business models). He has great people/networking skills.
-3. George Singer. Writes a minority of the code and does technical planning, sprint leading, and high level thinking (including writing our monthly update emails).
 
 ***  Is there anything else we should know about your company?
 
@@ -267,19 +238,11 @@ David Kraeutmann and George Singer write code, alongside a few open-source contr
 
 No.
 
-***  If you had any other ideas you considered applying with, please list them. One may be something we've been waiting for. Often when we fund people it's to do something they list here and not in the main application.
-
-We considered applying several months ago with the following idea: create a sleek EEG "thinking cap" as and use advancements in AI/ML to use it as an input device to replace the mouse and keyboard. This would ideally turn into "think typing" at faster than 100wpm, and would be for healthy people just as much as the disabled.
-
-The timing isn't as good for this ideas as it is for VR Desktop.
-
 ***  Please tell us something surprising or amusing that one of you has discovered.
 
 (The answer need not be related to your project.)
 
 If you want to listen to a book that hasn't been converted to an audiobook, you can download its PDF and listen to it via Text-To-Speech engines, which have gotten surprisingly good over the past few years. Perhaps Voicery (YCW18) might even able to make these PDF audiobooks indistinguishable from human read audiobooks in the future.
-
-# Contrarian hypothesis: Most people think that listening to highly technical content over audio wouldn't be a good learning experience, but that might not be true -- as there exist blind coders and mathematicians who, with enough practice, have figured out ways to read source code/mathematics without the use of their eyes. For these sorts of audiobooks, it would be a cool project to create a digital dictionary between programming/mathematical syntax and the idiomatic spoken word. So for example the source code snippet "int nameOfFunc(int arg);" might be converted to the audio snippet "a function named camel-case name of func that takes one int named lower-case arg and returns an int".
 
 ***  What convinced you to apply to Y Combinator?
 
