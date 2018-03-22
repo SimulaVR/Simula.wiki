@@ -174,7 +174,7 @@ With VR Desktop, anybody can have a workstation more impressive than a Wall Stre
 
 What we fear the most: bad timing/VR Winter. In 2017, VR failed to meet the industry's growth expectations, suggesting it has not reached its moment of ascension on the hype cycle curve. This could require the founders to survive a "VR Winter" by staying lean and keeping the project alive long enough to be around when VR takes off (that, or try to *be* the reason VR takes off: providing the killer use case that the rest of the industry was missing). We have been handling this by finding clever ways to fund the project internally (see our answer to "If you've applied previously with the same idea, how much progress have you made...?")
 
-***Other risk factors:*
+*Other risk factors:*
 
 - Explicit competition. Microsoft Holographic is providing the well-polished, proprietary VR OS in the Windows ecosystem; meanwhile, other VR Desktop startups (BigScreen) are based in the MS ecosystem. In addition, some headset manufacturers appear to be making their own VR OS's internally (i.e., Magic Leap), but haven't actually released anything. Other than this, nobody is explicitly targeting Linux Desktop users like we are, primarily because it is such a small market (1%-2% of all PC desktops run Linux).
 
