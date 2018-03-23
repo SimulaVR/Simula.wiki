@@ -1,10 +1,3 @@
-#+BEGIN_COMMENT
-#+TITLE:       Monthly Simula Update: 2017.10.31
-#+AUTHOR:      George Singer
-#+DATE:        [2018-02-28 Wed]
-#+EMAIL:       george.w.singer@gmail.com
-#+OPTIONS:     H:10 num:t toc:t todo:nil
-
 Happy Halloween—
 
 Here’s what we accomplished last month with Simula, as well as what we plan to accomplish next month. If you’re new to this list, or need a refresher of what Simula is about, see the links at the bottom of this email for explanations of the idea from various viewpoints (YC viewpoint, Thiel viewpoint, probabalistic viewpoint).
