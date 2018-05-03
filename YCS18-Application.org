@@ -8,7 +8,7 @@ Simula
 
 (Please don't password protect it; just use an obscure url.)
 
-https://github.com/georgewsinger/Simula
+https://github.com/SimulaVR/Simula
 
 ***  Describe your company in 50 characters or less.
 
