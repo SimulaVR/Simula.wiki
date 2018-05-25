@@ -20,10 +20,12 @@ There are people in the gaming community who are interested in Haskell Godot bin
 
 will be a good way to get some short-term publicity for Simula. Best case scenario for Simula: picking up a Godot enthusiast as a new contributor.
 
-** George improves understanding of Simula code.
+** COMMENT George improves understanding of Simula code.
    :PROPERTIES:
    :EXPECTED_DEADLINE: 2018-05-31
    :END:
+
+# Commented out since not relevant to core Simula goals (goal moved to my OKRs)
 
 This is something I've been personally working on. I've been reading and re-reading Simula's code line-by-line and getting a deeper appreciation for how monstrous of an effort this has been. In general, I need to be able to understand Simula code well enough to 
 
