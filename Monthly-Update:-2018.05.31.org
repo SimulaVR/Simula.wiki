@@ -7,13 +7,13 @@
 #+OPTIONS:     H:10 num:nil toc:t todo:nil
 #+END_COMMENT
 
-This month we have a short update. If you're new to this list, or need a refresher of what Simula is about, see the links at the bottom of this email for an explanation of the idea. Simula is currently looking for feedback, contributors, and alpha testers. Email me back if you're interested.
+This month we have a short update, but if you're new to this list, or need a refresher of what Simula is about, see the links at the bottom of this email for an explanation of the idea. Simula is currently looking for feedback, contributors, and alpha testers. Email me back if you're interested.
 
 * Expected Time for New MVP
 
 - We are on track for Part 1 of [[https://github.com/SimulaVR/Simula/wiki/Simula-Master-Plan][Simula's Master Plan]]: completing a usable MVP by end of summer (where "usable MVP" means someone besides us wants to use it for more than 1hr/day).
 
-- We have estimated that our /most likely/ time of completion is by _the end of next month_, while our /expected/ time of completion is by _the end of this summer_. Pictorally:
+- We have estimated that our /most likely/ time of completion is by _the end of next month_, while our /expected/ time of completion is by _the end of this summer_. Pictorially:
  
  # [[./pic/SimulaProbability3.jpg]]
   [[https://i.imgur.com/X9qsniU.jpg]]
