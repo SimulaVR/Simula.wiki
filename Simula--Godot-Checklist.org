@@ -31,7 +31,7 @@
 - MousePointer: I'm assuming Godot does this.
 * Functions
 1. [ ] *newT for all Simula types T.*
-2. [ ] *destroyT for types T that use heap memory.* See for example `destroyShell` in the old Simula code.
+2. [ ] *destroyT for types T that use heap memory.* See for example =destroyShell= in the old Simula code.
 3. [ ] *A function to start the compositor.*
    - Should replace =weston_compositor->renderer->repaint_output= with Simula's rendering/frame updating function (analogous to Godot's =_process()= or =_physics_process()= functions; see elsewhere in this checklist).
    - Call =weston_compositor_wake=.
