@@ -1,3 +1,5 @@
+The following is a checklist/specification of needed functionality for Simula's Godot MVP. Most of this code can be found in =WindowManager.hs=, =Weston.hs=, and =ViveCompositor.hs=.
+
 * Types
 
 # The following are a minimal set of types needed to support the functions in the next section.
