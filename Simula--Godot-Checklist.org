@@ -14,7 +14,7 @@
    - Mapping between =weston_surface → Simula surface=
    - =weston_output=
    - =weston_layer= associated with the compositor.
-3. [ ] *A Vive compositor type.*
+3. [ ] *A Vive compositor type.* This type might include: 
    - A mapping between =TrackedDeviceIndex= (OpenVR IDs) and (i) OpenVR models and/or (ii) =weston_pointer='s
    - Something that encodes currently targetted windows (i.e., some sort of mapping between controllers, the windows that they are targetting, and where on the surface they are targetted at).
 4. [ ] *Window manager type.* This type might include:
