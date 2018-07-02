@@ -23,15 +23,14 @@ This gives us two months to use [[https://github.com/SimulaVR/godot-haskell][god
 
 I've provided a DRAFT checklist for what needs to be ported into our new Simula codebase [[https://github.com/SimulaVR/Simula/wiki/Simula--Godot-Checklist][here]]; it's basically just window manager logic wrapped over wayland/weston calls.
 
-** Probabilities
+* Updated Time Estimates
 
 # Our updated probability that we finish our MVP by next month is 50% (by end of summer: 80%).
 
-| Event                               | Probability Estimate |
+| Outcome                             | Probability |
 |-------------------------------------+-------------|
 | Simula MVP completed by July 31st   |         50% |
 | Simula MVP completed by August 30th |         80% |
-
 
 * Project Fundraising
 
