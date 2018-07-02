@@ -34,9 +34,7 @@ I've provided a DRAFT checklist for what needs to be ported into our new Simula 
 
 * Project Fundraising
 
-Simula still has alternate plans underway to gain project funds before the end of the summer.
-
-The probability that they pan out by end of summer is something like =0.5 < p < 1=. I'll keep you updated next month as updates come in.
+Simula still has alternate plans underway to gain additional project funds. The probability that they pan out by end of summer is something like 40%. I'll keep everyone updated about this next month if any news come in.
 
 * Resources & Explanation of the Idea
  - [[https://github.com/SimulaVR/Simula/wiki/Simula-Master-Plan][Simula Master Plan.]]
