@@ -10,7 +10,7 @@ We're now 95% confident we'll have a DRAFT usable MVP by end of August. As we sa
 
 One of the mistakes I've made while working on Simula has been conflating incremental with exponential thinking. This has negatively impacted Simula's development, and is a mistake I intend to correct for. In case you're curious what I mean, you can check out a note I wrote to David [[https://gist.github.com/georgewsinger/d78432d992d81d8510ca9b47d22a139e][here]].
 
-* Resources & Explanation of the Idea
+* Resources
   - [[https://github.com/SimulaVR/Simula/wiki/Simula-Master-Plan][Simula Master Plan.]]
   - [[https://github.com/SimulaVR/Simula/wiki/YCS18-Application][YCS18 Application.]]
   - [[https://github.com/SimulaVR][Simula GitHub.]]
