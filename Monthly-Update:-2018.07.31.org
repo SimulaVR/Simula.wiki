@@ -1,0 +1,24 @@
+#+TITLE:       Monthly Simula Update: 2018-07-31
+#+AUTHOR:      George Singer
+#+DATE:        [2018-07-31 Tue]
+#+EMAIL:       george.w.singer@gmail.com
+#+TODO: TODO QWERTY | SATISFICED COMPLETE
+#+OPTIONS:     H:10 num:nil toc:t todo:nil
+
+* Monthly Update
+
+Last month we completed 30% of our Simula Godot MVP. Here's a teaser:
+
+[[https://i.imgur.com/NlN7EX3.png]]
+
+We're now 95% confident we'll have a DRAFT usable MVP by end of August. As we said last month: if we don't reach this target, our ability to fund the project will stop.
+
+* Lesson
+
+One of the mistakes I've made while working on Simula has been conflating incremental with exponential thinking. This has negatively impacted Simula's development, and is a mistake I intend to correct for. In case you're curious what I mean, you can check out a note I wrote to David [[https://gist.github.com/georgewsinger/d78432d992d81d8510ca9b47d22a139e][here]].
+
+* Resources & Explanation of the Idea
+  - [[https://github.com/SimulaVR/Simula/wiki/Simula-Master-Plan][Simula Master Plan.]]
+  - [[https://github.com/SimulaVR/Simula/wiki/YCS18-Application][YCS18 Application.]]
+  - [[https://github.com/SimulaVR][Simula GitHub.]]
+  - [[https://gitter.im/SimulaVR/Simula][Simula Chat.]]
