@@ -1,10 +1,3 @@
-#+TITLE:       Monthly Simula Update: 2018-07-31
-#+AUTHOR:      George Singer
-#+DATE:        [2018-07-31 Tue]
-#+EMAIL:       george.w.singer@gmail.com
-#+TODO: TODO QWERTY | SATISFICED COMPLETE
-#+OPTIONS:     H:10 num:nil toc:t todo:nil
-
 * Monthly Update
 
 Last month we completed 30% of our Simula Godot MVP. Here's a teaser:
