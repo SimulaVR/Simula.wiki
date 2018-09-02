@@ -11,7 +11,7 @@ Behold [[https://github.com/SimulaVR/simula-godot][Simula's new MVP]] (running a
 
   [[https://i.imgur.com/YNBHrKj.png]]
 
-Credit to David Kraeutmann for the tremendous amount of work he put into this.  Also thanks to Ludvig Böklin for crafting the desk environment above (with levitation mechanics, library contributions, and lots of help debugging).
+Credit to David Kraeutmann for the tremendous amount of work he put into this.  Also thanks to Ludvig Böklin for crafting the desk environment above (with levitation mechanics [not yet included in core simula-godot repo], library contributions, and lots of help debugging).
 
 *Video Demonstrations.*
 
