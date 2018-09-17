@@ -20,7 +20,7 @@ Requests from contributors/users that aren't yet rank ordered are kept in this s
 ** Ludvig Requests
 *Features.* Ranked in no particular order:
 1. *Launcher.* Booting with a terminal is a good first step.
-2. *"Window Bar".* Something to help you "[keep] track of opened applications and summon all/any window(s) to you".
+2. *Application Tracker.* Something to help you "[keep] track of opened applications and summon all/any window(s) to you".
 3. *Proper Window Resizing.* 
 4. *Smarter Automatic Window Placement.* Perhaps we could take a cue from SafeSpaces here.
 
