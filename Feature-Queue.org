@@ -11,4 +11,18 @@ The following represents a temporary "queue" for the most important Simula featu
 2. [ ] *Fix keystrokes.* Many keystrokes (~:~, ~+~, ~(~, ~)~) are non-functional and need to be fixed.
 3. [ ] *Implement XWayland.* Simula lacks the ability to launch 90%+ of Linux apps from the X ecosystem (i.e., emacs GUI, PDF readers, firefox/chrome, etc).
 
+* Bin
+
+Requests from contributors/users that aren't yet rank ordered are kept in this section.
+
+** Ludvig Requests
+*Features.* Ranked in no particular order:
+1. *Launcher.* Booting with a terminal is a good first step.
+2. *"Window Bar".* Something to help you "[keep] track of opened applications and summon all/any window(s) to you".
+3. *Proper Window Resizing.* 
+4. *Smarter Automatic Window Placement.* Perhaps we could take a cue from SafeSpaces here.
+
+*Experiments.* 
+1. *Launching a DE in Simula.* Ex: Plasma and/or Gnome.
+
 * COMMENT User Suggestions
