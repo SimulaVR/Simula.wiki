@@ -5,6 +5,8 @@
 #+TODO: TODO QWERTY | SATISFICED COMPLETE
 #+OPTIONS:     H:10 num:nil toc:t todo:nil
 
+* Rank-Ordered Queue
+
 The following represents a temporary "queue" for the most important Simula features needing implementation.
 
 1. [ ] *Fix spontaneous crashes.* @lboklin is experiencing spontaneous crashes that need to be fixed.
