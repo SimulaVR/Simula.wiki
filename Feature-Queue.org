@@ -1,11 +1,9 @@
-#+TITLE:       Simula Godot MVP Feature Queue
+#+TITLE:       Feature Queue
 #+AUTHOR:      George Singer
 #+DATE:        [2018-09-17 Mon]
 #+EMAIL:       george.w.singer@gmail.com
 #+TODO: TODO QWERTY | SATISFICED COMPLETE
 #+OPTIONS:     H:10 num:nil toc:t todo:nil
-
-* Feature Queue
 
 The following represents a temporary "queue" for the most important Simula features needing implementation.
 
