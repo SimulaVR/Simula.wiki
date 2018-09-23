@@ -32,7 +32,7 @@ Requests from contributors/users that aren't yet rank ordered are kept in this s
   - "Another thing I'd like to see sooner rather than later is a second api where all current api methods take Haskell types rather than Godot types (and preferably camel cased names)"
   - "it would cut down on boilerplate code by a lot, and with camel case it'll look a bit more like Haskell [to improve readability and aesthetics]"
 
-* COMMENT User Suggestions
-
 ** Psymin Requests
 1. *Ability to see your mouse/keyboard in VR space.* In the long-term, having tracked mouse/keyboard is probably the way to go. In the short-term, we can take a cue from [[https://www.youtube.com/watch?v=qh_5nkPa4Uc][WorkinVR]].
+
+* COMMENT User Suggestions
