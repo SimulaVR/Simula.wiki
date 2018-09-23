@@ -33,3 +33,6 @@ Requests from contributors/users that aren't yet rank ordered are kept in this s
   - "it would cut down on boilerplate code by a lot, and with camel case it'll look a bit more like Haskell [to improve readability and aesthetics]"
 
 * COMMENT User Suggestions
+
+** Psymin Requests
+1. *Ability to see your mouse/keyboard in VR space.* In the long-term, having tracked mouse/keyboard is probably the way to go. In the short-term, we can take a cue from [[https://www.youtube.com/watch?v=qh_5nkPa4Uc][WorkinVR]].
