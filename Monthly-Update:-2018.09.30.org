@@ -24,7 +24,7 @@ We've also developed a couple of ideas about Simula's immediate feature roadmap:
 
 Last month we also threw in [[https://github.com/SimulaVR/Simula/wiki/YCW19-Application][another application to YC]]. While this imposed very little cost to us, it's unlikely YC will fund us given that we haven't demonstrated any sort of traction. On the bright side, VR gained a little bit of media steam last month due to the release of Magic Leap and the announcement of Oculus Quest (two impressive standalone VR headsets). This might bump YC's enthusiasm to fund a good VR startups before it's too late. I'll keep everyone posted next month on the result. Until then, the only thing that we're focused on is fixing our problems and getting that single active user.
 
-* Resources
+* Links
    - [[https://github.com/SimulaVR/Simula/wiki/YCW19-Application][YCw19 Application.]]
    - [[https://github.com/SimulaVR/Simula][Repo.]]
    - [[https://gitter.im/SimulaVR/Simula][Simula Chat.]]
