@@ -1,10 +1,3 @@
-#+TITLE:       Monthly Simula Update: 2018-09-30
-#+AUTHOR:      George Singer
-#+DATE:        [2018-07-31 Tue]
-#+EMAIL:       george.w.singer@gmail.com
-#+TODO: TODO QWERTY | SATISFICED COMPLETE
-#+OPTIONS:     H:10 num:nil toc:t todo:nil
-
 * Zero Active Users
 
 An active user is someone who uses Simula for more than 1hr/day. Last month Simula gained 0 active users (we set up telemetry to verify this). The reasons for this:
