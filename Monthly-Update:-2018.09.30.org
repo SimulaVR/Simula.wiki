@@ -14,7 +14,7 @@ An active user is someone who uses Simula for more than 1hr/day. Last month Simu
 
 * Feature Roadmap
 
-We've developed a couple of ideas about Simula's immediate feature roadmap:
+We've also developed a couple of ideas about Simula's immediate feature roadmap:
 
 1. *Simula as a Godot developer tool.* There's interest to make Simula immediately useful as a Godot developer tool. Specifically, a developer could run Simula, launch the Godot graphical editor, and then pop into and out of their game environment (with Simula holding window state across environment changes). This could serve as a stepping stone to a more general protocol which allows multiple 3D applications to run together in a single shared space (part of Simula's long-term product vision).
 
