@@ -12,8 +12,6 @@ https://github.com/SimulaVR/Simula
 
 https://github.com/georgewsinger/SimulaVR/Simula
 
-** SATISFICED COMMENT Update to SimulaVR/Simula
-
 * Describe your company in 50 characters or less.
 
 Run Linux Desktop on (standalone) VR/AR headsets.
@@ -33,8 +31,6 @@ The product works like this: simply plug in your headset, install our OS (or its
 2. Value proposition for HMD manufacturers: A free and open-source VR OS they can modify and deploy on their headsets without having to pay Microsoft for any licensing fees.
 
 Something analogous to (2) held for Android in the late 2000s. During this period, Apple was closed off to smartphone manufacturers, while Microsoft's mobile platform had expensive licensing fees and closed-source barriers to the hardware. This created an opportunity for a Linux-based OS to take off -- an OS which is now installed on over 1.5 billion devices. In this sense, Simula wants to be "Android for VR".
-
-** TRIAGED COMMENT Repeat Simula.2D, Simula.3D, & Simula.OS sequence
 
 * Which category best applies to your company?
 
@@ -148,10 +144,6 @@ We picked this idea for the following reasons:
 
   # 6. *Aesthetics.* The technology is aesthetically pleasing to work with, since it lies at the intersection of programming, mathematics, and hardware.
 
-** TRIAGED COMMENT High Level Zero to One Blurb
-
-# 1. *Zero to One Business.* Our idea is an attempt to build a "Zero to One" business that satisfies the 7 requirements outlined in Thiel's book: (i) breakthrough technology; (ii) good timing; (iii) starting with a small monopology; (iv) having the right team; (v) having a plan to distribute the product; (vi) making something durable for 10+ years; (vii) identifying a contrarian "secret" that others don't see.
-
 * What's new about what you're making? What substitutes do people resort to because it doesn't exist yet (or they don't know about it)?
 
 # Omitted: 3D office software >> 2D Office software
@@ -212,18 +204,6 @@ Clear text resolution is a requirement for VR to become a viable work platform: 
 2. *Simula.3D (years 2-3).* In the medium run, Simula will develop (and provide a marketplace for) 3D office applications. These 3D applications will share the same space (and interact) with other 2D applications.  Examples of needed VR apps: (i) 3D programming environment (see, i.e., luna-lang.org); (ii) 3D computing environment (i.e., Mathematica in VR); (iii) 3D spreadsheet; (vi) 3D web browser (i.e., JanusVR); (vii) 3D file system.
 3. *Simula.OS (years 3-10).* In the long run, Simula will become a full fledged VR/AR OS that will come pre-installed on the standalone HMDs of the future. This will help boost the value of our VR marketplace.
 
-** COMMENT Old
-
- 1. Marketplace (possibly token based). Simula could be used as a platform to build a marketplace for 3D work applications. In particular, we have considered the possibility that a cryptoasset model might be adequate through some sort of decentralized app marketplace (emphasis: this would be a long-term decision, and not a scheme for the stakeholders to get rich quick off of an ICO).
-
- 2. Licensing Fees. Right now we intend for the OS to be free and permissively licensed, but perhaps down the line this could change into a dual-license model.
-
- 3. Search Ads. Canonical monetizes Ubuntu by putting Amazon affiliate links in their start menu search results. We could try to do something similar with Simula.
-
- 4. Strategic Asset. We don’t know much about tech M&A, but it’s conceivable that a bigger company could swallow us. For example, Canonical might purchase our window manager to meaningfully differentiate Ubuntu from Apple.
-
- (1) is our favorite option. This would incentivize the creation of innovative 3D office applications, and could give us a valuation comparable to other large app stores (i.e., in excess of $10BB). (4) is our least favorite option.
-
 * How will you get users? If your idea is the type that faces a chicken-and-egg problem in the sense that it won't be attractive to users till it has a lot of users (e.g. a marketplace, a dating site, an ad network), how will you overcome that?
 
 Simula's distribution sequence has 3 key phases: Simula.2D, Simula.3D, and Simula.OS.
@@ -231,15 +211,6 @@ Simula's distribution sequence has 3 key phases: Simula.2D, Simula.3D, and Simul
 1. *Simula.2D (0-100K users).* In the short run, Simula is just Linux VR Desktop. Here we will target the overlooked intersection of VR enthusiasts and Linux enthusiasts, especially those that are interested in working with significantly more screen real estate (i.e., https://news.ycombinator.com/item?id=13405472). Our value proposition to these people: "take your Vive, plug it into your Linux system, and multiply your screen real estate by 10."
 2. *Simula.3D (100K-1MM users).* Here we plan to jumpstart the development of VR office applications via an app marketplace, and in so doing broaden Simula's appeal to more people. Examples of killer VR office apps: (i) 3D programming environment (see, i.e., luna-lang.org); (ii) 3D computing environment (i.e., Mathematica in VR); (iii) 3D spreadsheet/data visualizer; (vi) 3D web browser (i.e., JanusVR); (vii) 3D file system.
 3. *Simula.OS (1MM+ users).* Here we plan to distribute Simula as a standalone OS that comes pre-installed on the VR/AR HMDs of the future. This is the ultimate goal of the project, and is what will give us the opportunity for world domination.
-
-** COMMENT Old
-
-
-1. 0-10,000 Users: Target the overlooked intersection of VR enthusiasts and Linux enthusiasts, especially those that are interested in working with significantly more screen real estate (i.e., https://news.ycombinator.com/item?id=13405472). Our value proposition to these people: "take your Vive, plug it into your Linux system, and multiply your screen real estate by 10." For these people, our product should be so good that they want to use us for more than 1hr/day.
-
-2. 10,000-100,000 Users: We will do everything we can to ensure that the absolute best 3D office applications are made on our platform/marketplace (while others are focused on games/entertainment, we are focused on office work). It should also be easy to virtually collaborate with others, adding extra incentive for people to join the platform. 
-
-3. 100,000 - 1,000,000+ Users: Distribute Simula as a standalone OS that comes pre-installed on VR/AR HMDs.
 
 * COMMENT Who writes code, or does other technical work on your product? Was any of it done by a non-founder? Please explain.
 
