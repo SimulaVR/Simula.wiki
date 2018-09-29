@@ -1,0 +1,333 @@
+* Company name:
+  CLOSED: [2018-09-29 Sat 12:10]
+
+Simula
+
+* Company url, if any:
+  CLOSED: [2018-09-29 Sat 12:10]
+
+https://github.com/SimulaVR/Simula
+
+* If you have a demo, what's the url? For non-software, demo can be a video.
+  CLOSED: [2018-09-29 Sat 12:11]
+
+(Please don't password protect it; just use an obscure url.)
+
+https://github.com/georgewsinger/SimulaVR/Simula
+
+** SATISFICED COMMENT Update to SimulaVR/Simula
+   CLOSED: [2018-09-29 Sat 12:11]
+
+* Describe your company in 50 characters or less.
+  CLOSED: [2018-09-29 Sat 12:11]
+
+Run Linux Desktop on (standalone) VR/AR headsets.
+
+* What is your company going to make?
+  CLOSED: [2018-09-29 Sat 12:27]
+
+We're making the world's first VR Linux distro, runnable as a standalone OS on any Head-Mounted Display (HMD) or VR/AR-equipped computer. We're doing this because we believe the following:
+
+(T) Most people think that the future of VR is in games and entertainment, but it is also in office work; in particular, VR is going to replace screens and laptops.
+
+Because of (T), the VR industry is too biased towards Windows (where PC games are traditionally deployed); moreover, nobody is thinking about how VR can be optimized for (i) clear text resolution, (ii) killer VR office applications, and (iii) having multiple 2D and 3D office apps simultaneously running in a shared workspace.
+
+The product works like this: simply plug in your headset, install our OS (or its window manager), and all of your existing 2D and 3D Linux applications will float in a shared work space (3D applications reside in either "cuboids" or "2D portals"). This will give users unlimited virtual screens (of any size), crystal clear text resolution (something the OS will be optimized for), and Linux. Initially, the OS will be able to run on any VR ready computer, but our ultimate goal is for manufacturers to be able run it as a standalone OS on their own HMDs (which increases our distribution upper bound; see below).  Between now and then, we plan to use Simula to jumpstart a 3D office app ecosystem.
+
+1. Value proposition for consumers: A distraction-free, highly immersive and unlimited VR workspace that is 10x better than using physical screens. Literally: users can have 10x as many screens as they currently do. Each of these screens is more than 10x cheaper (i.e., free) than any physical alternative. A VR headset is even 10x smaller than a multi-monitor setup, and can fit in a bag. Killer VR office applications will be 10x better than their 2D counterparts (ex: VR programming, VR web browsing, & VR computing). 
+
+2. Value proposition for HMD manufacturers: A free and open-source VR OS they can modify and deploy on their headsets without having to pay Microsoft for any licensing fees.
+
+Something analogous to (2) held for Android in the late 2000s. During this period, Apple was closed off to smartphone manufacturers, while Microsoft's mobile platform had expensive licensing fees and closed-source barriers to the hardware. This created an opportunity for a Linux-based OS to take off -- an OS which is now installed on over 1.5 billion devices. In this sense, Simula wants to be "Android for VR".
+
+** TRIAGED COMMENT Repeat Simula.2D, Simula.3D, & Simula.OS sequence
+   CLOSED: [2018-09-29 Sat 12:28]
+
+* Which category best applies to your company?
+  CLOSED: [2018-09-29 Sat 12:29]
+
+Virtual Reality
+
+* Is this application in response to a YC RFS?
+  CLOSED: [2018-09-29 Sat 12:29]
+
+Yes
+
+* If yes, which one?
+  CLOSED: [2018-09-29 Sat 12:29]
+
+VR & AR
+
+* Where do you live now, and where would the company be based after YC?
+  CLOSED: [2018-09-29 Sat 12:29]
+
+(List as City A, Country A / City B, Country B.)
+
+NYC, USA / NYC, USA
+
+* Email address of the founder who is filling out this application:
+  CLOSED: [2018-09-29 Sat 12:29]
+
+george.w.singer@gmail.com
+
+* Phone number(s):
+  CLOSED: [2018-09-29 Sat 12:30]
+
+580-484-3976
+
+* Please enter the url of a 1 minute unlisted (not private) YouTube video introducing the founders. (Follow the Video Guidelines.)
+  CLOSED: [2018-09-29 Sat 12:30]
+
+https://www.youtube.com/watch?v=sUd1XD09JXs
+
+* Please tell us about an interesting project, preferably outside of class or work, that two or more of you created together. Include urls if possible.
+  CLOSED: [2018-09-29 Sat 12:30]
+
+We tried, unsuccessfully, to use an EEG headset to control a computer mouse. One of us worked on the hardware (assembling the headset, adjusting sensors, etc) while the other worked on the software.
+
+* COMMENT How long have the founders known one another and how did you meet? Have any of the founders not met in person?
+  CLOSED: [2018-09-29 Sat 12:34]
+
+All founders have met in person.
+
+1. George and Carl. George & Carl have known each other since childhood, and have been working on side projects together since High School.
+
+2. David. David has known George/Carl since April of 2017, when he helped implement the first version of Simula as a contractor in grad school. He has since joined the Founding Team (with 20% equity).
+
+* How far along are you?
+  CLOSED: [2018-09-29 Sat 12:35]
+
+1. *MVP.* We have an MVP that is compatible with the HTC Vive on Linux. It runs at 90 fps and uses the Godot game engine.
+2. *0 Active Users.* Since completing our MVP in early September, we have obtained 0 active users who use Simula for more than 1hr/day (mainly due to fixable crashes). We admit this up front since we know our main priority is to get a small number of people who absolutely love us. We track our users via MixPanel (and only track active users, not shallow users). Our growth target is 25% per week (which will take us from 1 to 10,000 active users in 41 weeks, once we get a single active user).
+3. *Process.* 
+   - We track our progress against a Master Plan in the form of monthly updates. See https://github.com/SimulaVR/Simula/wiki
+   - GitHub stats: 6 repos, 263,837 LOC, 271 GitHub stars, 21 watchers, 10 forks, and 6 contributors.
+* COMMENT How long have each of you been working on this? Have you been part-time or full-time? Please explain.
+  CLOSED: [2018-09-29 Sat 12:35]
+
+# Omitted: Trey has been working on this "full time" in the indirect sense.
+
+1. George and Carl have been working on this idea full-time since early December of 2016. Before that, George dropped out of his PhD program and Carl left the military after completing his service. 
+
+2. David (in grad school) has been working part-time on Simula since April of 2017.
+
+Our plan is to use YC's funding to take David from part-time to full-time.
+
+* Which of the following best describes your progress?
+  CLOSED: [2018-09-29 Sat 12:35]
+
+Launched.
+
+* How many active users or customers do you have? If you have some particularly valuable customers, who are they?
+  CLOSED: [2018-09-29 Sat 12:35]
+
+1. *0 Active Users.* Since completing our MVP in early September, we have obtained 0 active users who use Simula for more than 1hr/day (mainly due to fixable crashes). We admit this up front since we know our main priority is to get a small number of people who absolutely love us. We track our users via MixPanel (and only track active users, not shallow users). Our growth target is 25% per week (which will take us from 1 to 10,000 active users in 41 weeks, once we get a single active user).
+
+2. *VR ∩ Linux.* Our most valuable custumers (initially) are people in the intersection of VR Enthusiasts ∩ Linux Enthusiasts (in particular "screen riggers" who use multiple monitors to get more screen space: https://news.ycombinator.com/item?id=13405472). We think we can take an immediate monopoly of this small market since there is literally no competition for it (see our answer to "how will you get users?").
+
+3. *Godot game developers.* There's also interest among Godot game developers to make Simula immediately useful as a developer tool. Specifically, a Godot developer could run Simula, launch the Godot graphical editor, and then pop into and out of their game environment (with Simula holding window state across environment changes). This could serve as a stepping stone to a more general protocol which allows multiple 3D applications to run together in a single shared space (part of Simula's long-term product vision).
+* Do you have revenue?
+  CLOSED: [2018-09-29 Sat 12:36]
+
+No
+
+* What was your revenue in the last full calendar month?
+  CLOSED: [2018-09-29 Sat 12:37]
+
+(Please use USD. If none, enter '0')
+
+* Your revenue 2 months ago?
+  CLOSED: [2018-09-29 Sat 12:37]
+* Your revenue 3 months ago?
+  CLOSED: [2018-09-29 Sat 12:37]
+* Your revenue 4 months ago?
+  CLOSED: [2018-09-29 Sat 12:37]
+* Your revenue 5 months ago?
+  CLOSED: [2018-09-29 Sat 12:37]
+* Your revenue 6 months ago?
+  CLOSED: [2018-09-29 Sat 12:37]
+* Anything else you would like us to know regarding your revenue or growth rate?
+  CLOSED: [2018-09-29 Sat 12:37]
+
+N/A
+
+* If you've applied previously with the same idea, how much progress have you made since the last time you applied? Anything change?
+  CLOSED: [2018-09-29 Sat 12:38]
+
+1. *We transformed our prototype into a usable MVP (complete rewrite).* We completely rewrote our prototype using the Godot game engine. This took our product from a glitchy prototype running at 45 FPS into a fully stocked MVP running at 90 FPS. We completed this in early September, and you can see a video of our MVP in action here: https://d.tube/#!/v/sudoreboot/t026ny0m.
+
+2. *We set up telemetry to measure (and therefore improve) our active user count.* Since completing our MVP in early September, we have obtained 0 active users who use Simula for more than 1hr/day (mainly due to fixable crashes). We admit this up front since we know our main priority is to get a small number of people who absolutely love us. We track our users via MixPanel (and only track active users, not shallow users). Our growth target is 25% per week (which will take us from 1 to 10,000 active users in 41 weeks, once we get a single active user).
+
+3. *We continue to track our progress in the form of monthly updates (against a Master Plan).*  See https://github.com/SimulaVR/Simula/wiki for our list of updates and project Master Plan.
+
+* If you have already participated or committed to participate in an incubator, "accelerator" or "pre-accelerator" program, please tell us about it.
+  CLOSED: [2018-09-29 Sat 12:39]
+
+N/A
+
+* Why did you pick this idea to work on? Do you have domain expertise in this area? How do you know people need what you're making?
+  CLOSED: [2018-09-12 Wed 15:56]
+
+We picked this idea for the following reasons:
+
+1. *10x Technology.* We want to build a breakthrough product, not an incremental one. If we are successful, this idea could non-trivially change the way that billions of people physically interact with computers.  We know that people want our product not so much from the requests we've seen on subreddits or HN for Linux VR Desktop (which there are some), but because we believe that 10x products can change behavior at scale if the timing and execution is right.
+2. *Contrarian.* The idea is contrarian, and follows from 3 key beliefs we have about the future of VR that most people don't ѕhare (see "what do you understand about your business that other companies in it just don't get?").
+3. *Selfishness.* We have been running multi-screen Linux rigs for years, and want what we are making. 
+4. *Monopoly.* The idea has a chance to scale from a small monopoly to something large (see "how will you get users?") and then endure for 10+ years.
+5. *Timing.* VR/AR is under the forces of many exponential technology curves (we calculate that VR pixel density has been increasing at a staggering 23.4% per year since the original Oculus was released). And while the big tech firms are working on popularizing VR as an *entertainment/gaming platform*, the timing is perfect for a startup to develop the platform as the next office replacement for PCs and laptops.
+6. *Human Nature.* The idea is consistent with our theory of human nature, which is that humans evolved to think and process information geospatially (ideally while moving freely about their environments) and not hunched over keyboards staring at tiny 2D screens.
+
+  # 6. *Aesthetics.* The technology is aesthetically pleasing to work with, since it lies at the intersection of programming, mathematics, and hardware.
+
+** TRIAGED COMMENT High Level Zero to One Blurb
+   CLOSED: [2018-09-29 Sat 13:10]
+
+# 1. *Zero to One Business.* Our idea is an attempt to build a "Zero to One" business that satisfies the 7 requirements outlined in Thiel's book: (i) breakthrough technology; (ii) good timing; (iii) starting with a small monopology; (iv) having the right team; (v) having a plan to distribute the product; (vi) making something durable for 10+ years; (vii) identifying a contrarian "secret" that others don't see.
+
+* What's new about what you're making? What substitutes do people resort to because it doesn't exist yet (or they don't know about it)?
+  CLOSED: [2018-09-12 Wed 10:59]
+
+# Omitted: 3D office software >> 2D Office software
+
+The old: laptops, dual monitors, oversized screens. The new: VR, or
+
+- 10x the screen real estate
+- 10x the immersion and focus
+- 10x less physical space taken on your desk
+
+With VR Desktop, anybody can have a workstation more impressive than a Wall Street trader. Eventually, killer VR office applications will be 10x better than their 2D counterparts (ex: VR programming, VR web browsing, & VR computing).
+
+* Who are your competitors, and who might become competitors? Who do you fear most?
+  CLOSED: [2018-09-12 Wed 17:12]
+
+# A 3D Linux will be 10x better than a 2D anything (for a time). It is our responsibility to get to scale faster than entrenched players take advantage of this opportunity.
+
+What we fear the most is obscurity. Android excluded, most Linux-based projects (i.e., the Ubuntu phone) have been doomed to obscurity because they failed to provide a compelling alternative to existing solutions and were way too late on their timing.  But because the dust hasn't settled with VR (in particular: VR as an office platform), a Linux-based VR OS has an actual chance at world domination. Other risk factors:
+
+1. *Poor Text Resolution.* You can't spend 16 hours a day in VR Desktop if the text resolution is poor. Industry improvements to GPUs and HMDs will /eventually/ solve this (VR PPI is increasing exponentially at 23.4% per year), but there might be additional techniques that we can use to accelerate this (i.e., vector-based 3D text rendering).
+
+2. *Headset Friction.* The friction of having to mount and unmount an HMD just to access your OS might prohibit VR Desktops from taking off. VR HMDs will likely get ligher over time, however.
+
+3. *Lack of Open-Source Durability.* Open source projects are easily forkable. Until we build a network effect with an (office-focused) app ecosystem, we will not be long-term durable (see our answer to "how will you get users?").
+
+4. *Explicit competition.* Microsoft Holographic is providing the well-polished, proprietary VR OS in the Windows ecosystem; meanwhile, other VR Desktop startups (BigScreen) are also based in the MS ecosystem. In addition, some headset manufacturers appear to be making their own VR OS's internally (i.e., Magic Leap). Other than this, nobody is explicitly targeting Linux Desktop users like we are, primarily because it is such a small starting market (1%-2% of all PC desktops run Linux).
+
+# TRiAGED: 5. *Lack of killer VR office apps.* Proponents of VR Desktop should have /specific/ ideas for 
+
+# 5. *Implicit competition.* We also fear that Valve's SteamVR could organically evolve into a viable VR desktop "get stuff done" environment (to the surprise of people who think of it primarily as a gaming platform). The same holds for Google Daydream or Oculus.
+
+# What we fear the most: bad timing/VR Winter. In 2017, VR failed to meet the industry's growth expectations, suggesting it has not reached its moment of ascension on the hype cycle curve. This could require the founders to survive a "VR Winter" by staying lean and keeping the project alive long enough to be around when VR takes off (that, or try to *be* the reason VR takes off: providing the killer use case that the rest of the industry was missing). We have been handling this by finding clever ways to fund the project internally (see our answer to "If you've applied previously with the same idea, how much progress have you made...?")
+
+* What do you understand about your business that other companies in it just don't get?
+  CLOSED: [2018-09-12 Wed 18:13]
+
+Our idea follows from 3 contrarian beliefs:
+
+(T1) Most people think that the future of VR is in games and entertainment, but it is also in office work; in particular, VR is going to replace screens and laptops.
+
+Because of (T1), the VR industry is too biased towards Windows (where PC games are deployed). Ours is based on Linux (small and overlooked starting point). It’s not focused on video games or entertainment experiences (SteamVR, Daydream, Oculus), but on "boring", 2D (and eventually 3D) work applications.
+
+(T2) Most people think that VR is about single-purpose 3D applications, but VR is just as much about multi-purpose 2D applications.
+
+Simula aims to let 2D *and* 3D apps reside and communicate with each other in a single shared workspace (see our MVP). Contrast this with existing VR applications (like Tilt Brush), which run once at a time.
+
+(T3) Most people think that VR should be optimized for video game performance, but VR should also be optimized for clear text resolution.
+
+Clear text resolution is a requirement for VR to become a viable work platform: people *must* be able to read code, spreadsheets, and information with 100% clarity in order for VR to be truly 10x better than physical screens.
+
+# Triaged: discussion of VR office apps
+# Triaged: (T3) is a bit awkard.
+* How do or will you make money? How much could you make?
+  CLOSED: [2018-09-12 Wed 18:51]
+
+(We realize you can't know precisely, but give your best estimate.)
+
+*VR Office App Marketplace.* Simula's product development has 3 key phases: Simula.2D, Simula.3D, and Simula.OS. We plan to start making money in the second of these phases (via a VR office app marketplace). Our valuation potential is well north of $10B.  
+
+1. *Simula.2D (years 1-2).* In the short run, Simula is Linux VR Desktop (and will be free).
+2. *Simula.3D (years 2-3).* In the medium run, Simula will develop (and provide a marketplace for) 3D office applications. These 3D applications will share the same space (and interact) with other 2D applications.  Examples of needed VR apps: (i) 3D programming environment (see, i.e., luna-lang.org); (ii) 3D computing environment (i.e., Mathematica in VR); (iii) 3D spreadsheet; (vi) 3D web browser (i.e., JanusVR); (vii) 3D file system.
+3. *Simula.OS (years 3-10).* In the long run, Simula will become a full fledged VR/AR OS that will come pre-installed on the standalone HMDs of the future. This will help boost the value of our VR marketplace.
+
+** COMMENT Old
+
+ 1. Marketplace (possibly token based). Simula could be used as a platform to build a marketplace for 3D work applications. In particular, we have considered the possibility that a cryptoasset model might be adequate through some sort of decentralized app marketplace (emphasis: this would be a long-term decision, and not a scheme for the stakeholders to get rich quick off of an ICO).
+
+ 2. Licensing Fees. Right now we intend for the OS to be free and permissively licensed, but perhaps down the line this could change into a dual-license model.
+
+ 3. Search Ads. Canonical monetizes Ubuntu by putting Amazon affiliate links in their start menu search results. We could try to do something similar with Simula.
+
+ 4. Strategic Asset. We don’t know much about tech M&A, but it’s conceivable that a bigger company could swallow us. For example, Canonical might purchase our window manager to meaningfully differentiate Ubuntu from Apple.
+
+ (1) is our favorite option. This would incentivize the creation of innovative 3D office applications, and could give us a valuation comparable to other large app stores (i.e., in excess of $10BB). (4) is our least favorite option.
+
+* How will you get users? If your idea is the type that faces a chicken-and-egg problem in the sense that it won't be attractive to users till it has a lot of users (e.g. a marketplace, a dating site, an ad network), how will you overcome that?
+  CLOSED: [2018-09-12 Wed 19:22]
+
+Simula's distribution sequence has 3 key phases: Simula.2D, Simula.3D, and Simula.OS.
+
+1. *Simula.2D (0-100K users).* In the short run, Simula is just Linux VR Desktop. Here we will target the overlooked intersection of VR enthusiasts and Linux enthusiasts, especially those that are interested in working with significantly more screen real estate (i.e., https://news.ycombinator.com/item?id=13405472). Our value proposition to these people: "take your Vive, plug it into your Linux system, and multiply your screen real estate by 10."
+2. *Simula.3D (100K-1MM users).* Here we plan to jumpstart the development of VR office applications via an app marketplace, and in so doing broaden Simula's appeal to more people. Examples of killer VR office apps: (i) 3D programming environment (see, i.e., luna-lang.org); (ii) 3D computing environment (i.e., Mathematica in VR); (iii) 3D spreadsheet/data visualizer; (vi) 3D web browser (i.e., JanusVR); (vii) 3D file system.
+3. *Simula.OS (1MM+ users).* Here we plan to distribute Simula as a standalone OS that comes pre-installed on the VR/AR HMDs of the future. This is the ultimate goal of the project, and is what will give us the opportunity for world domination.
+
+** COMMENT Old
+
+
+1. 0-10,000 Users: Target the overlooked intersection of VR enthusiasts and Linux enthusiasts, especially those that are interested in working with significantly more screen real estate (i.e., https://news.ycombinator.com/item?id=13405472). Our value proposition to these people: "take your Vive, plug it into your Linux system, and multiply your screen real estate by 10." For these people, our product should be so good that they want to use us for more than 1hr/day.
+
+2. 10,000-100,000 Users: We will do everything we can to ensure that the absolute best 3D office applications are made on our platform/marketplace (while others are focused on games/entertainment, we are focused on office work). It should also be easy to virtually collaborate with others, adding extra incentive for people to join the platform. 
+
+3. 100,000 - 1,000,000+ Users: Distribute Simula as a standalone OS that comes pre-installed on VR/AR HMDs.
+
+* COMMENT Who writes code, or does other technical work on your product? Was any of it done by a non-founder? Please explain.
+  CLOSED: [2018-09-29 Sat 13:57]
+
+David Krauetmann and George Singer write code, though our project also has non-founder contributors from the open-source community. Here is a more detailed breakdown of our team:
+
+1. George Singer (CEO). Writes a minority of the code and acts as "project manager".
+2. David Krauetmann (CTO). Writes a substantial majority of the code.
+3. Carl Wheeler (CFO). Funds the project while managing the living expenses/burn rates of the other two members. Also has experience in sales/business development which will be useful as the project evolves.
+4. Open-source contributors. Write code and/or help us evangelize the product (under the Apache License).
+
+* Is there anything else we should know about your company?
+  CLOSED: [2018-09-12 Wed 11:06]
+
+
+(Pending lawsuits, cofounders who have left, etc.)
+
+No.
+
+* If you had any other ideas you considered applying with, please list them. One may be something we've been waiting for. Often when we fund people it's to do something they list here and not in the main application.
+  CLOSED: [2018-09-12 Wed 11:07]
+
+N/A
+
+# Here we omit the EEG answer to this one.
+
+# We considered applying several months ago with the following idea: create a sleek EEG "thinking cap" and use advancements in AI/ML to develop it into a keyboard/mouse replacer. This would mean "think typing" at faster than 100wpm, and would be for healthy people just as much as the disabled.
+
+# The timing isn't as good for this ideas as it is for VR Desktop.
+
+* Please tell us something surprising or amusing that one of you has discovered.
+  CLOSED: [2018-09-12 Wed 13:39]
+
+(The answer need not be related to your project.)
+
+If you want to listen to a book that hasn't been converted to an audiobook, you can download its PDF and listen to it via Text-To-Speech engines, which have gotten surprisingly good over the past few years. 
+
+# Triaged: something novel since last application.
+
+# Perhaps Voicery (YCW18) might even able to make these PDF audiobooks indistinguishable from human read audiobooks in the future.
+
+# Contrarian hypothesis: Most people think that listening to highly technical content over audio wouldn't be a good learning experience, but that might not be true -- as there exist blind coders and mathematicians who, with enough practice, have figured out ways to read source code/mathematics without the use of their eyes. For these sorts of audiobooks, it would be a cool project to create a digital dictionary between programming/mathematical syntax and the idiomatic spoken word. So for example the source code snippet "int nameOfFunc(int arg);" might be converted to the audio snippet "a function named camel-case name of func that takes one int named lower-case arg and returns an int".
+
+* What convinced you to apply to Y Combinator?
+  CLOSED: [2018-09-12 Wed 13:40]
+
+We received an email saying we were in the top 10% of last winter's applications. In general, YC and San Francisco are the two best places in the world to learn how to scale a project into a business. 
+
+# Our ideal post-YC funding would come from Founders Fund.
+
+* How did you hear about Y Combinator?
+  CLOSED: [2018-09-12 Wed 13:40]
+
+Paul Graham Essays
