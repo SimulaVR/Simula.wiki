@@ -1,0 +1,38 @@
+#+TITLE:       Monthly Simula Update: 2018-10-31
+#+AUTHOR:      George Singer
+#+DATE:        [2018-07-31 Tue]
+#+EMAIL:       george.w.singer@gmail.com
+#+TODO: TODO QWERTY | SATISFICED COMPLETE
+#+OPTIONS:     H:10 num:nil toc:t todo:nil
+
+* Zero Active Users
+
+While our shallow user count has grown, our active user count is still 0.
+
+* Product Update
+
+This month we managed to fix most of the things blocking people from getting active use out of Simula.
+
+1. *Simula now supports all Linux apps.* Simula has implemented XWayland, which means that all Linux applications (Wayland + X11) should launch inside our compositor. This means that firefox, chrome, and emacs are now all compatible within Simula.
+2. *GTK+ segfaults are subverted.* People experiencing GTK+ segfaults should now be able to subvert this error by running X apps (i.e., instead of running epiphany, just run firefox/chrome).
+3. *Simula is now easier to install.* Simula is tethered to ~weston3~, which as we learned last month some bleeding edge distros don't provide. Simula now builds this internally so that users don't have to install it manually.
+
+The major remaining bug to fix is the [[https://github.com/SimulaVR/Simula/issues/52][keystrokes bug]], where certain ~SHIFT + *~ combinations fail to work.
+
+# 4. *All keystrokes work inside Simula.* Last month's keyboard bugs are fixed.
+
+* Fundraising Update
+
+1. *Deck.* Last month we made a deck which outlines Simula's overall strategy.
+
+ [[https://i.imgur.com/94orRTB.png]]
+
+ Check it out [[https://www.dropbox.com/s/eztqywe1r4t5kpx/SimulaPreSeedDeckRedacted.pdf?dl=0][here]] (some material redacted).
+
+2. *Institutions.* We've started some discussions with some institutions for fundraising. We're doing this because /everyone who is currently working on Simula is doing so for free/ (which is not sustainable :).
+3. *YC rejection.* Our [[https://github.com/SimulaVR/Simula/wiki/YCW19-Application][YCW19]] application was rejected. This is not surprising, since YC cares quite a bit about traction, and Simula's active user count is precisely 0. While painful, all we can do is take the feedback constructively and focus on making Simula useful enough for people to use for more than 1hr/day.
+
+* Links
+   - [[https://github.com/SimulaVR/Simula][Repo]]
+   - [[https://gitter.im/SimulaVR/Simula][Chat]]
+   - [[https://www.dropbox.com/s/eztqywe1r4t5kpx/SimulaPreSeedDeckRedacted.pdf?dl=0][Deck]]
