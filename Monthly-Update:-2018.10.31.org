@@ -1,9 +1,9 @@
-#+TITLE:       Monthly Simula Update: 2018-10-31
-#+AUTHOR:      George Singer
-#+DATE:        [2018-07-31 Tue]
-#+EMAIL:       george.w.singer@gmail.com
-#+TODO: TODO QWERTY | SATISFICED COMPLETE
-#+OPTIONS:     H:10 num:nil toc:t todo:nil
+# #+TITLE:       Monthly Simula Update: 2018-10-31
+# #+AUTHOR:      George Singer
+# #+DATE:        [2018-07-31 Tue]
+# #+EMAIL:       george.w.singer@gmail.com
+# #+TODO: TODO QWERTY | SATISFICED COMPLETE
+# #+OPTIONS:     H:10 num:nil toc:t todo:nil
 
 * Zero Active Users
 
